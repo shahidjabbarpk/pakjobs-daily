@@ -1,6 +1,48 @@
 {
- "updatedAt": "2026-11-29T06:19:24+05:00",
+ "updatedAt": "2026-11-29T15:27:27+05:00",
  "jobs": [
+  {
+   "id": "7026443a7c70adf5",
+   "source": "njp",
+   "title": "VRF Technician",
+   "organization": "Frequency Allocation Board",
+   "category": "govt",
+   "cities": [
+    "Islamabad"
+   ],
+   "qualification": "DAE",
+   "url": "https://www.njp.gov.pk/jobs/10729",
+   "description": "Qualification: DAE in Mechanical / VRF Technology (1st Division).\nExperience: Minimum 5 years of experience in operation and maintenance of VRF systems. Hands-on experience with VRF systems (preferably Midea), knowledge of refrigerant handling, and VRF electrical troubleshooting.\nJob Location: Islamabad, Pakistan (Frequency Allocation Board Head Office).\nJob Description:\nOperate and maintain Midea VRF Systems units (indoor and outdoor).\nPerform preventive and corrective maintenance of Midea F-AHUs (Fresh Air Handling Units).\nMaintain and troubleshoot all types of Split ACs (wall-mounted, cassette, ducted, floor-standing, etc.).\nInspect, operate, and maintain Fresh Air and Exhaust Air ventilation systems.\nMonitor system performance parameters (pressure, temperature, current, refrigerant levels) and maintain records of these parameters.\nDiagnose electrical and mechanical faults in VRF equipment.\nEnsure proper functioning of controls, thermostats, sensors, and BMS interfaces.\nMaintain service records, maintenance logs, and fault reports.\nEnsure compliance with safety standards and operational SOPs.\nCoordinate with vendors for major repairs and spare parts replacement.\nPreferred Skills: Strong troubleshooting and fault diagnosis ability, knowledge of refrigeration cycle and VRF control, ability to read VRF drawings and wiring diagrams, and good documentation and reporting skills.",
+   "grade": "BPS-11",
+   "jobType": "Contract",
+   "vacancies": 1,
+   "ageLimit": "Max: 35 years",
+   "postedDate": "2026-11-29",
+   "lastDate": "2026-12-14",
+   "applyUrl": "https://www.njp.gov.pk/jobs/10729",
+   "firstSeen": "2026-11-29T15:27:27+05:00"
+  },
+  {
+   "id": "100ed6f8c7decc3e",
+   "source": "njp",
+   "title": "Elevator Technician",
+   "organization": "Frequency Allocation Board",
+   "category": "govt",
+   "cities": [
+    "Islamabad"
+   ],
+   "qualification": "DAE",
+   "url": "https://www.njp.gov.pk/jobs/10728",
+   "description": "Qualification: DAE in Electrical / Mechanical Technology (1st Division).\nExperience: Minimum 5 years of experience in lift maintenance. Experience with traction and MRL (Machine Room Less) elevators preferred. Knowledge of VVVF drives and elevator safety systems.\nJob Location: Islamabad, Pakistan (Frequency Allocation Board Head Office).\nJob Description:\nOperate and maintain passenger lifts in accordance with manufacturer guidelines.\nPerform preventive and corrective maintenance of elevator's mechanical and electrical systems.\nInspect lift motors, control panels, VVVF drives, door mechanisms, safety gears, and brake systems.\nTroubleshoot faults in lift control systems, sensors, limit switches, and interlocks.\nEnsure proper functioning of ARD (Automatic Rescue Device) and emergency alarm systems.\nMonitor lift performance including noise, vibration, levelling accuracy, and travel smoothness.\nMaintain machine room cleanliness and ensure adequate ventilation.\nRecord maintenance logs, breakdown reports, and service history.\nCoordinate with lift vendor for major repairs, spare parts, and statutory inspections.\nEnsure compliance with safety standards and local building regulations.\nPreferred Skills: Strong troubleshooting skills (electrical and mechanical), ability to read electrical drawings and lift schematics, knowledge of lift safety standards and emergency procedures, and good documentation and reporting skills.",
+   "grade": "BPS-11",
+   "jobType": "Contract",
+   "vacancies": 1,
+   "ageLimit": "Max: 35 years",
+   "postedDate": "2026-11-29",
+   "lastDate": "2026-12-14",
+   "applyUrl": "https://www.njp.gov.pk/jobs/10728",
+   "firstSeen": "2026-11-29T15:27:27+05:00"
+  },
   {
    "id": "3597b742ee58fc61",
    "source": "njp",
@@ -191,54 +233,6 @@
    "lastDate": "2026-12-13",
    "logo": "https://www.njp.gov.pk/images/profiles/insg-Pakistan-Institute-of-Medical-Sciences-(PIMS),-Islamabad-11673372105241018.jpeg",
    "applyUrl": "https://www.njp.gov.pk/jobs/10720",
-   "firstSeen": "2026-11-29T01:08:07+05:00"
-  },
-  {
-   "id": "b9e86c549f340266",
-   "source": "njp",
-   "title": "Upholster",
-   "organization": "Pakistan Institute of Medical Sciences PIMS Islamabad",
-   "category": "govt",
-   "cities": [
-    "Islamabad",
-    "ICT"
-   ],
-   "qualification": "Matric",
-   "url": "https://www.njp.gov.pk/jobs/10719",
-   "description": "Qualification and Experience:\n Matric or equivalent.\n Must have 02 years’ experience and proficiency in the job",
-   "grade": "BPS-07",
-   "jobType": "Regular",
-   "vacancies": 1,
-   "domicile": "Islamabad Capital Territory (ICT)",
-   "ageLimit": "Max: 30 years",
-   "postedDate": "2026-11-29",
-   "lastDate": "2026-12-13",
-   "logo": "https://www.njp.gov.pk/images/profiles/insg-Pakistan-Institute-of-Medical-Sciences-(PIMS),-Islamabad-11673372105241018.jpeg",
-   "applyUrl": "https://www.njp.gov.pk/jobs/10719",
-   "firstSeen": "2026-11-29T01:08:07+05:00"
-  },
-  {
-   "id": "9aef51a50571fc5c",
-   "source": "njp",
-   "title": "Telephone Technician",
-   "organization": "Pakistan Institute of Medical Sciences PIMS Islamabad",
-   "category": "govt",
-   "cities": [
-    "Islamabad",
-    "ICT"
-   ],
-   "qualification": "Matric",
-   "url": "https://www.njp.gov.pk/jobs/10718",
-   "description": "Qualification and Experince:\nMatric with three years’ experience in electronic exchange (SIEMENS) EM-60/ connection of faults communication system.",
-   "grade": "BPS-07",
-   "jobType": "Regular",
-   "vacancies": 1,
-   "domicile": "Islamabad Capital Territory (ICT)",
-   "ageLimit": "Max: 30 years",
-   "postedDate": "2026-11-29",
-   "lastDate": "2026-12-13",
-   "logo": "https://www.njp.gov.pk/images/profiles/insg-Pakistan-Institute-of-Medical-Sciences-(PIMS),-Islamabad-11673372105241018.jpeg",
-   "applyUrl": "https://www.njp.gov.pk/jobs/10718",
    "firstSeen": "2026-11-29T01:08:07+05:00"
   },
   {
@@ -1080,6 +1074,54 @@
    "lastDate": "2026-12-13",
    "logo": "https://www.njp.gov.pk/images/profiles/insg-Pakistan-Institute-of-Medical-Sciences-(PIMS),-Islamabad-11673372105241018.jpeg",
    "applyUrl": "https://www.njp.gov.pk/jobs/10717",
+   "firstSeen": "2026-11-29T01:08:07+05:00"
+  },
+  {
+   "id": "9aef51a50571fc5c",
+   "source": "njp",
+   "title": "Telephone Technician",
+   "organization": "Pakistan Institute of Medical Sciences PIMS Islamabad",
+   "category": "govt",
+   "cities": [
+    "Islamabad",
+    "ICT"
+   ],
+   "qualification": "Matric",
+   "url": "https://www.njp.gov.pk/jobs/10718",
+   "description": "Qualification and Experince:\nMatric with three years’ experience in electronic exchange (SIEMENS) EM-60/ connection of faults communication system.",
+   "grade": "BPS-07",
+   "jobType": "Regular",
+   "vacancies": 1,
+   "domicile": "Islamabad Capital Territory (ICT)",
+   "ageLimit": "Max: 30 years",
+   "postedDate": "2026-11-29",
+   "lastDate": "2026-12-13",
+   "logo": "https://www.njp.gov.pk/images/profiles/insg-Pakistan-Institute-of-Medical-Sciences-(PIMS),-Islamabad-11673372105241018.jpeg",
+   "applyUrl": "https://www.njp.gov.pk/jobs/10718",
+   "firstSeen": "2026-11-29T01:08:07+05:00"
+  },
+  {
+   "id": "b9e86c549f340266",
+   "source": "njp",
+   "title": "Upholster",
+   "organization": "Pakistan Institute of Medical Sciences PIMS Islamabad",
+   "category": "govt",
+   "cities": [
+    "Islamabad",
+    "ICT"
+   ],
+   "qualification": "Matric",
+   "url": "https://www.njp.gov.pk/jobs/10719",
+   "description": "Qualification and Experience:\n Matric or equivalent.\n Must have 02 years’ experience and proficiency in the job",
+   "grade": "BPS-07",
+   "jobType": "Regular",
+   "vacancies": 1,
+   "domicile": "Islamabad Capital Territory (ICT)",
+   "ageLimit": "Max: 30 years",
+   "postedDate": "2026-11-29",
+   "lastDate": "2026-12-13",
+   "logo": "https://www.njp.gov.pk/images/profiles/insg-Pakistan-Institute-of-Medical-Sciences-(PIMS),-Islamabad-11673372105241018.jpeg",
+   "applyUrl": "https://www.njp.gov.pk/jobs/10719",
    "firstSeen": "2026-11-29T01:08:07+05:00"
   },
   {
