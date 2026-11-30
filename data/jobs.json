@@ -1,6 +1,19 @@
 {
- "updatedAt": "2026-11-30T06:27:17+05:00",
+ "updatedAt": "2026-11-30T16:39:36+05:00",
  "jobs": [
+  {
+   "id": "4d19c83c47eadb95",
+   "source": "nts",
+   "title": "Jinnah Postgraduate Medical Center (JPMC) (Entrance Test for Postgraduate Training Of FCPS II Candidates (Sessions January 2027))",
+   "organization": "National Testing Service (NTS)",
+   "category": "govt",
+   "cities": [],
+   "qualification": "Bachelor",
+   "url": "https://nts.org.pk/Test&Products/Announced/11_26/JPMC_FCPS_Nov2026_Online/JPMCF.php",
+   "applyUrl": "https://nts.org.pk/Test&Products/Announced/11_26/JPMC_FCPS_Nov2026_Online/JPMCF.php",
+   "description": "Recruitment test conducted through NTS. Open the official NTS page for posts, eligibility, test date and online application.",
+   "firstSeen": "2026-11-30T16:39:36+05:00"
+  },
   {
    "id": "7026443a7c70adf5",
    "source": "njp",
