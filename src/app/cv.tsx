@@ -7,7 +7,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { ActivityIndicator, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Field } from '@/components/community';
-import { Icon, Tap, useStatusBar } from '@/components/ui';
+import { confirmAction, Icon, Tap, useStatusBar } from '@/components/ui';
 import { maybeShowInterstitial } from '@/lib/ads';
 import { track } from '@/lib/analytics';
 import { type CvData, type CvRow, EMPTY_CV, exportCv, formatCnic, validateCv } from '@/lib/cv';
@@ -110,7 +110,7 @@ export default function CvBuilder() {
               <Text style={[tf('bold'), { color: c.text, fontSize: 14 }]}>{t('cvPhoto')}</Text>
               <Text style={[tf(), { color: c.sub, fontSize: 12 }]}>{t('cvPhotoHint')}</Text>
               {!!cv.photo && (
-                <Tap onPress={() => setCv((p) => ({ ...p, photo: undefined }))} haptic={false}>
+                <Tap onPress={() => confirmAction(t('removePhotoQ'), '', t('cancel'), t('remove'), () => setCv((p) => ({ ...p, photo: undefined })))} haptic={false}>
                   <Text style={[tf('bold'), { color: c.danger, fontSize: 12.5 }]}>{t('remove')}</Text>
                 </Tap>
               )}

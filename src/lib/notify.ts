@@ -1,6 +1,6 @@
 import * as Notifications from 'expo-notifications';
 import { Platform } from 'react-native';
-import { deadlineMs } from './format';
+import { deadlineMs, isStale } from './format';
 import { jobInArea } from './places';
 import { translate } from './i18n';
 import { useApp } from './store';
@@ -36,10 +36,36 @@ export async function setupNotifications(): Promise<boolean> {
   return (await Notifications.requestPermissionsAsync()).granted;
 }
 
+/**
+ * New-job alerts are ON by default. On the first launch (and once after updating to v1.0.7) the app
+ * asks for the Android 13+ POST_NOTIFICATIONS permission by itself, so the default actually works.
+ * Later launches never ask again; the Settings switch can.
+ */
+export async function askNotificationsOnce(): Promise<void> {
+  const { notifAsked, notify, set } = useApp.getState();
+  if (notifAsked) {
+    // channels must exist for alerts from the background task; never prompts again
+    if (notify) await setupChannelsOnly();
+    return;
+  }
+  set({ notifAsked: true });
+  if (notify) await setupNotifications();
+}
+
+async function setupChannelsOnly() {
+  const cur = await Notifications.getPermissionsAsync();
+  if (cur.granted) await setupNotifications();
+}
+
+/** OS-level permission state, for the Settings switch. */
+export async function notificationsAllowed(): Promise<boolean> {
+  return (await Notifications.getPermissionsAsync()).granted;
+}
+
 /** Only alert for what the user subscribed to. */
 export function matchesAlerts(job: Job): boolean {
   const { alertCategories, alertCity } = useApp.getState();
-  if (!alertCategories.includes(job.category)) return false;
+  if (!alertCategories.includes(job.category) || isStale(job)) return false;
   return jobInArea(job, alertCity);
 }
 

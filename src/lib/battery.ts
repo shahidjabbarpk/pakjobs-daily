@@ -14,3 +14,14 @@ export async function openBatterySettings(): Promise<void> {
     else await Linking.openSettings();
   }
 }
+
+// Phone makers whose battery savers kill background apps (dontkillmyapp.com ranking). Stock Android
+// (Pixel, Motorola, Nokia, Sony, emulators) delivers the alerts without any change.
+const AGGRESSIVE = /xiaomi|redmi|poco|oppo|realme|vivo|iqoo|oneplus|huawei|honor|samsung|meizu|asus|tecno|infinix|itel|lenovo|transsion|umidigi|blackview/i;
+
+/** True only on phones that need the battery exemption for new-job alerts to arrive. */
+export function needsBatteryHelp(): boolean {
+  if (Platform.OS !== 'android') return false;
+  const k = (Platform.constants ?? {}) as { Manufacturer?: string; Brand?: string };
+  return AGGRESSIVE.test(`${k.Manufacturer ?? ''} ${k.Brand ?? ''}`);
+}

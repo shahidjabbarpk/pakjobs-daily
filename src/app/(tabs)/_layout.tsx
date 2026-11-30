@@ -11,15 +11,17 @@ import { font, useTheme } from '@/lib/theme';
 
 type BottomTabBarProps = Parameters<NonNullable<ComponentProps<typeof Tabs>['tabBar']>>[0];
 
-const TABS: { name: string; icon: IconName; active: IconName; label: 'home' | 'privateTab' | 'saved' | 'alertsTab' | 'profileTab' }[] = [
+// Shahid's order: Home, Saved right next to it, All jobs in the centre, Results, Profile.
+// Private jobs has no tab of its own any more: Home's Services grid opens it.
+const TABS: { name: string; icon: IconName; active: IconName; label: 'home' | 'allJobs' | 'saved' | 'alertsTab' | 'profileTab' }[] = [
   { name: 'index', icon: 'home-variant-outline', active: 'home-variant', label: 'home' },
-  { name: 'private', icon: 'briefcase-outline', active: 'briefcase', label: 'privateTab' },
   { name: 'saved', icon: 'heart-outline', active: 'heart', label: 'saved' },
+  { name: 'search', icon: 'briefcase-search-outline', active: 'briefcase-search', label: 'allJobs' },
   { name: 'alerts', icon: 'clipboard-text-outline', active: 'clipboard-text', label: 'alertsTab' },
   { name: 'settings', icon: 'account-circle-outline', active: 'account-circle', label: 'profileTab' },
 ];
-// reachable from Home's search pill and filter chips, but not a tab of its own
-const HIDDEN = ['search'];
+// screens in the tab navigator without a button of their own
+const HIDDEN = ['private'];
 
 function TabBar({ state, navigation }: BottomTabBarProps) {
   const c = useTheme();
@@ -54,7 +56,12 @@ function TabBar({ state, navigation }: BottomTabBarProps) {
             const focused = i === idx;
             const badge = tab.name === 'saved' ? savedCount : tab.name === 'alerts' ? unreadAlerts : 0;
             return (
-              <Tap key={tab.name} style={styles.tab} onPress={() => !focused && navigation.navigate(tab.name)}>
+              <Tap key={tab.name} style={styles.tab} onPress={() => {
+                if (focused) return;
+                // the All jobs button always opens the full list, not the filters of the last Home shortcut
+                if (tab.name === 'search') navigation.navigate('search', { n: String(Date.now()) });
+                else navigation.navigate(tab.name);
+              }}>
                 <View>
                   <Icon name={focused ? tab.active : tab.icon} size={23} color={focused ? c.primary : c.faint} />
                   {badge > 0 && (
@@ -77,7 +84,7 @@ function TabBar({ state, navigation }: BottomTabBarProps) {
 
 export default function TabsLayout() {
   return (
-    <Tabs tabBar={(p) => <TabBar {...p} />} screenOptions={{ headerShown: false, animation: 'shift' }}>
+    <Tabs tabBar={(p) => <TabBar {...p} />} backBehavior="history" screenOptions={{ headerShown: false, animation: 'shift' }}>
       {TABS.map((tab) => <Tabs.Screen key={tab.name} name={tab.name} />)}
       {HIDDEN.map((name) => <Tabs.Screen key={name} name={name} />)}
     </Tabs>

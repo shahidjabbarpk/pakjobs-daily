@@ -3,7 +3,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { ActivityIndicator, Linking, RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Chip, EmptyState, Icon, type IconName, Tap, useStatusBar } from '@/components/ui';
+import { Chip, confirmAction, EmptyState, Icon, type IconName, Tap, useStatusBar } from '@/components/ui';
 import {
   banUser, deleteComment, deletePost, dismissReport, fetchFeatureRequests, fetchPending, fetchReports, moderatePost,
 } from '@/lib/community';
@@ -45,9 +45,11 @@ export default function Admin() {
   useEffect(() => { if (admin) load(); }, [admin, load]);
 
   const act = (fn: () => Promise<unknown>) => fn().then(load).catch((e) => setErr(String(e?.message ?? e)));
+  // reject / ban / delete / un-feature can't be undone from here: ask first
+  const sure = (label: string, fn: () => Promise<unknown>) => () => confirmAction(t('areYouSure'), label, t('cancel'), label, () => act(fn));
 
   if (!admin) {
-    return <View style={{ flex: 1, backgroundColor: c.bg, justifyContent: 'center' }}><EmptyState icon="lock-outline" title="Admin only" hint="" /></View>;
+    return <View style={{ flex: 1, backgroundColor: c.bg, justifyContent: 'center' }}><EmptyState icon="lock-outline" title={t('adminOnly')} hint="" /></View>;
   }
 
   const counts = { pending: pending?.length ?? 0, featured: featured?.length ?? 0, reports: reports?.length ?? 0 };
@@ -75,15 +77,15 @@ export default function Admin() {
       {tab === 'pending' && pending?.map((j, i) => (
         <PostCard key={j.id} job={j} i={i} actions={[
           ['check', t('approve'), c.ok, () => act(() => moderatePost(j.id, { status: 'approved' }))],
-          ['close', t('reject'), c.danger, () => act(() => moderatePost(j.id, { status: 'rejected' }))],
-          ['account-cancel', t('ban'), c.faint, () => act(async () => { await banUser(j.ownerUid!); await deletePost(j.id); })],
+          ['close', t('reject'), c.danger, sure(t('reject'), () => moderatePost(j.id, { status: 'rejected' }))],
+          ['account-cancel', t('ban'), c.faint, sure(t('ban'), async () => { await banUser(j.ownerUid!); await deletePost(j.id); })],
         ]} />
       ))}
 
       {tab === 'featured' && featured?.map((j, i) => (
         <PostCard key={j.id} job={j} i={i} actions={[
           j.featured
-            ? ['star-off', t('removeFeatured'), c.faint, () => act(() => moderatePost(j.id, { featured: false, featureRequested: false }))]
+            ? ['star-off', t('removeFeatured'), c.faint, sure(t('removeFeatured'), () => moderatePost(j.id, { featured: false, featureRequested: false }))]
             : ['star', t('makeFeatured'), c.gold, () => act(() => moderatePost(j.id, { featured: true, status: 'approved' }))],
           ['close', t('dismiss'), c.faint, () => act(() => moderatePost(j.id, { featureRequested: false }))],
         ]} />
@@ -91,11 +93,11 @@ export default function Admin() {
 
       {tab === 'reports' && reports?.map((r, i) => (
         <Animated.View key={r.id} style={[styles.card, { backgroundColor: c.card, borderColor: c.border }]}>
-          <Text style={[styles.title, { color: c.text }]}>{r.kind === 'comment' ? '💬 Comment' : '📄 Job'} • {t(r.reason as any)}</Text>
+          <Text style={[styles.title, { color: c.text }]}>{r.kind === 'comment' ? `💬 ${t('comment')}` : `📄 ${t('job')}`} • {t(r.reason as any)}</Text>
           <Text style={[styles.meta, { color: c.faint }]}>{r.jobId}{r.commentId ? ` / ${r.commentId}` : ''}</Text>
           <View style={styles.actions}>
-            <Action icon="eye" label="Open" color={c.primary} onPress={() => router.push(`/job/${r.jobId}`)} />
-            <Action icon="trash-can" label={t('delete')} color={c.danger} onPress={() => act(async () => {
+            <Action icon="eye" label={t('open')} color={c.primary} onPress={() => router.push(`/job/${r.jobId}`)} />
+            <Action icon="trash-can" label={t('delete')} color={c.danger} onPress={sure(t('delete'), async () => {
               if (r.kind === 'comment' && r.commentId) await deleteComment(r.jobId, r.commentId);
               else if (r.jobId.startsWith('u-')) await deletePost(r.jobId);
               await dismissReport(r.id);

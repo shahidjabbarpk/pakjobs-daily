@@ -98,3 +98,28 @@ const ENGINEERING = /engineer|engineering|\bB\.?\s?E\b|\bDAE\b|\bSDO\b|technicia
 export function isEngineeringJob(job: Job): boolean {
   return ENGINEERING.test(`${job.title} | ${job.qualification ?? ''}`);
 }
+
+/** Jobs posted longer ago than this are hidden everywhere (checklist #14), unless the deadline is still ahead. */
+export const MAX_AGE_DAYS = 60;
+
+/** Whole days since the job was advertised (posted date, else when the detector first saw it). */
+export function ageDays(job: Job, now = Date.now()): number {
+  const at = job.postedDate ? Date.parse(`${job.postedDate}T00:00:00+05:00`) : Date.parse(job.firstSeen);
+  if (Number.isNaN(at)) return 0;
+  return Math.max(0, Math.floor((now - at) / DAY));
+}
+
+/** Too old to show: posted over MAX_AGE_DAYS ago and no last date still to come. */
+export function isStale(job: Job, now = Date.now()): boolean {
+  if (ageDays(job, now) <= MAX_AGE_DAYS) return false;
+  const end = deadlineMs(job);
+  return end == null || end < now;
+}
+
+/** Date-posted filter values used by Search. */
+export const DATE_FILTERS = [
+  { days: 0, key: 'postedToday' },
+  { days: 3, key: 'last3Days' },
+  { days: 7, key: 'last7Days' },
+  { days: 30, key: 'last30Days' },
+] as const;

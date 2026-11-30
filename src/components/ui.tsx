@@ -5,7 +5,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { useFocusEffect } from 'expo-router';
 import { setStatusBarStyle } from 'expo-status-bar';
 import { type ReactNode, useCallback, useEffect, useState } from 'react';
-import { Pressable, type PressableProps, RefreshControl, type StyleProp, StyleSheet, Text, View, type ViewStyle } from 'react-native';
+import { Alert, Pressable, type PressableProps, RefreshControl, type StyleProp, StyleSheet, Text, View, type ViewStyle } from 'react-native';
 import Animated, { Easing, useAnimatedStyle, useSharedValue, withRepeat, withSequence, withTiming } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { daysLeft, initials, urgency } from '@/lib/format';
@@ -14,6 +14,17 @@ import { CATEGORY_META, font, useTheme } from '@/lib/theme';
 import type { Job } from '@/lib/types';
 
 const APressable = Animated.createAnimatedComponent(Pressable);
+
+/**
+ * Every delete / remove asks first (checklist #16). `okLabel` is the red button.
+ * Pass translated strings; outside React use translate().
+ */
+export function confirmAction(title: string, message: string, cancelLabel: string, okLabel: string, onOk: () => void) {
+  Alert.alert(title, message, [
+    { text: cancelLabel, style: 'cancel' },
+    { text: okLabel, style: 'destructive', onPress: onOk },
+  ]);
+}
 
 /** Haptics throw synchronously where unsupported (web, some devices) - never let that block a tap. */
 export function haptic(kind: 'select' | 'light' | 'medium' = 'select') {
@@ -160,14 +171,23 @@ export function OrgAvatar({ job, size = 46 }: { job: Job; size?: number }) {
   return (
     <LinearGradient colors={meta.colors} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }}
       style={{ width: size, height: size, borderRadius: size * 0.3, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
-      {job.logo ? (
-        <Image source={{ uri: job.logo }} style={{ width: size, height: size, backgroundColor: '#fff' }} contentFit="contain" transition={200} />
-      ) : job.source === 'army' || job.source === 'navy' ? (
+      {job.source === 'army' || job.source === 'navy' ? (
         <Icon name={meta.icon as IconName} size={size * 0.52} color="#fff" />
       ) : (
         <Text style={{ color: '#fff', fontFamily: font.bold, fontSize: size * 0.34 }}>{initials(job.organization) || 'PK'}</Text>
       )}
+      {/* the official logo covers the initials only once it has really loaded: a slow or blocked
+          logo server (njp.gov.pk) used to leave an empty white box */}
+      {!!job.logo && <LogoImage uri={job.logo} size={size} />}
     </LinearGradient>
+  );
+}
+
+function LogoImage({ uri, size }: { uri: string; size: number }) {
+  const [ok, setOk] = useState(false);
+  return (
+    <Image source={{ uri }} onLoad={() => setOk(true)} onError={() => setOk(false)} contentFit="contain" transition={200}
+      style={{ position: 'absolute', width: size, height: size, backgroundColor: ok ? '#fff' : 'transparent', opacity: ok ? 1 : 0 }} />
   );
 }
 

@@ -20,11 +20,11 @@ import { useApp } from './store';
 import { font, useTheme } from './theme';
 
 const prod = Platform.OS === 'ios' ? PROD_AD_UNITS.ios : PROD_AD_UNITS.android;
-const useTest = __DEV__ || !prod.banner;
+// Debug builds use Google's test ads. A release build NEVER shows a test ad: an empty id means no ad at all.
 const AD_UNITS = {
-  banner: useTest ? TestIds.ADAPTIVE_BANNER : prod.banner,
-  native: useTest ? TestIds.NATIVE : prod.native,
-  interstitial: useTest ? TestIds.INTERSTITIAL : prod.interstitial,
+  banner: __DEV__ ? TestIds.ADAPTIVE_BANNER : prod.banner,
+  native: __DEV__ ? TestIds.NATIVE : prod.native,
+  interstitial: __DEV__ ? TestIds.INTERSTITIAL : prod.interstitial,
 };
 
 let started = false;
@@ -49,6 +49,7 @@ let interstitialReady = false;
 let afterAd: (() => void) | null = null;
 
 function loadInterstitial() {
+  if (!AD_UNITS.interstitial) return;
   interstitial = InterstitialAd.createForAdRequest(AD_UNITS.interstitial);
   interstitialReady = false;
   interstitial.addAdEventListener(AdEventType.LOADED, () => { interstitialReady = true; });
@@ -113,15 +114,33 @@ export function adOnOpen(kind: keyof typeof freeOpens, then?: () => void) {
 
 // ---------------------------------------------------------------- banner
 
-export function BottomBanner() {
-  const [failed, setFailed] = useState(false);
-  if (failed) return null;
+/**
+ * Takes NO space until an ad has really loaded (the BannerAd stays mounted at zero height so it can load),
+ * then exactly the ad's height. If a load or a later refresh fails, the space collapses to 0 at once
+ * (never a blank white strip) and a fresh request is tried a minute later.
+ * `onHeight` lets a screen pad its list so nothing hides behind the banner.
+ */
+const BANNER_RETRY_MS = 60_000;
+
+export function BottomBanner({ onHeight }: { onHeight?: (h: number) => void }) {
+  const [height, setHeight] = useState(0);
+  const [attempt, setAttempt] = useState(0);
+  useEffect(() => { onHeight?.(height); }, [height, onHeight]);
+  useEffect(() => () => onHeight?.(0), [onHeight]);
+  if (!AD_UNITS.banner) return null;
+  const fail = () => {
+    setHeight(0);
+    setTimeout(() => setAttempt((a) => a + 1), BANNER_RETRY_MS);
+  };
   return (
-    <View style={{ alignItems: 'center' }}>
+    <View style={{ alignItems: 'center', height, overflow: 'hidden', backgroundColor: 'transparent' }}>
       <BannerAd
+        key={attempt}
         unitId={AD_UNITS.banner}
         size={BannerAdSize.ANCHORED_ADAPTIVE_BANNER}
-        onAdFailedToLoad={() => setFailed(true)}
+        onAdLoaded={(dims) => setHeight(dims?.height > 0 ? Math.ceil(dims.height) : 0)}
+        onSizeChange={({ height: h }) => { if (h > 0) setHeight((cur) => (cur > 0 ? Math.ceil(h) : cur)); }}
+        onAdFailedToLoad={fail}
       />
     </View>
   );
@@ -135,6 +154,7 @@ export function NativeAdCard() {
   const [ad, setAd] = useState<NativeAd | null>(null);
 
   useEffect(() => {
+    if (!AD_UNITS.native) return;
     let alive = true;
     let loaded: NativeAd | null = null;
     NativeAd.createForAdRequest(AD_UNITS.native)

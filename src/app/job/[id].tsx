@@ -6,7 +6,7 @@ import { useEffect, useState } from 'react';
 import { Linking, Platform, ScrollView, Share, StyleSheet, Text, View } from 'react-native';
 import Animated, { useAnimatedStyle, useSharedValue, withDelay, withTiming } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { BookmarkButton, DeadlineBadge, EmptyState, Icon, type IconName, NewBadge, OrgAvatar, Tap, useUrgencyColor, useStatusBar } from '@/components/ui';
+import { BookmarkButton, confirmAction, DeadlineBadge, EmptyState, Icon, type IconName, NewBadge, OrgAvatar, Tap, useUrgencyColor, useStatusBar } from '@/components/ui';
 import { Comments, ReportSheet } from '@/components/community';
 import { ImageViewer } from '@/components/ImageViewer';
 import { examForJob } from '@/data/exams';
@@ -80,7 +80,10 @@ function Detail({ job }: { job: Job }) {
 
   const onRemind = async () => {
     if (Platform.OS === 'web') return;
-    if (hasReminder) { await cancelReminder(job.id); return; }
+    if (hasReminder) {
+      confirmAction(t('removeReminderQ'), job.title, t('cancel'), t('remove'), () => { cancelReminder(job.id); });
+      return;
+    }
     flash((await scheduleDeadlineReminder(job)) ? t('remindSet3') : t('reminderPast'));
   };
 
@@ -129,7 +132,9 @@ function Detail({ job }: { job: Job }) {
             <View style={{ flexDirection: 'row', gap: 10 }}>
               {isUser && <Tap onPress={() => setReporting(true)} style={styles.navBtn}><Icon name="flag-outline" size={20} color="#fff" /></Tap>}
               <Tap onPress={onShare} style={styles.navBtn}><Icon name="share-variant-outline" size={20} color="#fff" /></Tap>
-              <View style={styles.navBtn}><BookmarkButton active={saved} onPress={() => jobSaveToggled(job, toggleSave(job))} light /></View>
+              <View style={styles.navBtn}><BookmarkButton light active={saved} onPress={() => (saved
+                ? confirmAction(t('removeSavedQ'), job.title, t('cancel'), t('remove'), () => jobSaveToggled(job, toggleSave(job)))
+                : jobSaveToggled(job, toggleSave(job)))} /></View>
             </View>
           </View>
           <Animated.View style={styles.heroBody}>
@@ -227,7 +232,7 @@ function Detail({ job }: { job: Job }) {
             <ShareBtn icon="whatsapp" color="#25D366" label="WhatsApp" onPress={() => shareTo('whatsapp')} />
             <ShareBtn icon="facebook" color="#1877F2" label="Facebook" onPress={() => shareTo('facebook')} />
             <ShareBtn icon="send" color="#229ED9" label="Telegram" onPress={() => shareTo('telegram')} />
-            <ShareBtn icon="dots-horizontal" color={c.sub} label="More" onPress={onShare} />
+            <ShareBtn icon="dots-horizontal" color={c.sub} label={t('more')} onPress={onShare} />
           </View>
         </Animated.View>
 

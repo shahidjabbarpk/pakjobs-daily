@@ -338,9 +338,35 @@ const en = {
   webJobs: 'More private jobs from the web',
   jobsByCareerjet: 'Jobs by Careerjet',
   loadMore: 'Load more',
+  updatingJobs: 'Updating jobs…',
+  forYou: 'For you',
+  allJobs: 'All jobs',
+  datePosted: 'Date posted',
+  postedToday: 'Today',
+  last3Days: 'Last 3 days',
+  last7Days: 'Last 7 days',
+  last30Days: 'Last 30 days',
+  pickCategories: 'Which jobs do you want?',
+  pickCategoriesShort: 'My categories',
+  pickCategoriesHint: 'Home shows these first. All other jobs stay in "All jobs".',
+  removeSavedQ: 'Remove from saved jobs?',
+  removeReminderQ: 'Turn off the deadline reminder?',
+  removePhotoQ: 'Remove the photo?',
+  areYouSure: 'Are you sure?',
+  notifBlocked: 'Notifications are blocked for PakJobs. Turn them on in phone settings.',
+  openSettings: 'Open settings',
+  free: 'FREE',
+  more: 'More',
+  open: 'Open',
+  adminOnly: 'Admin only',
+  comment: 'Comment',
+  job: 'Job',
+  blockUser: 'Block this user',
+  blockUserHint: 'You will no longer see comments from this user.',
+  deleteCommentQ: 'Delete this comment?',
 };
 
-type Key = keyof typeof en;
+export type Key = keyof typeof en;
 
 const ur: Record<Key, string> = {
   appName: 'پاک جابز ڈیلی',
@@ -678,6 +704,32 @@ const ur: Record<Key, string> = {
   webJobs: 'ویب سے مزید پرائیویٹ نوکریاں',
   jobsByCareerjet: 'نوکریاں بذریعہ Careerjet',
   loadMore: 'مزید دیکھیں',
+  updatingJobs: 'نئی نوکریاں دیکھی جا رہی ہیں…',
+  forYou: 'آپ کے لیے',
+  allJobs: 'تمام نوکریاں',
+  datePosted: 'اشتہار کی تاریخ',
+  postedToday: 'آج',
+  last3Days: 'پچھلے 3 دن',
+  last7Days: 'پچھلے 7 دن',
+  last30Days: 'پچھلے 30 دن',
+  pickCategories: 'آپ کو کون سی نوکریاں چاہئیں؟',
+  pickCategoriesShort: 'میری کیٹیگریز',
+  pickCategoriesHint: 'ہوم پر یہی پہلے نظر آئیں گی۔ باقی سب "تمام نوکریاں" میں رہیں گی۔',
+  removeSavedQ: 'محفوظ نوکریوں سے ہٹائیں؟',
+  removeReminderQ: 'آخری تاریخ کی یاد دہانی بند کریں؟',
+  removePhotoQ: 'تصویر ہٹائیں؟',
+  areYouSure: 'کیا آپ کو یقین ہے؟',
+  notifBlocked: 'PakJobs کے نوٹیفیکیشن بند ہیں۔ فون کی سیٹنگز میں جا کر آن کریں۔',
+  openSettings: 'سیٹنگز کھولیں',
+  free: 'مفت',
+  more: 'مزید',
+  open: 'کھولیں',
+  adminOnly: 'صرف ایڈمن',
+  comment: 'تبصرہ',
+  job: 'نوکری',
+  blockUser: 'اس صارف کو بلاک کریں',
+  blockUserHint: 'آپ کو اس صارف کے تبصرے نظر نہیں آئیں گے۔',
+  deleteCommentQ: 'یہ تبصرہ ڈیلیٹ کریں؟',
 };
 
 export const QUAL_UR: Record<string, string> = {
@@ -704,7 +756,9 @@ export function useI18n() {
     // Nastaliq needs extra line height; Poppins for English
     tf: (weight: 'regular' | 'bold' = 'regular') =>
       isUr
-        ? { fontFamily: weight === 'bold' ? font.urduBold : font.urdu, lineHeight: undefined, writingDirection: 'rtl' as const }
+        // Nastaliq letters reach above/below the font's own line box and Android clipped them:
+        // a little vertical padding gives them room to draw
+        ? { fontFamily: weight === 'bold' ? font.urduBold : font.urdu, lineHeight: undefined, writingDirection: 'rtl' as const, paddingVertical: 3 }
         : { fontFamily: weight === 'bold' ? font.semi : font.regular },
     qual: (q: string | null) => (q ? (isUr ? QUAL_UR[q] ?? q : q) : isUr ? QUAL_UR.Any : 'Any'),
   };

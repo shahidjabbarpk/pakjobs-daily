@@ -13,7 +13,7 @@ import { NativeAdCard } from '@/lib/ads';
 import { NATIVE_AD_EVERY } from '@/lib/config';
 import { communityReady } from '@/lib/community';
 import { refreshJobs } from '@/lib/feed';
-import { urgency } from '@/lib/format';
+import { isStale, urgency } from '@/lib/format';
 import { useI18n } from '@/lib/i18n';
 import { jobInArea } from '@/lib/places';
 import { INDUSTRIES, jobIndustry } from '@/lib/industries';
@@ -40,7 +40,7 @@ export default function PrivateJobs() {
 
   const list = useMemo(() => jobs
     // employers' own posts plus private-company ads found on the official portals
-    .filter((j) => (j.source === 'user' || j.category === 'private') && urgency(j) !== 'closed' && jobInArea(j, area)
+    .filter((j) => (j.source === 'user' || j.category === 'private') && urgency(j) !== 'closed' && !isStale(j) && jobInArea(j, area)
       && (!industry || jobIndustry(j) === industry))
     .sort((a, b) => Number(!!b.featured) - Number(!!a.featured) || b.firstSeen.localeCompare(a.firstSeen)), [jobs, area, industry]);
 
@@ -83,7 +83,7 @@ export default function PrivateJobs() {
                 <Tap onPress={() => router.push('/post-job')} style={styles.postBtn}>
                   <Icon name="briefcase-plus" size={22} color={c.heroB} />
                   <Text style={[styles.postText, tf('bold'), { color: c.heroB }]}>{t('postJob')}</Text>
-                  <Text style={styles.free}>FREE</Text>
+                  <Text style={styles.free}>{t('free')}</Text>
                 </Tap>
               </Animated.View>
               <Icon name="briefcase-variant" size={150} color="rgba(255,255,255,0.08)" style={styles.deco} />

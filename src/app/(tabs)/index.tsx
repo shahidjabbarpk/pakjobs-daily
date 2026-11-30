@@ -1,18 +1,19 @@
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import { useCallback, useMemo, useState } from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, ScrollView, StyleSheet, Text, View } from 'react-native';
 import Animated, { Extrapolation, interpolate, useAnimatedScrollHandler, useAnimatedStyle, useSharedValue } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { CategorySheet } from '@/components/CategorySheet';
 import { JobCard } from '@/components/JobCard';
 import {
-  BrandSpinner, brandRefreshControl, DeadlineBadge, Icon, type IconName, JobCardSkeleton, OrgAvatar, SectionTitle, Tap, useStatusBar,
+  BrandSpinner, brandRefreshControl, Chip, DeadlineBadge, EmptyState, Icon, type IconName, JobCardSkeleton, OrgAvatar, SectionTitle, Tap, useStatusBar,
   useTabBarSpace,
 } from '@/components/ui';
 import { BottomBanner, NativeAdCard } from '@/lib/ads';
 import { NATIVE_AD_EVERY } from '@/lib/config';
 import { refreshJobs } from '@/lib/feed';
-import { isEngineeringJob, isNew, sortJobs, urgency } from '@/lib/format';
+import { isEngineeringJob, isNew, isStale, sortJobs, urgency } from '@/lib/format';
 import { useI18n } from '@/lib/i18n';
 import { jobInCity, SOURCE_CHIPS } from '@/lib/places';
 import { ALL_CATEGORIES, useApp } from '@/lib/store';
@@ -58,11 +59,29 @@ export default function Home() {
   const setApp = useApp((s) => s.set);
   const homeCity = useApp((s) => s.homeCity);
   const updates = useApp((s) => s.updates);
+  const homeCategories = useApp((s) => s.homeCategories);
+  const homeScope = useApp((s) => s.homeScope);
+  const savedCount = useApp((s) => Object.keys(s.saved).length);
+  const [bannerH, setBannerH] = useState(0);
+  const catsAsked = useApp((s) => s.catsAsked);
+  const onboarded = useApp((s) => s.onboarded);
+  const [catSheet, setCatSheet] = useState(false);
+  // users who never answered "which jobs do you want?" get asked once, right on Home
+  const showCatSheet = catSheet || (onboarded && !catsAsked);
   const [refreshing, setRefreshing] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
   const scrollY = useSharedValue(0);
 
-  const live = useMemo(() => jobs.filter((j) => urgency(j) !== 'closed'), [jobs]);
+  const allLive = useMemo(() => jobs.filter((j) => urgency(j) !== 'closed' && !isStale(j)), [jobs]);
+  // "For you" = the categories picked at the start: every job section on Home (latest, closing soon,
+  // your city, featured, new count) shows only those. "All jobs" switches Home back to everything.
+  // Category / commission tile counters stay global, so the tiles still show what exists.
+  const personal = homeCategories.length > 0 && homeCategories.length < ALL_CATEGORIES.length;
+  const forYou = personal && homeScope === 'forYou';
+  const live = useMemo(
+    () => (forYou ? allLive.filter((j) => homeCategories.includes(j.category)) : allLive),
+    [allLive, forYou, homeCategories],
+  );
   const latest = useMemo(() => sortJobs(live, 'newest'), [live]);
   const closing = useMemo(
     () => sortJobs(live.filter((j) => ['today', 'urgent', 'soon'].includes(urgency(j))), 'deadline').slice(0, 10),
@@ -70,19 +89,19 @@ export default function Home() {
   );
   const sourceCounts = useMemo(() => {
     const m: Record<string, number> = {};
-    for (const j of live) m[j.source] = (m[j.source] ?? 0) + 1;
+    for (const j of allLive) m[j.source] = (m[j.source] ?? 0) + 1;
     return m;
-  }, [live]);
+  }, [allLive]);
   const featured = useMemo(() => live.filter((j) => j.featured).slice(0, 10), [live]);
   const cityJobs = useMemo(() => sortJobs(live.filter((j) => jobInCity(j, homeCity)), 'newest').slice(0, 12), [live, homeCity]);
   const newCount = useMemo(() => live.filter((j) => isNew(j)).length, [live]);
   const counts = useMemo(() => {
     const m: Record<string, number> = {};
-    for (const j of live) m[j.category] = (m[j.category] ?? 0) + 1;
+    for (const j of allLive) m[j.category] = (m[j.category] ?? 0) + 1;
     return m;
-  }, [live]);
+  }, [allLive]);
 
-  const engCount = useMemo(() => live.filter(isEngineeringJob).length, [live]);
+  const engCount = useMemo(() => allLive.filter(isEngineeringJob).length, [allLive]);
 
   const rows = useMemo<Row[]>(() => {
     const out: Row[] = [];
@@ -141,6 +160,14 @@ export default function Home() {
                 </Tap>
               ))}
             </View>
+            <Tap style={styles.bell} onPress={() => router.push('/saved')}>
+              <Icon name="heart-outline" size={21} color="#fff" />
+              {savedCount > 0 && (
+                <View style={[styles.bellDot, { backgroundColor: c.gold, borderColor: c.heroB }]}>
+                  <Text style={[styles.bellDotText, { color: '#1A1300' }]}>{savedCount > 99 ? '99+' : savedCount}</Text>
+                </View>
+              )}
+            </Tap>
             <Tap style={styles.bell} onPress={() => openSearch({ sort: 'newest' })}>
               <Icon name="bell-outline" size={21} color="#fff" />
               {newCount > 0 && (
@@ -166,6 +193,13 @@ export default function Home() {
           </View>
         </Tap>
       </Animated.View>
+
+      {/* For you (picked categories) | All jobs, plus a pencil to change the categories */}
+      <View style={[styles.scope, { marginTop: 14 }]}>
+        {personal && <Chip icon="star-outline" label={t('forYou')} active={homeScope === 'forYou'} onPress={() => setApp({ homeScope: 'forYou' })} />}
+        <Chip icon="format-list-bulleted" label={t('allJobs')} active={!forYou} onPress={() => setApp({ homeScope: 'all' })} />
+        <Chip icon="pencil-outline" label={t('pickCategoriesShort')} onPress={() => setCatSheet(true)} />
+      </View>
 
       <View style={styles.servicesHead}>
         <Text style={[styles.servicesTitle, tf('bold'), { color: c.text }]}>{t('services')}</Text>
@@ -290,8 +324,9 @@ export default function Home() {
         keyExtractor={(r) => (r.type === 'job' ? r.job.id : r.key)}
         renderItem={({ item }) => (item.type === 'job' ? <JobCard job={item.job} index={item.i} /> : <NativeAdCard />)}
         ListHeaderComponent={header}
-        ListEmptyComponent={syncing ? <View>{[0, 1, 2, 3].map((k) => <JobCardSkeleton key={k} />)}</View> : null}
-        ListFooterComponent={<View style={{ height: tabSpace + 64 }} />}
+        ListEmptyComponent={syncing ? <View>{[0, 1, 2, 3].map((k) => <JobCardSkeleton key={k} />)}</View>
+          : forYou ? <EmptyState icon="briefcase-search-outline" title={t('noResults')} hint={t('allJobs')} /> : null}
+        ListFooterComponent={<View style={{ height: tabSpace + bannerH + 8 }} />}
         onScroll={onScroll}
         scrollEventThrottle={16}
         showsVerticalScrollIndicator={false}
@@ -313,9 +348,17 @@ export default function Home() {
         </Animated.View>
       )}
       <BrandSpinner visible={refreshing} top={insets.top + 64} />
-      {/* the ad banner sits just above the floating tab bar */}
+      {/* automatic refresh (app opened / back from background): the list stays, a small pill says so */}
+      {syncing && !refreshing && (
+        <View pointerEvents="none" style={[styles.updating, { top: insets.top + 56, backgroundColor: c.card, shadowColor: c.shadow }]}>
+          <ActivityIndicator size="small" color={c.primary} />
+          <Text style={[tf(), { color: c.text, fontSize: 12.5 }]}>{t('updatingJobs')}</Text>
+        </View>
+      )}
+      <CategorySheet visible={showCatSheet} onClose={() => setCatSheet(false)} />
+      {/* the ad banner sits just above the floating tab bar; it takes space only once an ad loaded */}
       <View pointerEvents="box-none" style={[styles.banner, { bottom: tabSpace - 8 }]}>
-        <BottomBanner />
+        <BottomBanner onHeight={setBannerH} />
       </View>
     </View>
   );
@@ -374,6 +417,11 @@ const styles = StyleSheet.create({
   mini: { position: 'absolute', left: 0, right: 0, top: 0, flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 18, paddingBottom: 12 },
   miniTitle: { color: '#fff', fontSize: 16, flex: 1 },
   miniCount: { color: 'rgba(255,255,255,0.8)', fontFamily: font.medium, fontSize: 12 },
+  scope: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, paddingHorizontal: 16 },
+  updating: {
+    position: 'absolute', alignSelf: 'center', flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 14, height: 34,
+    borderRadius: 17, elevation: 6, shadowOpacity: 0.15, shadowRadius: 8, shadowOffset: { width: 0, height: 3 },
+  },
   toast: { position: 'absolute', alignSelf: 'center', paddingHorizontal: 18, paddingVertical: 10, borderRadius: 22, elevation: 6 },
   toastText: { fontSize: 13 },
 });

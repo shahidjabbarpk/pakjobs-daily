@@ -2,7 +2,7 @@ import * as Clipboard from 'expo-clipboard';
 import { router } from 'expo-router';
 import * as WebBrowser from 'expo-web-browser';
 import { useState } from 'react';
-import { ActivityIndicator, Alert, Platform, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
+import { ActivityIndicator, Alert, Linking, Platform, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AuthCard, isLoggedIn, useAuthUser } from '@/components/AuthCard';
@@ -10,7 +10,7 @@ import { CityPicker } from '@/components/CityPicker';
 import { Dropdown } from '@/components/Dropdown';
 import { ProfileForm } from '@/components/community';
 import { Chip, Icon, type IconName, Tap, useStatusBar, useTabBarSpace } from '@/components/ui';
-import { openBatterySettings } from '@/lib/battery';
+import { needsBatteryHelp, openBatterySettings } from '@/lib/battery';
 import { track } from '@/lib/analytics';
 import { PRIVACY_URL } from '@/lib/config';
 import { openStoreListing, shareApp } from '@/lib/engagement';
@@ -203,7 +203,14 @@ export default function Settings() {
             value={s.notify}
             onValueChange={async (v) => {
               s.set({ notify: v });
-              if (v && Platform.OS !== 'web') await setupNotifications();
+              if (!v || Platform.OS === 'web') return;
+              // switched on but Android blocks PakJobs (permission denied twice): send the user to the phone settings
+              if (!(await setupNotifications().catch(() => false))) {
+                Alert.alert(t('notifications'), t('notifBlocked'), [
+                  { text: t('cancel'), style: 'cancel' },
+                  { text: t('openSettings'), onPress: () => Linking.openSettings() },
+                ]);
+              }
             }}
             trackColor={{ true: c.primary, false: c.border }}
             thumbColor="#fff"
@@ -223,7 +230,7 @@ export default function Settings() {
         )}
       </Card>
 
-      {Platform.OS === 'android' && (
+      {needsBatteryHelp() && (
         <Card>
           <Label icon="battery-heart-variant" text={t('batteryTitle')} />
           <Text style={[styles.hint, tf(), { color: c.sub, marginTop: -4, marginBottom: 10 }]}>{t('batteryBody')}</Text>
@@ -296,7 +303,7 @@ export default function Settings() {
             {t('yourId')}: {uid ?? '—'} {copied ? `✓ ${t('copied')}` : '⧉'}
           </Text>
         </Tap>
-        <Text style={[styles.version, { color: c.faint }]}>PakJobs Daily v1.0.6</Text>
+        <Text style={[styles.version, { color: c.faint }]}>PakJobs Daily v1.0.7</Text>
       </Card>
     </ScrollView>
   );
@@ -327,7 +334,7 @@ const styles = StyleSheet.create({
   card: { marginHorizontal: 16, marginBottom: 12, borderRadius: 20, padding: 16, borderWidth: 1 },
   label: { flexDirection: 'row', alignItems: 'center', gap: 10, marginBottom: 12 },
   labelIcon: { width: 32, height: 32, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
-  labelText: { fontSize: 15 },
+  labelText: { fontSize: 15, flexShrink: 1 },
   between: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   hint: { fontSize: 12, marginTop: -6 },
   sub: { fontSize: 12, marginTop: 14, marginBottom: 8 },

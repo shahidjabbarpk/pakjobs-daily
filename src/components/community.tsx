@@ -8,7 +8,7 @@ import { useApp } from '@/lib/store';
 import { font, useTheme } from '@/lib/theme';
 import type { Comment, Profile } from '@/lib/types';
 import { AuthCard, isLoggedIn, useAuthUser } from './AuthCard';
-import { Icon, Tap } from './ui';
+import { confirmAction, Icon, Tap } from './ui';
 
 /** Cached profile; fetched from Firestore once if this device has none yet. */
 export function useProfile(): [Profile | null, (p: Profile) => Promise<void>] {
@@ -122,8 +122,10 @@ const payStyles = StyleSheet.create({
 
 // ------------------------------------------------------------------ report
 
-export function ReportSheet({ visible, onClose, kind, jobId, commentId }: {
+export function ReportSheet({ visible, onClose, kind, jobId, commentId, blockUid }: {
   visible: boolean; onClose: (done: boolean) => void; kind: 'job' | 'comment'; jobId: string; commentId?: string;
+  /** offers "Block this user" too: hides everything that user wrote, on this phone */
+  blockUid?: string;
 }) {
   const c = useTheme();
   const { t, tf } = useI18n();
@@ -152,6 +154,16 @@ export function ReportSheet({ visible, onClose, kind, jobId, commentId }: {
                 <Text style={[tf(), { color: c.text, fontSize: 14, flex: 1 }]}>{t(r)}</Text>
               </Tap>
             ))}
+            {!!blockUid && (
+              <Tap disabled={busy} onPress={() => confirmAction(t('blockUser'), t('blockUserHint'), t('cancel'), t('blockUser'), () => {
+                const { blockedUids, set } = useApp.getState();
+                set({ blockedUids: [...new Set([...blockedUids, blockUid])] });
+                onClose(false);
+              })} style={[styles.reason, { borderColor: c.border }]}>
+                <Icon name="account-cancel-outline" size={18} color={c.danger} />
+                <Text style={[tf(), { color: c.danger, fontSize: 14, flex: 1 }]}>{t('blockUser')}</Text>
+              </Tap>
+            )}
             <Tap onPress={() => onClose(false)} style={[styles.btn, { backgroundColor: c.cardAlt, marginTop: 8 }]}>
               <Text style={[styles.btnText, tf('bold'), { color: c.text }]}>{t('cancel')}</Text>
             </Tap>
@@ -177,7 +189,9 @@ export function Comments({ jobId, onToast }: { jobId: string; onToast: (msg: str
   const { t, tf } = useI18n();
   const [profile] = useProfile();
   const admin = useApp((s) => s.admin);
-  const [list, setList] = useState<Comment[] | null>(null);
+  const blocked = useApp((s) => s.blockedUids);
+  const [all, setList] = useState<Comment[] | null>(null);
+  const list = all && all.filter((cm) => !blocked.includes(cm.uid));
   const [failed, setFailed] = useState(false);
   const [text, setText] = useState('');
   const [busy, setBusy] = useState(false);
@@ -222,7 +236,8 @@ export function Comments({ jobId, onToast }: { jobId: string; onToast: (msg: str
             <Text style={[styles.cText, { color: c.sub }]}>{cm.text}</Text>
           </View>
           {cm.uid === me || admin ? (
-            <Pressable hitSlop={10} onPress={() => deleteComment(jobId, cm.id).catch(() => onToast(t('errorGeneric')))}>
+            <Pressable hitSlop={10} onPress={() => confirmAction(t('deleteCommentQ'), cm.text.slice(0, 80), t('cancel'), t('delete'),
+              () => { deleteComment(jobId, cm.id).catch(() => onToast(t('errorGeneric'))); })}>
               <Icon name="trash-can-outline" size={18} color={c.faint} />
             </Pressable>
           ) : (
@@ -268,6 +283,7 @@ export function Comments({ jobId, onToast }: { jobId: string; onToast: (msg: str
         kind="comment"
         jobId={jobId}
         commentId={reporting ?? undefined}
+        blockUid={all?.find((cm) => cm.id === reporting)?.uid}
         onClose={(done) => { setReporting(null); if (done) onToast(t('reportDone')); }}
       />
     </View>

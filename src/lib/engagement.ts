@@ -1,5 +1,5 @@
 import * as StoreReview from 'expo-store-review';
-import { Linking, Platform, Share } from 'react-native';
+import { AppState, Linking, Platform, Share } from 'react-native';
 import { track } from './analytics';
 import { SITE_URL, STORE_URL } from './config';
 import { useApp } from './store';
@@ -12,7 +12,7 @@ const REVIEW_GAP_MS = 30 * 86_400_000;
  * and at most once every 30 days. Never called on launch. Play itself may still decide not to show it.
  */
 export async function maybeAskReview() {
-  if (Platform.OS !== 'android') return;
+  if (Platform.OS === 'web') return;
   const { reviewAskedAt, set } = useApp.getState();
   if (reviewAskedAt && Date.now() - reviewAskedAt < REVIEW_GAP_MS) return;
   try {
@@ -20,6 +20,32 @@ export async function maybeAskReview() {
     set({ reviewAskedAt: Date.now() });
     await StoreReview.requestReview();
   } catch {}
+}
+
+/** Google Play's star sheet after this much real use of the app (Shahid: after 5-10 minutes). */
+const REVIEW_AFTER_USE_MS = 7 * 60_000;
+const TICK_MS = 30_000;
+
+/**
+ * Counts the time the app is actually open (foreground only, summed over visits) and asks for a
+ * Play rating once that passes 7 minutes. Same 30-day gap as maybeAskReview; never right after a
+ * full-screen ad. The stars are Google's own in-app sheet: the rating goes straight to Play.
+ */
+export function startUsageTimer() {
+  if (Platform.OS === 'web') return;
+  let timer: ReturnType<typeof setInterval> | null = null;
+  const tick = () => {
+    const { usageMs, set, lastInterstitial } = useApp.getState();
+    const next = usageMs + TICK_MS;
+    set({ usageMs: next });
+    if (next >= REVIEW_AFTER_USE_MS && Date.now() - lastInterstitial > 20_000) maybeAskReview();
+  };
+  const run = (active: boolean) => {
+    if (active && !timer) timer = setInterval(tick, TICK_MS);
+    if (!active && timer) { clearInterval(timer); timer = null; }
+  };
+  run(AppState.currentState === 'active');
+  AppState.addEventListener('change', (s) => run(s === 'active'));
 }
 
 /** Call after toggleSave: counts saves for the review prompt and logs job_save. */

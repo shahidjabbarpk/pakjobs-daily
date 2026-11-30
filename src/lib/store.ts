@@ -37,6 +37,12 @@ interface AppState {
   alertsSeenAt: number;       // last time the Alerts tab was opened; newer updates show a badge
   savesTotal: number;         // jobs ever saved, for the in-app review prompt (lib/engagement.ts)
   reviewAskedAt: number | null;
+  homeCategories: Category[]; // picked in onboarding; Home's "For you" list. Empty = all categories
+  homeScope: 'forYou' | 'all';
+  notifAsked: boolean;        // the one automatic notification-permission prompt has been shown
+  blockedUids: string[];      // users this person blocked: their comments are hidden (App Store guideline 1.2)
+  usageMs: number;            // foreground time in the app, for the review prompt (lib/engagement.ts)
+  catsAsked: boolean;         // user has answered "which jobs do you want?" (categories or All)
 
   /** Merge a fresh feed in; returns the jobs never seen before on this device. */
   ingest: (feed: Feed) => Job[];
@@ -57,7 +63,7 @@ export const useApp = create<AppState>()(
       reminders: {},
       savesTotal: 0,
       reviewAskedAt: null,
-      lang: 'en',
+      lang: deviceLang(),
       theme: 'light',
       notify: true,
       alertCategories: [...ALL_CATEGORIES],
@@ -76,13 +82,19 @@ export const useApp = create<AppState>()(
       lastInterstitial: 0,
       syncing: false,
       alertsSeenAt: Date.now(),
+      homeCategories: [],
+      homeScope: 'forYou',
+      notifAsked: false,
+      catsAsked: false,
+      usageMs: 0,
+      blockedUids: [],
 
       ingest: (feed) => {
         const seen = new Set(get().seenIds);
         const fresh = feed.jobs.filter((j) => !seen.has(j.id));
         // keep saved copies in sync with the latest data
         const saved = { ...get().saved };
-        for (const j of feed.jobs) if (saved[j.id]) saved[j.id] = j;
+        for (const j of feed.jobs) if (saved[j.id]) saved[j.id] = normalizeJob(j);
         const ids = feed.jobs.map((j) => j.id);
         set({
           jobs: feed.jobs,
@@ -97,7 +109,7 @@ export const useApp = create<AppState>()(
       toggleSave: (job) => {
         const saved = { ...get().saved };
         const now = !saved[job.id];
-        if (now) saved[job.id] = job;
+        if (now) saved[job.id] = normalizeJob(job);
         else delete saved[job.id];
         set({ saved });
         return now;
@@ -106,12 +118,51 @@ export const useApp = create<AppState>()(
     }),
     {
       name: 'pakjobs-app',
-      version: 1,
+      version: 2,
+      migrate: (persisted: any, from) => {
+        const s = persisted ?? {};
+        if (from < 2) {
+          // v1.0.7: new-job alerts are ON by default for everyone, and every install gets one
+          // automatic permission prompt (most users skipped it in onboarding, so almost nobody had alerts)
+          s.notify = true;
+          s.notifAsked = false;
+          // users from before v1.0.7 never picked categories: Home asks them once
+          s.catsAsked = false;
+          // older saved copies could miss fields JobCard / job detail read (crash when opened)
+          const saved: Record<string, Job> = {};
+          for (const [id, j] of Object.entries((s.saved ?? {}) as Record<string, Job>)) if (j && typeof j === 'object') saved[id] = normalizeJob({ ...j, id });
+          s.saved = saved;
+        }
+        return s;
+      },
       storage: createJSONStorage(() => Storage),
       partialize: ({ ingest, toggleSave, set, syncing, ...rest }) => rest,
     },
   ),
 );
+
+/** Urdu when the phone itself is in Urdu, otherwise English (checklist #4). */
+function deviceLang(): Lang {
+  try {
+    return /^ur/i.test(Intl.DateTimeFormat().resolvedOptions().locale) ? 'ur' : 'en';
+  } catch {
+    return 'en';
+  }
+}
+
+/** Fills the fields the UI relies on, so a half-saved or old job can never crash a screen. */
+export function normalizeJob(j: Job): Job {
+  return {
+    ...j,
+    title: j.title ?? '',
+    organization: j.organization ?? '',
+    category: (ALL_CATEGORIES.includes(j.category) ? j.category : 'govt') as Category,
+    cities: Array.isArray(j.cities) ? j.cities : [],
+    qualification: j.qualification ?? null,
+    url: j.url ?? '',
+    firstSeen: j.firstSeen ?? j.postedDate ?? new Date().toISOString(),
+  };
+}
 
 export function waitForHydration(): Promise<void> {
   if (useApp.persist.hasHydrated()) return Promise.resolve();

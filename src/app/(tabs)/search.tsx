@@ -9,7 +9,7 @@ import { Dropdown } from '@/components/Dropdown';
 import { Chip, EmptyState, Icon, type IconName, Tap, useStatusBar, useTabBarSpace } from '@/components/ui';
 import { NativeAdCard } from '@/lib/ads';
 import { NATIVE_AD_EVERY } from '@/lib/config';
-import { isEngineeringJob, sortJobs, urgency } from '@/lib/format';
+import { ageDays, DATE_FILTERS, isEngineeringJob, isStale, sortJobs, urgency } from '@/lib/format';
 import { useI18n } from '@/lib/i18n';
 import { jobMatchesPlace, SOURCE_CHIPS } from '@/lib/places';
 import { ALL_CATEGORIES, useApp } from '@/lib/store';
@@ -41,6 +41,7 @@ export default function Search() {
   const [govtOnly, setGovtOnly] = useState(false);
   const [engOnly, setEngOnly] = useState(false);
   const [soonOnly, setSoonOnly] = useState(false); // Last Date Soon: closing within 7 days
+  const [postedWithin, setPostedWithin] = useState<string | null>(null); // days, as a Dropdown value
   const listRef = useRef<FlatList<Row>>(null);
 
   // deep links from Home (services, category tiles, city chips). Search is a tab that stays mounted,
@@ -57,6 +58,7 @@ export default function Search() {
     setEngOnly(params.eng === '1');
     setSoonOnly(params.soon === '1');
     setQualF(null);
+    setPostedWithin(null);
     // each visit starts at the top instead of wherever the last visit was scrolled to
     listRef.current?.scrollToOffset({ offset: 0, animated: false });
   }, [params.n, params.cat, params.city, params.sort, params.source, params.q, params.govt, params.eng, params.soon]);
@@ -64,7 +66,9 @@ export default function Search() {
   const results = useMemo(() => {
     const words = q.toLowerCase().split(/\s+/).filter(Boolean);
     const list = jobs.filter((j) => {
+      if (isStale(j)) return false;
       if (!showClosed && urgency(j) === 'closed') return false;
+      if (postedWithin != null && ageDays(j) > Number(postedWithin)) return false;
       if (govtOnly && (j.source === 'user' || j.category === 'private')) return false;
       if (engOnly && !isEngineeringJob(j)) return false;
       if (soonOnly && !['today', 'urgent', 'soon'].includes(urgency(j))) return false;
@@ -80,7 +84,7 @@ export default function Search() {
       return true;
     });
     return sortJobs(list, sort);
-  }, [jobs, q, cat, qualF, city, source, sort, showClosed, govtOnly, engOnly, soonOnly]);
+  }, [jobs, q, cat, qualF, city, source, sort, showClosed, govtOnly, engOnly, soonOnly, postedWithin]);
 
   const rows = useMemo<Row[]>(() => {
     const out: Row[] = [];
@@ -91,13 +95,13 @@ export default function Search() {
     return out;
   }, [results]);
 
-  const active = [cat, qualF, city, source, q, govtOnly, engOnly, soonOnly].filter(Boolean).length;
-  const clear = () => { setQ(''); setCat(null); setQualF(null); setCity(null); setSource(null); setGovtOnly(false); setEngOnly(false); setSoonOnly(false); };
+  const active = [cat, qualF, city, source, q, govtOnly, engOnly, soonOnly, postedWithin].filter(Boolean).length;
+  const clear = () => { setQ(''); setCat(null); setQualF(null); setCity(null); setSource(null); setGovtOnly(false); setEngOnly(false); setSoonOnly(false); setPostedWithin(null); };
 
   const filters = (
     <View>
       <View style={[styles.head, { paddingTop: insets.top + 12, backgroundColor: c.bg }]}>
-        <Text style={[styles.h1, tf('bold'), { color: c.text }, isUr && { textAlign: 'right' }]}>{t('search')}</Text>
+        <Text style={[styles.h1, tf('bold'), { color: c.text }, isUr && { textAlign: 'right' }]}>{t('allJobs')}</Text>
         <View style={[styles.input, { backgroundColor: c.card, borderColor: c.border }]}>
           <Icon name="magnify" size={20} color={c.faint} />
           <TextInput
@@ -124,6 +128,8 @@ export default function Search() {
         <Dropdown label={t('qualification')} icon="school-outline" value={qualF}
           options={QUALS.map((k) => ({ value: k, label: qual(k) }))} onChange={setQualF} />
         <CityPicker inline value={city} onChange={setCity} />
+        <Dropdown label={t('datePosted')} icon="calendar-range" value={postedWithin}
+          options={DATE_FILTERS.map((d) => ({ value: String(d.days), label: t(d.key) }))} onChange={setPostedWithin} />
         <Chip icon="timer-sand" label={t('within7Days')} active={soonOnly} onPress={() => setSoonOnly(!soonOnly)} />
       </View>
 

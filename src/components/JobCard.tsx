@@ -9,7 +9,7 @@ import { jobSaveToggled } from '@/lib/engagement';
 import { useApp } from '@/lib/store';
 import { font, useTheme } from '@/lib/theme';
 import type { Job } from '@/lib/types';
-import { BookmarkButton, CategoryPill, DeadlineBadge, Icon, NewBadge, OrgAvatar, Tag, Tap, useUrgencyColor } from './ui';
+import { BookmarkButton, CategoryPill, confirmAction, DeadlineBadge, Icon, NewBadge, OrgAvatar, Tag, Tap, useUrgencyColor } from './ui';
 
 function JobCardBase({ job, index = 0 }: { job: Job; index?: number }) {
   const c = useTheme();
@@ -47,7 +47,9 @@ function JobCardBase({ job, index = 0 }: { job: Job; index?: number }) {
             <Text style={[styles.title, { color: c.text }]} numberOfLines={2}>{job.title}</Text>
             <Text style={[styles.org, { color: c.sub }]} numberOfLines={1}>{job.organization}</Text>
           </View>
-          <BookmarkButton active={saved} onPress={() => jobSaveToggled(job, toggleSave(job))} />
+          <BookmarkButton active={saved} onPress={() => (saved
+            ? confirmAction(t('removeSavedQ'), job.title, t('cancel'), t('remove'), () => jobSaveToggled(job, toggleSave(job)))
+            : jobSaveToggled(job, toggleSave(job)))} />
         </View>
 
         <View style={styles.tags}>

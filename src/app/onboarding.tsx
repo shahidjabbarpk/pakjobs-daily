@@ -5,12 +5,13 @@ import { Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { CityPicker } from '@/components/CityPicker';
-import { Icon, Tap, useStatusBar } from '@/components/ui';
-import { openBatterySettings } from '@/lib/battery';
+import { Chip, Icon, Tap, useStatusBar } from '@/components/ui';
+import { needsBatteryHelp, openBatterySettings } from '@/lib/battery';
 import { useI18n } from '@/lib/i18n';
 import { track } from '@/lib/analytics';
 import { setupNotifications } from '@/lib/notify';
-import { useApp } from '@/lib/store';
+import { ALL_CATEGORIES, useApp } from '@/lib/store';
+import type { Category } from '@/lib/types';
 import { font, useTheme } from '@/lib/theme';
 
 export default function Onboarding() {
@@ -21,9 +22,15 @@ export default function Onboarding() {
   const set = useApp((s) => s.set);
   const [step, setStep] = useState<0 | 1>(0);
   const [city, setCity] = useState<string | null>(null);
+  const [cats, setCats] = useState<Category[]>([]);
+  const toggleCat = (k: Category) => setCats((p) => (p.includes(k) ? p.filter((x) => x !== k) : [...p, k]));
 
   const finish = () => {
-    set({ onboarded: true, batteryHintShown: true, homeCity: city, alertCity: city });
+    // picked categories become Home's "For you" list and what new-job alerts are sent for
+    set({
+      onboarded: true, batteryHintShown: true, homeCity: city, alertCity: city,
+      homeCategories: cats, homeScope: 'forYou', catsAsked: true, ...(cats.length ? { alertCategories: cats } : {}),
+    });
     router.replace('/');
   };
 
@@ -32,7 +39,8 @@ export default function Onboarding() {
       // asked here, right after picking the district the alerts are for
       const granted = Platform.OS !== 'web' && (await setupNotifications().catch(() => false));
       if (city) track('alert_setup', { city, from: 'onboarding', notifications: !!granted });
-      if (Platform.OS === 'android') { setStep(1); return; }
+      // the battery step only on phones whose battery saver blocks alerts (Xiaomi, Oppo, Vivo, Samsung...)
+      if (needsBatteryHelp()) { setStep(1); return; }
     }
     finish();
   };
@@ -48,7 +56,7 @@ export default function Onboarding() {
         <Animated.Text style={[styles.title, tf('bold')]}>{t('onboardTitle')}</Animated.Text>
         <Animated.Text style={[styles.sub, tf()]}>{t('onboardSub')}</Animated.Text>
         <View style={styles.dots}>
-          {[0, 1].map((i) => <View key={i} style={[styles.dot, { opacity: step === i ? 1 : 0.4, width: step === i ? 22 : 8 }]} />)}
+          {(needsBatteryHelp() ? [0, 1] : [0]).map((i) => <View key={i} style={[styles.dot, { opacity: step === i ? 1 : 0.4, width: step === i ? 22 : 8 }]} />)}
         </View>
       </LinearGradient>
 
@@ -67,6 +75,12 @@ export default function Onboarding() {
             </View>
             <Text style={[styles.label, tf('bold'), { color: c.text, marginTop: 22 }]}>📍 {t('pickCity')}</Text>
             <CityPicker value={city} onChange={setCity} />
+            <Text style={[styles.label, tf('bold'), { color: c.text, marginTop: 22, marginBottom: 4 }]}>💼 {t('pickCategories')}</Text>
+            <Text style={[tf(), { color: c.sub, fontSize: 12.5, marginBottom: 10 }]}>{t('pickCategoriesHint')}</Text>
+            <View style={styles.cats}>
+              <Chip icon="format-list-bulleted" label={t('allJobs')} active={cats.length === 0} onPress={() => setCats([])} />
+              {ALL_CATEGORIES.map((k) => <Chip key={k} label={t(`cat.${k}`)} active={cats.includes(k)} onPress={() => toggleCat(k)} />)}
+            </View>
           </Animated.View>
         </ScrollView>
       ) : (
@@ -107,6 +121,7 @@ const styles = StyleSheet.create({
   dots: { flexDirection: 'row', gap: 6, marginTop: 16 },
   dot: { height: 8, borderRadius: 4, backgroundColor: '#fff' },
   label: { fontSize: 15, marginBottom: 10 },
+  cats: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   langRow: { flexDirection: 'row', gap: 10 },
   lang: { flex: 1, height: 50, borderRadius: 14, borderWidth: 1.5, alignItems: 'center', justifyContent: 'center' },
   battery: { width: 92, height: 92, borderRadius: 46, alignSelf: 'center', alignItems: 'center', justifyContent: 'center' },
