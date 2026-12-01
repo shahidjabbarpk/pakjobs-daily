@@ -14,7 +14,8 @@ Without the key the function answers `{ "type": "OFF" }` and the app simply hide
 ## Fixed-IP relay
 
 Careerjet only answers API calls from the server IPs declared on the website's "Server IP addresses" tab.
-Vercel has no fixed IP, so `api/jobs.js` calls `relay/relay.mjs`, which runs on the marketing-bot EC2
-(Elastic IP 18.139.102.249) as systemd `careerjet-relay` on 127.0.0.1:4100, published by Caddy at
-https://cj.18.139.102.249.sslip.io. Declare `18.139.102.249` in Careerjet. Update the relay with
-`scp relay/relay.mjs` to `/opt/careerjet-relay/` and `sudo systemctl restart careerjet-relay`.
+Vercel has no fixed IP, so `api/jobs.js` calls a relay with a fixed IP. Since 2026-12-02 it is the shared
+Careerjet relay (Khaleej Rozgar + PakJobs + UK Jobs) on an AWS EC2 in Mumbai, Elastic IP `15.207.9.65`,
+published by Caddy at https://cj.15.207.9.65.sslip.io (setup: `khaleej-rozgar/relay/`). `15.207.9.65` is
+declared for pakjobs-daily.vercel.app in Careerjet. The old marketing-bot EC2 relay (18.139.102.249) is gone.
+When the Oracle Always Free VM is ready, change `API` here and the declared IP in Careerjet.
