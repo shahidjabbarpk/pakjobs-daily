@@ -1,6 +1,15 @@
 {
- "updatedAt": "2026-12-01T07:11:23+05:00",
+ "updatedAt": "2026-12-02T00:23:04+05:00",
  "updates": [
+  {
+   "id": "508f7e0d5a639cc3",
+   "source": "spsc",
+   "kind": "result",
+   "title": "(Click for more info) WRITTEN TEST RESULTS",
+   "url": "https://spsc.gov.pk/recent-annoucement.php",
+   "date": null,
+   "firstSeen": "2026-12-02T00:23:04+05:00"
+  },
   {
    "id": "bc5084ed3318926e",
    "source": "kppsc",
