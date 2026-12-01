@@ -1,6 +1,15 @@
 {
- "updatedAt": "2026-11-30T16:39:36+05:00",
+ "updatedAt": "2026-12-01T07:11:23+05:00",
  "updates": [
+  {
+   "id": "bc5084ed3318926e",
+   "source": "kppsc",
+   "kind": "result",
+   "title": "Interview Result: Provincial Management Service Officer (BPS-17) advertised vide Advertisement No.02/2025 S.No. 01 New",
+   "url": "https://www.kppsc.gov.pk/interview/interview_details/3475",
+   "date": null,
+   "firstSeen": "2026-12-01T07:11:23+05:00"
+  },
   {
    "id": "a07b642e8b5079f8",
    "source": "spsc",
@@ -18,15 +27,6 @@
    "url": "https://spsc.gov.pk/written-and-interview-schedule/Nov2026/Screening_Timetable_CCE2026.pdf",
    "date": null,
    "firstSeen": "2026-11-28T00:59:00+05:00"
-  },
-  {
-   "id": "9c240f5dac4a72b2",
-   "source": "kppsc",
-   "kind": "interview",
-   "title": "Interview Programme for the Month of January, 2027 New",
-   "url": "https://www.kppsc.gov.pk/public/assets/schedule/files/Interview_Program_January_2027.pdf",
-   "date": null,
-   "firstSeen": "2026-11-27T15:55:27+05:00"
   },
   {
    "id": "7cca13d77701ec7e",
@@ -90,15 +90,6 @@
    "url": "https://nts.org.pk/Test&Products/Lists/BUET_Khuzdar_08Nov2026_Keys/Posts.php",
    "date": null,
    "firstSeen": "2026-11-17T18:29:58+05:00"
-  },
-  {
-   "id": "ab02e1bcc06a0564",
-   "source": "kppsc",
-   "kind": "interview",
-   "title": "Interview Programme for the Month of December, 2026",
-   "url": "https://www.kppsc.gov.pk/public/assets/schedule/files/Interview_programme_December_2026.pdf",
-   "date": null,
-   "firstSeen": "2026-11-15T22:13:07+05:00"
   },
   {
    "id": "a9131950093c0c01",
