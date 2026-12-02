@@ -1,6 +1,15 @@
 {
- "updatedAt": "2026-12-02T00:23:04+05:00",
+ "updatedAt": "2026-12-02T21:10:24+05:00",
  "updates": [
+  {
+   "id": "386493f4172f6f56",
+   "source": "spsc",
+   "kind": "schedule",
+   "title": "New: Screening Test of Combined Competitive Examination CCE-2026 (Executive Cadre) in SGA&CD Department.",
+   "url": "https://spsc.gov.pk/written-result/Dec2026/Screening_CCE-2026.pdf",
+   "date": null,
+   "firstSeen": "2026-12-02T21:10:24+05:00"
+  },
   {
    "id": "508f7e0d5a639cc3",
    "source": "spsc",
