@@ -39,3 +39,5 @@ Drafts 1–5 are still unanswered in Play Console — all 6 wait for Shahid's OK
 ## 2026-11-19 run — no new reviews (still 6 total, all 5★; Maria Siddique draft still unposted)
 
 ## 2026-12-02 run — no new reviews (6 reviews, newest Maria Siddique 17 Nov; earlier drafts still unposted)
+
+## 2026-12-03 run — no new reviews (6 reviews; earlier drafts still unposted)
