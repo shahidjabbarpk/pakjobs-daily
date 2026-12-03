@@ -1,6 +1,24 @@
 {
- "updatedAt": "2026-12-02T21:10:24+05:00",
+ "updatedAt": "2026-12-03T23:13:43+05:00",
  "updates": [
+  {
+   "id": "53928dd06a7878bc",
+   "source": "kppsc",
+   "kind": "result",
+   "title": "Interview Result: Provincial Management Service Officer (BPS-17) advertised vide Advertisement No.02/2025 S.No. 01",
+   "url": "https://www.kppsc.gov.pk/interview/interview_details/3475",
+   "date": null,
+   "firstSeen": "2026-12-03T23:13:43+05:00"
+  },
+  {
+   "id": "471a94f363d0ba8f",
+   "source": "spsc",
+   "kind": "schedule",
+   "title": "(Click for more info) TIME TABLE / SCHEDULE",
+   "url": "https://spsc.gov.pk/recent-annoucement.php",
+   "date": null,
+   "firstSeen": "2026-12-03T23:13:43+05:00"
+  },
   {
    "id": "386493f4172f6f56",
    "source": "spsc",
@@ -9,24 +27,6 @@
    "url": "https://spsc.gov.pk/written-result/Dec2026/Screening_CCE-2026.pdf",
    "date": null,
    "firstSeen": "2026-12-02T21:10:24+05:00"
-  },
-  {
-   "id": "508f7e0d5a639cc3",
-   "source": "spsc",
-   "kind": "result",
-   "title": "(Click for more info) WRITTEN TEST RESULTS",
-   "url": "https://spsc.gov.pk/recent-annoucement.php",
-   "date": null,
-   "firstSeen": "2026-12-02T00:23:04+05:00"
-  },
-  {
-   "id": "bc5084ed3318926e",
-   "source": "kppsc",
-   "kind": "result",
-   "title": "Interview Result: Provincial Management Service Officer (BPS-17) advertised vide Advertisement No.02/2025 S.No. 01 New",
-   "url": "https://www.kppsc.gov.pk/interview/interview_details/3475",
-   "date": null,
-   "firstSeen": "2026-12-01T07:11:23+05:00"
   },
   {
    "id": "a07b642e8b5079f8",
