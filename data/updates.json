@@ -1,6 +1,15 @@
 {
- "updatedAt": "2026-12-03T23:13:43+05:00",
+ "updatedAt": "2026-12-04T14:43:21+05:00",
  "updates": [
+  {
+   "id": "7c6c7b070e4c8536",
+   "source": "kppsc",
+   "kind": "schedule",
+   "title": "3: PMS Written Exam",
+   "url": "https://www.kppsc.gov.pk/e_letter_pms",
+   "date": null,
+   "firstSeen": "2026-12-04T14:43:21+05:00"
+  },
   {
    "id": "53928dd06a7878bc",
    "source": "kppsc",
