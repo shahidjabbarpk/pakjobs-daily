@@ -41,3 +41,14 @@ Drafts 1–5 are still unanswered in Play Console — all 6 wait for Shahid's OK
 ## 2026-12-02 run — no new reviews (6 reviews, newest Maria Siddique 17 Nov; earlier drafts still unposted)
 
 ## 2026-12-03 run — no new reviews (6 reviews; earlier drafts still unposted)
+
+## 2026-12-04 run — 3 new reviews (all 5★), DRAFTS only, not posted (earlier drafts still unposted)
+
+- Engr. 83 (4 Dec): "Very convenient and useful app..."
+  Draft: Thank you so much! We're glad you find the app easy to use. New jobs are added regularly, and job alerts with last-date reminders can help you apply in time. Best of luck!
+
+- M. Rehman (4 Dec): "Excellent App for Finding Government Jobs in Pakistan! ..." (review has a "I would love..." suggestion at the end — read the full text in Console before posting)
+  Draft: Thank you for the kind words and encouragement! We're happy the app is helpful for students, fresh graduates and job seekers. We're working to keep improving it, and your suggestions are always welcome at support@itgreenservices.com.
+
+- Saddam Khan (4 Dec): "Thanks for providing me easy way to find job, I have got job by using this app"
+  Draft: Congratulations on your new job, Saddam! This is wonderful news and it made our day. Wishing you great success. If the app helps your friends too, please share it with them.
