@@ -1,6 +1,33 @@
 {
- "updatedAt": "2026-12-04T14:43:21+05:00",
+ "updatedAt": "2026-12-05T00:07:12+05:00",
  "updates": [
+  {
+   "id": "dc8a93a230fcde8b",
+   "source": "spsc",
+   "kind": "schedule",
+   "title": "Screening Test of Combined Competitive Examination CCE-2026 (Executive Cadre) in SGA&CD Department.",
+   "url": "https://spsc.gov.pk/written-result/Dec2026/Screening_CCE-2026.pdf",
+   "date": null,
+   "firstSeen": "2026-12-05T00:07:12+05:00"
+  },
+  {
+   "id": "0a0370d3197de1fa",
+   "source": "nts",
+   "kind": "result",
+   "title": "Gujranwala Electric Power Company (GEPCO) Career Opportunities (Answer Keys)",
+   "url": "https://nts.org.pk/Test&Products/Lists/GEPCO_29_11_2026_Keys/Posts.php",
+   "date": null,
+   "firstSeen": "2026-12-05T00:07:12+05:00"
+  },
+  {
+   "id": "223cc7163223be43",
+   "source": "nts",
+   "kind": "result",
+   "title": "Mir Chakar Khan Rind University, Sibi (Hiring of Faculty Members) (Answer Keys)",
+   "url": "https://nts.org.pk/Test&Products/Lists/MirChakar_29_11_2026_Keys/Posts.php",
+   "date": null,
+   "firstSeen": "2026-12-05T00:07:12+05:00"
+  },
   {
    "id": "7c6c7b070e4c8536",
    "source": "kppsc",
@@ -27,15 +54,6 @@
    "url": "https://spsc.gov.pk/recent-annoucement.php",
    "date": null,
    "firstSeen": "2026-12-03T23:13:43+05:00"
-  },
-  {
-   "id": "386493f4172f6f56",
-   "source": "spsc",
-   "kind": "schedule",
-   "title": "New: Screening Test of Combined Competitive Examination CCE-2026 (Executive Cadre) in SGA&CD Department.",
-   "url": "https://spsc.gov.pk/written-result/Dec2026/Screening_CCE-2026.pdf",
-   "date": null,
-   "firstSeen": "2026-12-02T21:10:24+05:00"
   },
   {
    "id": "a07b642e8b5079f8",
@@ -304,24 +322,6 @@
    "kind": "schedule",
    "title": "It is to inform all the candidates of Combined Competitive Examination-2026 (CCE-2026) that the \"Screening Test\" scheduled to be held on 24th October, 2026 is hereby postponed.",
    "url": "https://spsc.gov.pk/recent-announcements/Oct2026/PN_CCE-2026_postponed.pdf",
-   "date": null,
-   "firstSeen": "2026-11-02T03:51:49+05:00"
-  },
-  {
-   "id": "3796ff8081d5f36a",
-   "source": "nts",
-   "kind": "result",
-   "title": "District & Session Judge, Tharparkar (Career Opportunities) (Answer Keys)",
-   "url": "https://nts.org.pk/Test&Products/Lists/DSC_Tharparker_10_2026_Keys/Posts.php",
-   "date": null,
-   "firstSeen": "2026-11-02T03:51:49+05:00"
-  },
-  {
-   "id": "20510713c855d53f",
-   "source": "nts",
-   "kind": "result",
-   "title": "Sindh High Court (Recruitment Test For the Post of Junior Office Associate) (Answer Keys)",
-   "url": "https://nts.org.pk/Test&Products/Lists/SHC_22_23_08_2026_Keys/Posts.php",
    "date": null,
    "firstSeen": "2026-11-02T03:51:49+05:00"
   },
