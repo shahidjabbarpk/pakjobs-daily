@@ -1,4 +1,183 @@
 {
- "updatedAt": "2026-12-06T15:25:34+05:00",
- "jobs": []
+ "updatedAt": "2026-12-07T00:17:41+05:00",
+ "jobs": [
+  {
+   "id": "6a99d30171a72731",
+   "source": "njp",
+   "title": "Attendant, Centre of Excellence for Autism Spectrum Disorder, Islamabad",
+   "organization": "Ministry of Federal Education and Professional Training",
+   "category": "govt",
+   "cities": [
+    "Islamabad"
+   ],
+   "qualification": "Matric",
+   "url": "https://www.njp.gov.pk/jobs/10758",
+   "description": "Matriculation\nAt least 02 years of relevant experience.\nJob Location; Islamabad\nminimum age 18 years, maximum 30 years and general age relaxation as per Government rules",
+   "grade": "PPS-1",
+   "jobType": "Contract",
+   "vacancies": 5,
+   "postedDate": "2026-12-06",
+   "lastDate": "2026-12-20",
+   "applyUrl": "https://www.njp.gov.pk/jobs/10758",
+   "firstSeen": "2026-12-07T00:17:41+05:00"
+  },
+  {
+   "id": "407003d28fc1ab42",
+   "source": "njp",
+   "title": "Naib Qasid, Centre of Excellence for Autism Spectrum Disorder, Islamabad",
+   "organization": "Ministry of Federal Education and Professional Training",
+   "category": "govt",
+   "cities": [
+    "Islamabad"
+   ],
+   "qualification": "Matric",
+   "url": "https://www.njp.gov.pk/jobs/10757",
+   "description": "Matriculation\nAt least 02 years of relevant experience.\nJob Location; Islamabad\nminimum age 18 years, maximum 30 years and general age relaxation as per Government rules",
+   "grade": "PPS-1",
+   "jobType": "Contract",
+   "vacancies": 3,
+   "postedDate": "2026-12-06",
+   "lastDate": "2026-12-20",
+   "applyUrl": "https://www.njp.gov.pk/jobs/10757",
+   "firstSeen": "2026-12-07T00:17:41+05:00"
+  },
+  {
+   "id": "9eee030322704d32",
+   "source": "njp",
+   "title": "Driver, Centre of Excellence for Autism Spectrum Disorder, Islamabad",
+   "organization": "Ministry of Federal Education and Professional Training",
+   "category": "govt",
+   "cities": [
+    "Islamabad"
+   ],
+   "qualification": "Matric",
+   "url": "https://www.njp.gov.pk/jobs/10756",
+   "description": "Matriculation\nValid driving license holder and well versed in the traffic rules. At least 03 years of relevant experience\nJob Location; Islamabad\nMaximum 3 years, general age relaxation as per Government rules",
+   "grade": "PPS-1",
+   "jobType": "Contract",
+   "vacancies": 3,
+   "postedDate": "2026-12-06",
+   "lastDate": "2026-12-20",
+   "applyUrl": "https://www.njp.gov.pk/jobs/10756",
+   "firstSeen": "2026-12-07T00:17:41+05:00"
+  },
+  {
+   "id": "70f83dea33416b3f",
+   "source": "njp",
+   "title": "Lower Division Clerk (LDC), Centre of Excellence for Autism Spectrum Disorder, Islamabad",
+   "organization": "Ministry of Federal Education and Professional Training",
+   "category": "govt",
+   "cities": [
+    "Islamabad"
+   ],
+   "qualification": "Matric",
+   "url": "https://www.njp.gov.pk/jobs/10755",
+   "description": "Matriculation with Minimum typing speed of 30 w.p.m\nAt least 02 years of relevant experience in relevant field and record maintenance with sufficient computer knowledge, three-week NITB Basic IT Training Course, including MS Office, during probation.\nJob Location; Islamabad\nminimum age 18 years, maximum 28 and general age relaxation as per Government rules",
+   "grade": "PPS-4",
+   "jobType": "Contract",
+   "vacancies": 2,
+   "postedDate": "2026-12-06",
+   "lastDate": "2026-12-20",
+   "applyUrl": "https://www.njp.gov.pk/jobs/10755",
+   "firstSeen": "2026-12-07T00:17:41+05:00"
+  },
+  {
+   "id": "34e5bec6db83af80",
+   "source": "njp",
+   "title": "UDC, Centre of Excellence for Autism Spectrum Disorder, Islamabad",
+   "organization": "Ministry of Federal Education and Professional Training",
+   "category": "govt",
+   "cities": [
+    "Islamabad"
+   ],
+   "qualification": "Intermediate",
+   "url": "https://www.njp.gov.pk/jobs/10754",
+   "description": "Intermediate (at least 2nd Division), with knowledge in relevant field and computer. Bachelor's degree in Commerce/Accounting will be preferred.\nAt 2 least 02 years of relevant experience in relevant field and record maintenance. three-week NITB Basic IT Training Course, including MS Office, during probation.\nminimum age 18 years, maximum 28 and years general age relaxation as per Government rules",
+   "grade": "PPS-4",
+   "jobType": "Contract",
+   "vacancies": 1,
+   "postedDate": "2026-12-06",
+   "lastDate": "2026-12-20",
+   "applyUrl": "https://www.njp.gov.pk/jobs/10754",
+   "firstSeen": "2026-12-07T00:17:41+05:00"
+  },
+  {
+   "id": "7cb4d73decdba25a",
+   "source": "njp",
+   "title": "Senior Account Clerk / Accountant Clerk, Centre of Excellence for Autism Spectrum Disorder, Islamabad",
+   "organization": "Ministry of Federal Education and Professional Training",
+   "category": "govt",
+   "cities": [
+    "Islamabad"
+   ],
+   "qualification": "Intermediate",
+   "url": "https://www.njp.gov.pk/jobs/10753",
+   "description": "Intermediate (at least 2nd Division), with knowledge of accounting, bookkeeping and computer applications. Bachelor's degree in Commerce/Accounting will be preferred.\nAt least 02 years of relevant experience in accounts, bookkeeping, financial record maintenance or office accounting. three-week NITB Basic IT Training Course, including MS Office, during probation.\nJob location; Islamabad\nminimum age 18 years, maximum 28 and general age relaxation as per Government rules",
+   "grade": "PPS-4",
+   "jobType": "Contract",
+   "vacancies": 1,
+   "postedDate": "2026-12-06",
+   "lastDate": "2026-12-20",
+   "applyUrl": "https://www.njp.gov.pk/jobs/10753",
+   "firstSeen": "2026-12-07T00:17:41+05:00"
+  },
+  {
+   "id": "ec79d88b7b8a720d",
+   "source": "njp",
+   "title": "Assistant, Centre of Excellence for Autism Spectrum Disorder, Islamabad",
+   "organization": "Ministry of Federal Education and Professional Training",
+   "category": "govt",
+   "cities": [
+    "Islamabad"
+   ],
+   "qualification": "Bachelor",
+   "url": "https://www.njp.gov.pk/jobs/10752",
+   "description": "Bachelor's degree (at least 2nd Division) from an HEC-recognized university.\nAt least 02 years of relevant post-qualification experience. six-week NITB Basic IT Training Course, including MS Office, during probation\nJob Location; Islamabad\nminimum age 18 years, Maximum 28 and general age relaxation as per Government rules",
+   "grade": "PPS-5",
+   "jobType": "Contract",
+   "vacancies": 1,
+   "postedDate": "2026-12-06",
+   "lastDate": "2026-12-20",
+   "applyUrl": "https://www.njp.gov.pk/jobs/10752",
+   "firstSeen": "2026-12-07T00:17:41+05:00"
+  },
+  {
+   "id": "29f94c65475bb978",
+   "source": "njp",
+   "title": "IT/MIS Expert, Centre of Excellence for Autism Spectrum Disorder, Islamabad",
+   "organization": "Ministry of Federal Education and Professional Training",
+   "category": "it",
+   "cities": [
+    "Islamabad"
+   ],
+   "qualification": "Masters",
+   "url": "https://www.njp.gov.pk/jobs/10751",
+   "description": "Master's degree (16 years of education) in Computer Science, Information Technology, Software Engineering, Information Systems or equivalent from an HEC-recognized university.\nAt least 04 years of relevant post-qualification experience in IT/MIS, database management, software systems, data management or related fields.\nJob Location; Islamabad\nminimum age 22 years, Maximum 30 and age relaxation as per Government rules",
+   "grade": "PPS-7",
+   "jobType": "Contract",
+   "vacancies": 2,
+   "postedDate": "2026-12-06",
+   "lastDate": "2026-12-20",
+   "applyUrl": "https://www.njp.gov.pk/jobs/10751",
+   "firstSeen": "2026-12-07T00:17:41+05:00"
+  },
+  {
+   "id": "ff91c5ae273fe36a",
+   "source": "njp",
+   "title": "Director General Cloud",
+   "organization": "Ministry of Information Technology and Telecommunication (MOITT)",
+   "category": "it",
+   "cities": [],
+   "qualification": "Masters",
+   "url": "https://www.njp.gov.pk/jobs/10738",
+   "description": "TERMS OF REFERENCE\nMinistry of Information Technology and Telecommunication is entrusted to formulate policies aimed at improving the National Information and Communication Technology (ICT) Infrastructure and Services, to transform Pakistan into a knowledge-based economy by ensuring provision of reliable and affordable information and communication technology enabled services. To set the strategic direction for seamless cloud adoption across the country and ensure the functional and technical implementation of the Pakistan Cloud First Policy (PCFP), this Ministry invites applications from dynamic professionals for the post of Director General (Cloud), SPPS-I, as per details given below: -\nQualification:\nMasters or equivalent in a relevant field (e.g., Computer Science / Engineering, IT, Software Engineering, Electrical / Telecom Engineering, Business Administration, Management Sciences, or other ICT-related disciplines). Relevant international certifications in enterprise architecture, cloud\ninfrastructure, or cybersecurity will be highly preferred.\nExperience:\nMinimum 10 years of relevant professional experience, with a strong emphasis on complex project lifecycles and enterprise-scale IT transformations.\nWorking experience of C-Level / Senior Management position in a reputable organization, preferably large telecom / financial institutions / other regulated organizations.\nSector Knowledge:\nStrong background of managing the Cloud Service Provider (CSP) organizations, including rigorous vendor evaluation and technical validation.\nExperience working in public affairs or a policy-driven regulated environment, coupled with hands-on technical execution.\nStrong knowledge of the Pakistani ICT sector, in public, semi-private or private sector.\nExperience in enterprise-wide digital transformations, including the complex migration of mission-critical core systems to modern, scalable cloud ecosystems.\nKey Requirements:\nOperational & Technical Leadership: Strong grasp of technology domains including cloud computing, cybersecurity, data protection, and e-commerce. Deep expertise in orchestrating comprehensive ecosystem rollouts, system migrations, and advanced architecture design.\nVendor Ecosystem Management: Extensive practical experience in managing technology portfolios, defining technical baselines, and identifying skill or documentation gaps during complex vendor evaluations.\nEngagements Execution: Demonstrated track record of engaging with public sector organiza",
+   "grade": "SPPS-I",
+   "jobType": "Contract",
+   "vacancies": 1,
+   "postedDate": "2026-12-06",
+   "lastDate": "2026-12-20",
+   "applyUrl": "https://www.njp.gov.pk/jobs/10738",
+   "firstSeen": "2026-12-07T00:17:41+05:00"
+  }
+ ]
 }
