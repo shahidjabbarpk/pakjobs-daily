@@ -1,6 +1,15 @@
 {
- "updatedAt": "2026-12-07T06:53:14+05:00",
+ "updatedAt": "2026-12-07T16:36:59+05:00",
  "updates": [
+  {
+   "id": "9d8ba62cae554eea",
+   "source": "bpsc",
+   "kind": "interview",
+   "title": "Press Release Dated 07-12-2026. Interview for the post of IT Teacher B-17.",
+   "url": "https://www.bpsc.gob.pk/uploads/Interview/1796635927.jpg",
+   "date": "2026-12-07",
+   "firstSeen": "2026-12-07T16:36:59+05:00"
+  },
   {
    "id": "dc8a93a230fcde8b",
    "source": "spsc",
@@ -395,15 +404,6 @@
    "title": "Interview of MCqs test press release Dated 06-10-2026",
    "url": "https://www.bpsc.gob.pk/uploads/Interview/1791353446.jpeg",
    "date": "2026-10-06",
-   "firstSeen": "2026-11-02T03:51:49+05:00"
-  },
-  {
-   "id": "e1b53887aa7ec7d8",
-   "source": "bpsc",
-   "kind": "interview",
-   "title": "Press Release - Interview Schedule against various posts (11-09-2026)",
-   "url": "https://www.bpsc.gob.pk/uploads/Interview/1789132406.pdf",
-   "date": "2026-09-11",
    "firstSeen": "2026-11-02T03:51:49+05:00"
   }
  ]
