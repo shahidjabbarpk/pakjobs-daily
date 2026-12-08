@@ -1,4 +1,25 @@
 {
- "updatedAt": "2026-12-08T07:03:45+05:00",
- "jobs": []
+ "updatedAt": "2026-12-08T18:16:38+05:00",
+ "jobs": [
+  {
+   "id": "183f6d4f5578cdfb",
+   "source": "njp",
+   "title": "Director",
+   "organization": "National Counter Terrorism Authority-NACTA",
+   "category": "govt",
+   "cities": [],
+   "qualification": "Bachelor",
+   "url": "https://www.njp.gov.pk/jobs/10759",
+   "description": "Academic Qualification: Bachelor/Master\nMilitary Qualification: Intelligence Staff Course\nLieutenant Colonel Retired from Pak Army\nPreferably must have served in field of intelligence as well as intelligence staff\nMinimum 5 years’ experience of intelligence duties",
+   "grade": "BPS-19",
+   "jobType": "Contract",
+   "vacancies": 1,
+   "ageLimit": "Max: 50 years",
+   "postedDate": "2026-12-08",
+   "lastDate": "2026-12-21",
+   "logo": "https://www.njp.gov.pk/images/profiles/insg-National-Counter-Terrorism-Authority-NACTA-6364962202231259.png",
+   "applyUrl": "https://www.njp.gov.pk/jobs/10759",
+   "firstSeen": "2026-12-08T18:16:38+05:00"
+  }
+ ]
 }

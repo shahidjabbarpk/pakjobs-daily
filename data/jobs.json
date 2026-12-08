@@ -1,6 +1,26 @@
 {
- "updatedAt": "2026-12-08T07:03:45+05:00",
+ "updatedAt": "2026-12-08T18:16:38+05:00",
  "jobs": [
+  {
+   "id": "183f6d4f5578cdfb",
+   "source": "njp",
+   "title": "Director",
+   "organization": "National Counter Terrorism Authority-NACTA",
+   "category": "govt",
+   "cities": [],
+   "qualification": "Bachelor",
+   "url": "https://www.njp.gov.pk/jobs/10759",
+   "description": "Academic Qualification: Bachelor/Master\nMilitary Qualification: Intelligence Staff Course\nLieutenant Colonel Retired from Pak Army\nPreferably must have served in field of intelligence as well as intelligence staff\nMinimum 5 years’ experience of intelligence duties",
+   "grade": "BPS-19",
+   "jobType": "Contract",
+   "vacancies": 1,
+   "ageLimit": "Max: 50 years",
+   "postedDate": "2026-12-08",
+   "lastDate": "2026-12-21",
+   "logo": "https://www.njp.gov.pk/images/profiles/insg-National-Counter-Terrorism-Authority-NACTA-6364962202231259.png",
+   "applyUrl": "https://www.njp.gov.pk/jobs/10759",
+   "firstSeen": "2026-12-08T18:16:38+05:00"
+  },
   {
    "id": "6a99d30171a72731",
    "source": "njp",
@@ -233,25 +253,6 @@
    "firstSeen": "2026-12-05T00:07:12+05:00"
   },
   {
-   "id": "c62474af01dae689",
-   "source": "njp",
-   "title": "Land Management and Resettlement Specialist",
-   "organization": "Ministry of Planning, Development & Special Initiatives",
-   "category": "govt",
-   "cities": [],
-   "qualification": null,
-   "url": "https://www.njp.gov.pk/jobs/10749",
-   "description": "Develop and implement land management plans.\nConduct research on land use and management.\nFormulate project proposals for sustainable land and water management.\nProvide expert advice on land and water resources management.",
-   "grade": "PPS-9",
-   "jobType": "Contract",
-   "vacancies": 1,
-   "ageLimit": "Max: 62 years",
-   "postedDate": "2026-12-04",
-   "lastDate": "2026-12-18",
-   "applyUrl": "https://www.njp.gov.pk/jobs/10749",
-   "firstSeen": "2026-12-05T00:07:12+05:00"
-  },
-  {
    "id": "dc5e9da0d0fb8c3c",
    "source": "njp",
    "title": "Sector Specialist - Financial Analyst",
@@ -401,6 +402,25 @@
    "postedDate": "2026-12-04",
    "lastDate": "2026-12-18",
    "applyUrl": "https://www.njp.gov.pk/jobs/10748",
+   "firstSeen": "2026-12-05T00:07:12+05:00"
+  },
+  {
+   "id": "c62474af01dae689",
+   "source": "njp",
+   "title": "Land Management and Resettlement Specialist",
+   "organization": "Ministry of Planning, Development & Special Initiatives",
+   "category": "govt",
+   "cities": [],
+   "qualification": null,
+   "url": "https://www.njp.gov.pk/jobs/10749",
+   "description": "Develop and implement land management plans.\nConduct research on land use and management.\nFormulate project proposals for sustainable land and water management.\nProvide expert advice on land and water resources management.",
+   "grade": "PPS-9",
+   "jobType": "Contract",
+   "vacancies": 1,
+   "ageLimit": "Max: 62 years",
+   "postedDate": "2026-12-04",
+   "lastDate": "2026-12-18",
+   "applyUrl": "https://www.njp.gov.pk/jobs/10749",
    "firstSeen": "2026-12-05T00:07:12+05:00"
   },
   {
