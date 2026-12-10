@@ -1,6 +1,229 @@
 {
- "updatedAt": "2026-12-10T08:07:06+05:00",
+ "updatedAt": "2026-12-10T23:18:09+05:00",
  "jobs": [
+  {
+   "id": "6a1d854cc4c5778b",
+   "source": "njp",
+   "title": "Sanitary Worker",
+   "organization": "Collectorate of Customs Appraisement Taftan",
+   "category": "govt",
+   "cities": [
+    "Balochistan"
+   ],
+   "qualification": "Middle",
+   "url": "https://www.njp.gov.pk/jobs/10796",
+   "description": "primary pass",
+   "grade": "BPS-01",
+   "jobType": "Regular",
+   "vacancies": 1,
+   "domicile": "Balochistan",
+   "ageLimit": "Max: 30 years",
+   "postedDate": "2026-12-10",
+   "lastDate": "2026-12-20",
+   "applyUrl": "https://www.njp.gov.pk/jobs/10796",
+   "firstSeen": "2026-12-10T23:18:09+05:00"
+  },
+  {
+   "id": "212af0a19b79f7ec",
+   "source": "njp",
+   "title": "Naib Qasid",
+   "organization": "Collectorate of Customs Appraisement Taftan",
+   "category": "govt",
+   "cities": [
+    "Balochistan"
+   ],
+   "qualification": "Middle",
+   "url": "https://www.njp.gov.pk/jobs/10795",
+   "description": "primary pass",
+   "grade": "BPS-01",
+   "jobType": "Regular",
+   "vacancies": 5,
+   "domicile": "Balochistan",
+   "ageLimit": "Max: 30 years",
+   "postedDate": "2026-12-10",
+   "lastDate": "2026-12-20",
+   "applyUrl": "https://www.njp.gov.pk/jobs/10795",
+   "firstSeen": "2026-12-10T23:18:09+05:00"
+  },
+  {
+   "id": "4905f2c9f37fae89",
+   "source": "njp",
+   "title": "Driver",
+   "organization": "Collectorate of Customs Appraisement Taftan",
+   "category": "govt",
+   "cities": [
+    "Balochistan"
+   ],
+   "qualification": "Middle",
+   "url": "https://www.njp.gov.pk/jobs/10794",
+   "description": "Primary Pass\nValid driving License",
+   "grade": "BPS-04",
+   "jobType": "Regular",
+   "vacancies": 3,
+   "domicile": "Balochistan",
+   "ageLimit": "Max: 35 years",
+   "postedDate": "2026-12-10",
+   "lastDate": "2026-12-20",
+   "applyUrl": "https://www.njp.gov.pk/jobs/10794",
+   "firstSeen": "2026-12-10T23:18:09+05:00"
+  },
+  {
+   "id": "65bda02c6297aca9",
+   "source": "njp",
+   "title": "UDC",
+   "organization": "Collectorate of Customs Appraisement Taftan",
+   "category": "govt",
+   "cities": [
+    "Balochistan"
+   ],
+   "qualification": "Intermediate",
+   "url": "https://www.njp.gov.pk/jobs/10793",
+   "description": "INTERMEDIATE",
+   "grade": "BPS-13",
+   "jobType": "Regular",
+   "vacancies": 1,
+   "domicile": "Balochistan",
+   "ageLimit": "Max: 30 years",
+   "postedDate": "2026-12-10",
+   "lastDate": "2026-12-20",
+   "applyUrl": "https://www.njp.gov.pk/jobs/10793",
+   "firstSeen": "2026-12-10T23:18:09+05:00"
+  },
+  {
+   "id": "c0e1cd1c1fb2f4ca",
+   "source": "njp",
+   "title": "Stenotypist",
+   "organization": "Collectorate of Customs Appraisement Taftan",
+   "category": "govt",
+   "cities": [
+    "Balochistan"
+   ],
+   "qualification": "Intermediate",
+   "url": "https://www.njp.gov.pk/jobs/10792",
+   "description": "Intermediate\nMinimum speed 80/40 w.p.m in short hand/typing\nmust be computer literate",
+   "grade": "BPS-14",
+   "jobType": "Regular",
+   "vacancies": 1,
+   "domicile": "Balochistan",
+   "ageLimit": "Max: 30 years",
+   "postedDate": "2026-12-10",
+   "lastDate": "2026-12-20",
+   "applyUrl": "https://www.njp.gov.pk/jobs/10792",
+   "firstSeen": "2026-12-10T23:18:09+05:00"
+  },
+  {
+   "id": "22d3a409c25fc644",
+   "source": "njp",
+   "title": "Driver",
+   "organization": "Directorate of Transit Trade Gwadar",
+   "category": "govt",
+   "cities": [
+    "Gwadar",
+    "Balochistan"
+   ],
+   "qualification": "Middle",
+   "url": "https://www.njp.gov.pk/jobs/10781",
+   "description": "Driver.\nQualification: Primary Pass\nExperience: The required Qualifications for the post of Driver are Primary Pass, a valid driving license, and being well-versed in traffic rules.\nJob Location: District Gwadar, Civil Division of Makran and Lasbela, Balochistan\nJob Description: The selected candidate will be responsible for performing assigned duties, driving official vehicles for transporting officers, following traffic laws, and ensuring compliance with organizational policies and procedures.",
+   "grade": "BPS-04",
+   "jobType": "Regular",
+   "vacancies": 1,
+   "domicile": "Balochistan",
+   "ageLimit": "Max: 35 years",
+   "postedDate": "2026-12-10",
+   "lastDate": "2026-12-20",
+   "applyUrl": "https://www.njp.gov.pk/jobs/10781",
+   "firstSeen": "2026-12-10T23:18:09+05:00"
+  },
+  {
+   "id": "4742c1bc54b1d115",
+   "source": "njp",
+   "title": "Naib Qasid",
+   "organization": "Collectorate of Customs Appraisement Quetta",
+   "category": "govt",
+   "cities": [
+    "Quetta",
+    "Balochistan"
+   ],
+   "qualification": "Middle",
+   "url": "https://www.njp.gov.pk/jobs/10780",
+   "description": "Primary pass.",
+   "grade": "BPS-01",
+   "jobType": "Regular",
+   "vacancies": 3,
+   "domicile": "Balochistan",
+   "ageLimit": "Max: 30 years",
+   "postedDate": "2026-12-10",
+   "lastDate": "2026-12-20",
+   "applyUrl": "https://www.njp.gov.pk/jobs/10780",
+   "firstSeen": "2026-12-10T23:18:09+05:00"
+  },
+  {
+   "id": "e76efaa57661dd2b",
+   "source": "njp",
+   "title": "Driver",
+   "organization": "Collectorate of Customs Appraisement Quetta",
+   "category": "govt",
+   "cities": [
+    "Quetta",
+    "Balochistan"
+   ],
+   "qualification": "Middle",
+   "url": "https://www.njp.gov.pk/jobs/10779",
+   "description": "Primary pass.\nValid driving license holder and well versed with the traffic rules",
+   "grade": "BPS-04",
+   "jobType": "Regular",
+   "vacancies": 4,
+   "domicile": "Balochistan",
+   "ageLimit": "Max: 35 years",
+   "postedDate": "2026-12-10",
+   "lastDate": "2026-12-20",
+   "applyUrl": "https://www.njp.gov.pk/jobs/10779",
+   "firstSeen": "2026-12-10T23:18:09+05:00"
+  },
+  {
+   "id": "03a6368640ab6e65",
+   "source": "njp",
+   "title": "Naib Qasid",
+   "organization": "Collectorate of Customs Enforcement, Gadani",
+   "category": "govt",
+   "cities": [
+    "Balochistan"
+   ],
+   "qualification": "Middle",
+   "url": "https://www.njp.gov.pk/jobs/10778",
+   "description": "Qualification/Experience\ni: Qualification: Primary Pass\nii: Job Description: The selected candidate will be responsible for performing assigned duties, managing relevant tasks, and ensuring compliance with organizational policies and procedures.",
+   "grade": "BPS-01",
+   "jobType": "Regular",
+   "vacancies": 9,
+   "domicile": "Balochistan",
+   "ageLimit": "Max: 30 years",
+   "postedDate": "2026-12-10",
+   "lastDate": "2026-12-20",
+   "applyUrl": "https://www.njp.gov.pk/jobs/10778",
+   "firstSeen": "2026-12-10T23:18:09+05:00"
+  },
+  {
+   "id": "fdf0326161141853",
+   "source": "njp",
+   "title": "Mali",
+   "organization": "Collectorate of Customs Enforcement, Gadani",
+   "category": "govt",
+   "cities": [
+    "Balochistan"
+   ],
+   "qualification": "Middle",
+   "url": "https://www.njp.gov.pk/jobs/10777",
+   "description": "Qualification/Experience\ni: Primary Pass\nii: Job Description: The selected candidate will be responsible for performing assigned duties, managing relevant tasks, and ensuring compliance with organizational policies and procedures.",
+   "grade": "BPS-01",
+   "jobType": "Regular",
+   "vacancies": 1,
+   "domicile": "Balochistan",
+   "ageLimit": "Max: 30 years",
+   "postedDate": "2026-12-10",
+   "lastDate": "2026-12-20",
+   "applyUrl": "https://www.njp.gov.pk/jobs/10777",
+   "firstSeen": "2026-12-10T23:18:09+05:00"
+  },
   {
    "id": "639969e47fd8dcb3",
    "source": "nts",
@@ -13,6 +236,23 @@
    "applyUrl": "https://nts.org.pk/Test&Products/Announced/12_26/NTS_Dec_2026/NTS.php",
    "description": "Recruitment test conducted through NTS. Open the official NTS page for posts, eligibility, test date and online application.",
    "firstSeen": "2026-12-10T08:07:06+05:00"
+  },
+  {
+   "id": "dabfa5c25c8426e1",
+   "source": "bpsc",
+   "title": "BPSC Advertisement no 2026-10.",
+   "organization": "Balochistan Public Service Commission",
+   "category": "psc",
+   "cities": [
+    "Balochistan"
+   ],
+   "qualification": null,
+   "url": "https://www.bpsc.gob.pk/uploads/Jobs/1796814893.pdf",
+   "advertImage": "https://www.bpsc.gob.pk/uploads/Jobs/1796814893.pdf",
+   "postedDate": "2026-12-09",
+   "applyUrl": "https://www.bpsc.gob.pk/",
+   "description": "Balochistan Public Service Commission advertisement. Open the official advertisement for posts, eligibility, age limit and last date.",
+   "firstSeen": "2026-12-09T16:28:59+05:00"
   },
   {
    "id": "7b5814b17a22f991",
@@ -146,23 +386,6 @@
    "firstSeen": "2026-12-09T16:28:59+05:00"
   },
   {
-   "id": "dabfa5c25c8426e1",
-   "source": "bpsc",
-   "title": "BPSC Advertisement no 2026-10.",
-   "organization": "Balochistan Public Service Commission",
-   "category": "psc",
-   "cities": [
-    "Balochistan"
-   ],
-   "qualification": null,
-   "url": "https://www.bpsc.gob.pk/uploads/Jobs/1796814893.pdf",
-   "advertImage": "https://www.bpsc.gob.pk/uploads/Jobs/1796814893.pdf",
-   "postedDate": "2026-12-09",
-   "applyUrl": "https://www.bpsc.gob.pk/",
-   "description": "Balochistan Public Service Commission advertisement. Open the official advertisement for posts, eligibility, age limit and last date.",
-   "firstSeen": "2026-12-09T16:28:59+05:00"
-  },
-  {
    "id": "183f6d4f5578cdfb",
    "source": "njp",
    "title": "Director",
@@ -181,46 +404,6 @@
    "logo": "https://www.njp.gov.pk/images/profiles/insg-National-Counter-Terrorism-Authority-NACTA-6364962202231259.png",
    "applyUrl": "https://www.njp.gov.pk/jobs/10759",
    "firstSeen": "2026-12-08T18:16:38+05:00"
-  },
-  {
-   "id": "6a99d30171a72731",
-   "source": "njp",
-   "title": "Attendant, Centre of Excellence for Autism Spectrum Disorder, Islamabad",
-   "organization": "Ministry of Federal Education and Professional Training",
-   "category": "govt",
-   "cities": [
-    "Islamabad"
-   ],
-   "qualification": "Matric",
-   "url": "https://www.njp.gov.pk/jobs/10758",
-   "description": "Matriculation\nAt least 02 years of relevant experience.\nJob Location; Islamabad\nminimum age 18 years, maximum 30 years and general age relaxation as per Government rules",
-   "grade": "PPS-1",
-   "jobType": "Contract",
-   "vacancies": 5,
-   "postedDate": "2026-12-06",
-   "lastDate": "2026-12-20",
-   "applyUrl": "https://www.njp.gov.pk/jobs/10758",
-   "firstSeen": "2026-12-07T00:17:41+05:00"
-  },
-  {
-   "id": "407003d28fc1ab42",
-   "source": "njp",
-   "title": "Naib Qasid, Centre of Excellence for Autism Spectrum Disorder, Islamabad",
-   "organization": "Ministry of Federal Education and Professional Training",
-   "category": "govt",
-   "cities": [
-    "Islamabad"
-   ],
-   "qualification": "Matric",
-   "url": "https://www.njp.gov.pk/jobs/10757",
-   "description": "Matriculation\nAt least 02 years of relevant experience.\nJob Location; Islamabad\nminimum age 18 years, maximum 30 years and general age relaxation as per Government rules",
-   "grade": "PPS-1",
-   "jobType": "Contract",
-   "vacancies": 3,
-   "postedDate": "2026-12-06",
-   "lastDate": "2026-12-20",
-   "applyUrl": "https://www.njp.gov.pk/jobs/10757",
-   "firstSeen": "2026-12-07T00:17:41+05:00"
   },
   {
    "id": "ff91c5ae273fe36a",
@@ -358,6 +541,46 @@
    "postedDate": "2026-12-06",
    "lastDate": "2026-12-20",
    "applyUrl": "https://www.njp.gov.pk/jobs/10756",
+   "firstSeen": "2026-12-07T00:17:41+05:00"
+  },
+  {
+   "id": "407003d28fc1ab42",
+   "source": "njp",
+   "title": "Naib Qasid, Centre of Excellence for Autism Spectrum Disorder, Islamabad",
+   "organization": "Ministry of Federal Education and Professional Training",
+   "category": "govt",
+   "cities": [
+    "Islamabad"
+   ],
+   "qualification": "Matric",
+   "url": "https://www.njp.gov.pk/jobs/10757",
+   "description": "Matriculation\nAt least 02 years of relevant experience.\nJob Location; Islamabad\nminimum age 18 years, maximum 30 years and general age relaxation as per Government rules",
+   "grade": "PPS-1",
+   "jobType": "Contract",
+   "vacancies": 3,
+   "postedDate": "2026-12-06",
+   "lastDate": "2026-12-20",
+   "applyUrl": "https://www.njp.gov.pk/jobs/10757",
+   "firstSeen": "2026-12-07T00:17:41+05:00"
+  },
+  {
+   "id": "6a99d30171a72731",
+   "source": "njp",
+   "title": "Attendant, Centre of Excellence for Autism Spectrum Disorder, Islamabad",
+   "organization": "Ministry of Federal Education and Professional Training",
+   "category": "govt",
+   "cities": [
+    "Islamabad"
+   ],
+   "qualification": "Matric",
+   "url": "https://www.njp.gov.pk/jobs/10758",
+   "description": "Matriculation\nAt least 02 years of relevant experience.\nJob Location; Islamabad\nminimum age 18 years, maximum 30 years and general age relaxation as per Government rules",
+   "grade": "PPS-1",
+   "jobType": "Contract",
+   "vacancies": 5,
+   "postedDate": "2026-12-06",
+   "lastDate": "2026-12-20",
+   "applyUrl": "https://www.njp.gov.pk/jobs/10758",
    "firstSeen": "2026-12-07T00:17:41+05:00"
   },
   {
