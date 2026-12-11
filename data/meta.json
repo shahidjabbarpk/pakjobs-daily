@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-10T23:18:09+05:00",
+ "updatedAt": "2026-12-11T14:44:22+05:00",
  "sources": {
   "njp": {
    "count": 90,
@@ -8,7 +8,7 @@
   "ppsc": {
    "count": 0,
    "ok": false,
-   "error": "HTTPSConnectionPool(host='www.ppsc.gop.pk', port=443): Max retries exceeded with url: /Jobs.aspx (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.ppsc.gop.pk', port=443) at 0x751c554647a0>, '"
+   "error": "HTTPSConnectionPool(host='www.ppsc.gop.pk', port=443): Max retries exceeded with url: /Jobs.aspx (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.ppsc.gop.pk', port=443) at 0x7d2261c50ef0>, '"
   },
   "fpsc": {
    "count": 0,
@@ -21,7 +21,7 @@
   "army": {
    "count": 0,
    "ok": false,
-   "error": "HTTPSConnectionPool(host='joinpakarmy.gov.pk', port=443): Max retries exceeded with url: /api/course_list/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='joinpakarmy.gov.pk', port=443) at 0x751"
+   "error": "HTTPSConnectionPool(host='joinpakarmy.gov.pk', port=443): Max retries exceeded with url: /api/course_list/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='joinpakarmy.gov.pk', port=443) at 0x7d2"
   },
   "navy": {
    "count": 3,
@@ -29,7 +29,7 @@
    "error": "403 Client Error: Forbidden for url: https://www.joinpaknavy.gov.pk/"
   },
   "spsc": {
-   "count": 2,
+   "count": 3,
    "ok": true
   },
   "bpsc": {
@@ -46,8 +46,8 @@
    "ok": true
   }
  },
- "total": 115,
- "new": 10,
+ "total": 118,
+ "new": 4,
  "updates": {
   "total": 45,
   "new": 0,
