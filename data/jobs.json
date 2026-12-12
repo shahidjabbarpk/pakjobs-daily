@@ -1,6 +1,45 @@
 {
- "updatedAt": "2026-12-12T08:24:38+05:00",
+ "updatedAt": "2026-12-13T00:42:26+05:00",
  "jobs": [
+  {
+   "id": "04bd654b1d0a2504",
+   "source": "njp",
+   "title": "Forensic Consultant",
+   "organization": "National Forensics Agency",
+   "category": "govt",
+   "cities": [
+    "Islamabad"
+   ],
+   "qualification": "Masters",
+   "url": "https://www.njp.gov.pk/jobs/10790",
+   "description": "Qualification:\nHEC-recognized Master's degree in forensics-related subjects with at least 16 years of education. Candidates with Forensics degrees from a foreign reputable university will be preferred.\nExperience:\nMinimum 5-7 years of post-Master's work experience in forensics-related fields of academics, consultancy, crime scene investigation or laboratories.\nMust have knowledge and hands-on experience in evidence collection, packaging and transportation.\nJob Location: NFA , Islamabad or anywhere within Pakistan as the Competent Authority may decide\nJob Description:\nProvide expert consultancy and technical guidance to the Crime Scene Department and Crime Scene Units (CSUs) for management of Crime Scene Investigation, Fire Investigation and Accident Investigation.\nAdvise and assist in preparation and review of specific SOPs and documents in accordance with ISO-17025-2017, 21043-2025, PNAC and other local or foreign forensic standards/regulatory bodies.\nProvide consultancy on quality assurance activities in CSI Unit and advise on compliance with approved NFA SOPs.\nAdvise on verifications and validations on periodic basis and as and when required.\nProvide technical input and consultancy for trainings and competency assessments of CSU staff.\nFacilitate liaison and coordination between Crime Scene Department / CSUs and Law Enforcement Agencies for smooth operation.\nAdvise on management of inventory, including instrument/kits issuance and maintenance, calibration programs and warranty period.\nRecommend assignment/deployment of duties of Forensic Analysts and Assistant Forensic Analysts as and where required.\nAdvise on preparation of annual demands for human resources, chemicals, consumables and other supplies.\nAdvise on maintenance of logs, quality documents and crime scene record.\nReport/advise on any non-conformance/incident/accident to the Dir/Snr Dir.\nProvide other consultancy services as assigned by the Dir/DG.",
+   "grade": "Lump-sum pay",
+   "jobType": "Contract",
+   "vacancies": 1,
+   "ageLimit": "50 years",
+   "postedDate": "2026-12-13",
+   "lastDate": "2026-12-27",
+   "applyUrl": "https://www.njp.gov.pk/jobs/10790",
+   "firstSeen": "2026-12-13T00:42:26+05:00"
+  },
+  {
+   "id": "c0d2137e89b2127d",
+   "source": "spsc",
+   "title": "SPSC Advertisement 10/26 - Various Posts",
+   "organization": "Sindh Public Service Commission",
+   "category": "psc",
+   "cities": [
+    "Sindh"
+   ],
+   "qualification": null,
+   "url": "https://spsc.gov.pk/advertisement/2026/adv-10-2026.pdf",
+   "advertImage": "https://spsc.gov.pk/advertisement/2026/adv-10-2026.pdf",
+   "advertNo": "10/26",
+   "lastDate": "2026-12-31",
+   "applyUrl": "https://spsc.gov.pk/",
+   "description": "Sindh Public Service Commission advertisement. Open the official advertisement PDF for posts, eligibility, age limit and how to apply.",
+   "firstSeen": "2026-12-13T00:42:26+05:00"
+  },
   {
    "id": "3f4c7ef2304566c1",
    "source": "njp",
@@ -341,6 +380,25 @@
    "firstSeen": "2026-12-10T08:07:06+05:00"
   },
   {
+   "id": "89c6defa5ca2ab6e",
+   "source": "njp",
+   "title": "Consultant",
+   "organization": "NUST Chip Design Centre- NCDC",
+   "category": "govt",
+   "cities": [],
+   "qualification": "PhD",
+   "url": "https://www.njp.gov.pk/jobs/10761",
+   "description": "Responsibilities:\nWorking collaboratively with academic and industry partners to drive innovation and excellence in chip design and verification.\nSpearheading research initiatives and fostering partnerships with industry to advance cutting-edge developments in chip design, contributing to the global knowledge base and technology advancements.\nLeading and overseeing complex chip design projects with the design group, ensuring the highest standards of quality and innovation.\nQualification:\nPhD in Electrical Engineering, Computer Engineering, or a relevant discipline.\n10 years of experience in chip design, including significant leadership roles.\nExceptional analytical, problem-solving, and strategic thinking skills.\nOutstanding communication, presentation, reporting, and collaboration skills.",
+   "grade": "PPS-9",
+   "jobType": "Contract",
+   "vacancies": 1,
+   "ageLimit": "Max: 50 years",
+   "postedDate": "2026-12-09",
+   "lastDate": "2026-12-20",
+   "applyUrl": "https://www.njp.gov.pk/jobs/10761",
+   "firstSeen": "2026-12-09T16:28:59+05:00"
+  },
+  {
    "id": "dabfa5c25c8426e1",
    "source": "bpsc",
    "title": "BPSC Advertisement no 2026-10.",
@@ -467,25 +525,6 @@
    "postedDate": "2026-12-09",
    "lastDate": "2026-12-20",
    "applyUrl": "https://www.njp.gov.pk/jobs/10762",
-   "firstSeen": "2026-12-09T16:28:59+05:00"
-  },
-  {
-   "id": "89c6defa5ca2ab6e",
-   "source": "njp",
-   "title": "Consultant",
-   "organization": "NUST Chip Design Centre- NCDC",
-   "category": "govt",
-   "cities": [],
-   "qualification": "PhD",
-   "url": "https://www.njp.gov.pk/jobs/10761",
-   "description": "Responsibilities:\nWorking collaboratively with academic and industry partners to drive innovation and excellence in chip design and verification.\nSpearheading research initiatives and fostering partnerships with industry to advance cutting-edge developments in chip design, contributing to the global knowledge base and technology advancements.\nLeading and overseeing complex chip design projects with the design group, ensuring the highest standards of quality and innovation.\nQualification:\nPhD in Electrical Engineering, Computer Engineering, or a relevant discipline.\n10 years of experience in chip design, including significant leadership roles.\nExceptional analytical, problem-solving, and strategic thinking skills.\nOutstanding communication, presentation, reporting, and collaboration skills.",
-   "grade": "PPS-9",
-   "jobType": "Contract",
-   "vacancies": 1,
-   "ageLimit": "Max: 50 years",
-   "postedDate": "2026-12-09",
-   "lastDate": "2026-12-20",
-   "applyUrl": "https://www.njp.gov.pk/jobs/10761",
    "firstSeen": "2026-12-09T16:28:59+05:00"
   },
   {
@@ -2224,30 +2263,6 @@
    "logo": "https://www.njp.gov.pk/images/profiles/insg-Pakistan-Institute-of-Medical-Sciences-(PIMS),-Islamabad-11673372105241018.jpeg",
    "applyUrl": "https://www.njp.gov.pk/jobs/10727",
    "firstSeen": "2026-11-29T01:08:07+05:00"
-  },
-  {
-   "id": "385ee40bd2ae99d1",
-   "source": "njp",
-   "title": "Director General Co-ordination (MP-II Scale)",
-   "organization": "Ministry of Railways",
-   "category": "govt",
-   "cities": [
-    "Islamabad",
-    "Lahore",
-    "Quetta"
-   ],
-   "qualification": "PhD",
-   "url": "https://www.njp.gov.pk/jobs/10682",
-   "description": "Qualification and Experience:\nPh.D. in National Security/Criminology with 05 years professional experience in the field of Defence-Public Sector Logistics Coordination and Right of Way Policy matters\nOR\nMaster's degree in National Security/Criminology with 07 years professional experience in the field of Defence-Public Sector Logistics Coordination and Right of Way Policy matters\nJob Location: Place of posting shall be Islamabad with frequent travelling all over the Pakistan Railways.\nJob Description:\nTo monitor ongoing projects in coordination with Logistics Directorate of Army in consultation with respective Director General in the Ministry of Railways.\nJoint ventures undertaken by Railways with NLC, FWO, etc., in line with Pakistan Railways policy and instructions of the Secretary/Chairman and Chief Executive Officer/Sr. General Manager.\nMilitary movements through Railways.\nAll defense related sidings (PAF and Army).\nLand issues related to Defense in consultation with Director/P&L, Pakistan Railways, Lahore and Director General Technical in the Ministry of Railways.\nSecurity of CPEC related projects as per policy circulated by Ministry of Railways.\nSecurity of Operations on Bolan Sections (Quetta).\nAny other assignment assigned by Secretary/Chairman Railways.",
-   "grade": "MP-II",
-   "jobType": "Contract",
-   "vacancies": 1,
-   "ageLimit": "Max: 62 years",
-   "postedDate": "2026-11-28",
-   "lastDate": "2026-12-12",
-   "logo": "https://www.njp.gov.pk/images/profiles/insg-Ministry-of-Railways-1043712409211148.png",
-   "applyUrl": "https://www.njp.gov.pk/jobs/10682",
-   "firstSeen": "2026-11-28T16:50:36+05:00"
   },
   {
    "id": "f4d7ca1c3d19e4a6",

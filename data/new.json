@@ -1,24 +1,44 @@
 {
- "updatedAt": "2026-12-12T08:24:38+05:00",
+ "updatedAt": "2026-12-13T00:42:26+05:00",
  "jobs": [
   {
-   "id": "3f4c7ef2304566c1",
+   "id": "04bd654b1d0a2504",
    "source": "njp",
-   "title": "Director - Domestic Debt",
-   "organization": "Finance Division, Government of Pakistan",
+   "title": "Forensic Consultant",
+   "organization": "National Forensics Agency",
    "category": "govt",
-   "cities": [],
-   "qualification": "Middle",
-   "url": "https://www.njp.gov.pk/jobs/10791",
-   "description": "Job Description:\nDesign and manage auction mechanisms for domestic government securities, including Treasury Bills (T-bills), Pakistan Investment Bonds (PIBs), and Sukuks.\nLead advisory input on the development and implementation of policies governing the primary dealer system, in collaboration with the State Bank of Pakistan (SBP) & other stakeholders, where appropriate.\nPrepare the Government Domestic Securities Auction Calendar in line with financing requirements and market conditions.\nDetermine and optimize auction targets, instrument mix, tenors, and pricing strategies aligned with market conditions and funding needs.\nMonitor the performance of domestic debt instruments and evaluate associated cost-risk trade-offs.\nCoordinate with the SBP, Pakistan Stock Exchange (PSX), MoF Budget and EF wing on matters related to auction and operational execution.\nContribute to the development of the local debt and derivative market and the broadening of the investor base in line with global best practices.\nContribute from a domestic debt standpoint towards the preparation of statutory publications mandated under the FRDL Act, such as the Debt Bulletin, Debt Policy Statement (DPS), Medium-Term Debt Management Strategy (MTDS), and Annual Borrowing Plan (ABP).\nDesign and execute liability management operations, such as debt exchanges and buy-backs, consistent with the debt management strategy and annual borrowing strategy.\nPrepare debt service forecasts for domestic borrowing to support fiscal budgeting and expenditure planning.\nReview and provide inputs on key fiscal documents, including the Debt Sustainability Analysis (DSA), Fiscal Risk Statement, Fiscal Policy Statement, and Medium-Term Budgetary Statement.\nDraft guidelines and operational frameworks for domestic borrowing instruments managed by other agencies (e.g. CDNS).\nPerform other tasks as delegated by the DG Debt / Advisor Debt or required under the Fiscal Responsibility and Debt Limitation Act, 2005.\nEducational Qualification:\nMinimum 16 years of education /Master’s degree in Finance, Economics, or a related field from an HEC-recognized or internationally reputable institution; OR\nAny one of the following professional qualifications:\no Chartered Financial Analyst (CFA) Charter-holder.\no FRM\nExperience Requirement:\nMinimum 12 years of relevant professional experience in public debt management, treasury, or financial / capital markets.\nSkills Requirement:\nSolid understanding of the interlinkages between debt ",
-   "grade": "SPPS-II",
+   "cities": [
+    "Islamabad"
+   ],
+   "qualification": "Masters",
+   "url": "https://www.njp.gov.pk/jobs/10790",
+   "description": "Qualification:\nHEC-recognized Master's degree in forensics-related subjects with at least 16 years of education. Candidates with Forensics degrees from a foreign reputable university will be preferred.\nExperience:\nMinimum 5-7 years of post-Master's work experience in forensics-related fields of academics, consultancy, crime scene investigation or laboratories.\nMust have knowledge and hands-on experience in evidence collection, packaging and transportation.\nJob Location: NFA , Islamabad or anywhere within Pakistan as the Competent Authority may decide\nJob Description:\nProvide expert consultancy and technical guidance to the Crime Scene Department and Crime Scene Units (CSUs) for management of Crime Scene Investigation, Fire Investigation and Accident Investigation.\nAdvise and assist in preparation and review of specific SOPs and documents in accordance with ISO-17025-2017, 21043-2025, PNAC and other local or foreign forensic standards/regulatory bodies.\nProvide consultancy on quality assurance activities in CSI Unit and advise on compliance with approved NFA SOPs.\nAdvise on verifications and validations on periodic basis and as and when required.\nProvide technical input and consultancy for trainings and competency assessments of CSU staff.\nFacilitate liaison and coordination between Crime Scene Department / CSUs and Law Enforcement Agencies for smooth operation.\nAdvise on management of inventory, including instrument/kits issuance and maintenance, calibration programs and warranty period.\nRecommend assignment/deployment of duties of Forensic Analysts and Assistant Forensic Analysts as and where required.\nAdvise on preparation of annual demands for human resources, chemicals, consumables and other supplies.\nAdvise on maintenance of logs, quality documents and crime scene record.\nReport/advise on any non-conformance/incident/accident to the Dir/Snr Dir.\nProvide other consultancy services as assigned by the Dir/DG.",
+   "grade": "Lump-sum pay",
    "jobType": "Contract",
    "vacancies": 1,
-   "postedDate": "2026-12-11",
-   "lastDate": "2026-12-25",
-   "logo": "https://www.njp.gov.pk/images/profiles/insg-Finance-Division,-Government-of-Pakistan-6136860202230827.png",
-   "applyUrl": "https://www.njp.gov.pk/jobs/10791",
-   "firstSeen": "2026-12-12T08:24:38+05:00"
+   "ageLimit": "50 years",
+   "postedDate": "2026-12-13",
+   "lastDate": "2026-12-27",
+   "applyUrl": "https://www.njp.gov.pk/jobs/10790",
+   "firstSeen": "2026-12-13T00:42:26+05:00"
+  },
+  {
+   "id": "c0d2137e89b2127d",
+   "source": "spsc",
+   "title": "SPSC Advertisement 10/26 - Various Posts",
+   "organization": "Sindh Public Service Commission",
+   "category": "psc",
+   "cities": [
+    "Sindh"
+   ],
+   "qualification": null,
+   "url": "https://spsc.gov.pk/advertisement/2026/adv-10-2026.pdf",
+   "advertImage": "https://spsc.gov.pk/advertisement/2026/adv-10-2026.pdf",
+   "advertNo": "10/26",
+   "lastDate": "2026-12-31",
+   "applyUrl": "https://spsc.gov.pk/",
+   "description": "Sindh Public Service Commission advertisement. Open the official advertisement PDF for posts, eligibility, age limit and how to apply.",
+   "firstSeen": "2026-12-13T00:42:26+05:00"
   }
  ]
 }
