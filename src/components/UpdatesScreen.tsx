@@ -6,7 +6,7 @@ import Animated from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Dropdown } from './Dropdown';
 import {
-  BrandSpinner, brandRefreshControl, EmptyState, Icon, type IconName, NewBadge, Tap, useStatusBar, useTabBarSpace,
+  BrandSpinner, brandRefreshControl, EmptyState, Icon, type IconName, JobCardSkeleton, NewBadge, Tap, useStatusBar, useTabBarSpace,
 } from '@/components/ui';
 import { adOnOpen, NativeAdCard } from '@/lib/ads';
 import { NATIVE_AD_EVERY } from '@/lib/config';
@@ -34,6 +34,7 @@ export function UpdatesScreen({ tab }: { tab?: boolean }) {
   const { t, tf } = useI18n();
   const insets = useSafeAreaInsets();
   const updates = useApp((s) => s.updates);
+  const syncing = useApp((s) => s.updatesSyncing);
   // home's Services grid opens this pre-filtered (?kind=result / rollno)
   const params = useLocalSearchParams<{ kind?: UpdateKind }>();
   const [kind, setKind] = useState<UpdateKind | null>(params.kind ?? null);
@@ -133,7 +134,9 @@ export function UpdatesScreen({ tab }: { tab?: boolean }) {
           </Animated.View>
         );
       }}
-      ListEmptyComponent={<EmptyState icon="file-document-multiple-outline" title={t('nothingHere')} hint={t('pullToRefresh')} />}
+      ListEmptyComponent={syncing && !updates.length
+        ? <View>{[0, 1, 2].map((k) => <JobCardSkeleton key={k} />)}</View>
+        : <EmptyState icon="file-document-multiple-outline" title={t('nothingHere')} hint={t('pullToRefresh')} />}
       ListFooterComponent={<View style={{ height: tab ? tabSpace : 30 }} />}
     />
     <BrandSpinner visible={refreshing} top={insets.top + 12} />

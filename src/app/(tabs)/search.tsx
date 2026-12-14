@@ -1,16 +1,18 @@
 import { useLocalSearchParams } from 'expo-router';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { FlatList, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Alert, FlatList, RefreshControl, StyleSheet, Text, TextInput, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { JobCard } from '@/components/JobCard';
 import { CityPicker } from '@/components/CityPicker';
+import { WebJobs } from '@/components/WebJobs';
 import { Dropdown } from '@/components/Dropdown';
-import { Chip, EmptyState, Icon, type IconName, Tap, useStatusBar, useTabBarSpace } from '@/components/ui';
+import { Chip, EmptyState, Icon, type IconName, JobCardSkeleton, Tap, useStatusBar, useTabBarSpace } from '@/components/ui';
 import { NativeAdCard } from '@/lib/ads';
 import { NATIVE_AD_EVERY } from '@/lib/config';
-import { ageDays, DATE_FILTERS, isEngineeringJob, isStale, sortJobs, urgency } from '@/lib/format';
+import { ageDays, DATE_FILTERS, isEngineeringJob, isNew, isStale, sortJobs, urgency } from '@/lib/format';
 import { useI18n } from '@/lib/i18n';
+import { refreshJobs } from '@/lib/feed';
 import { jobMatchesPlace, SOURCE_CHIPS } from '@/lib/places';
 import { ALL_CATEGORIES, useApp } from '@/lib/store';
 import { CATEGORY_META, font, useTheme } from '@/lib/theme';
@@ -28,8 +30,10 @@ export default function Search() {
   const { t, tf, qual, isUr } = useI18n();
   const insets = useSafeAreaInsets();
   const tabSpace = useTabBarSpace();
-  const params = useLocalSearchParams<{ cat?: string; city?: string; sort?: string; source?: string; q?: string; govt?: string; eng?: string; soon?: string; n?: string }>();
+  const params = useLocalSearchParams<{ cat?: string; city?: string; sort?: string; source?: string; q?: string; govt?: string; eng?: string; soon?: string; mine?: string; fresh?: string; ids?: string; n?: string }>();
+  const homeCategories = useApp((s) => s.homeCategories);
   const jobs = useApp((s) => s.jobs);
+  const syncing = useApp((s) => s.syncing);
 
   const [q, setQ] = useState('');
   const [cat, setCat] = useState<Category | null>(null);
@@ -37,18 +41,34 @@ export default function Search() {
   const [city, setCity] = useState<string | null>(null);
   const [source, setSource] = useState<string | null>(null);
   const [sort, setSort] = useState<'newest' | 'deadline'>('newest');
-  const [showClosed, setShowClosed] = useState(false);
   const [govtOnly, setGovtOnly] = useState(false);
   const [engOnly, setEngOnly] = useState(false);
   const [soonOnly, setSoonOnly] = useState(false); // Last Date Soon: closing within 7 days
   const [postedWithin, setPostedWithin] = useState<string | null>(null); // days, as a Dropdown value
+  const [mineOnly, setMineOnly] = useState(false); // Home's "For you" categories
+  const [freshOnly, setFreshOnly] = useState(false); // New today
+  const [ids, setIds] = useState<string | null>(null); // the jobs of one "N new jobs" alert
   const listRef = useRef<FlatList<Row>>(null);
+  const [refreshing, setRefreshing] = useState(false);
+  const onRefresh = async () => {
+    setRefreshing(true);
+    try {
+      await refreshJobs();
+    } catch {
+      Alert.alert(t('offline'), '', [{ text: t('cancel'), style: 'cancel' }, { text: t('retry'), onPress: () => { onRefresh(); } }]);
+    } finally {
+      setRefreshing(false);
+    }
+  };
+  const [webHits, setWebHits] = useState<number | null>(null);
 
   // deep links from Home (services, category tiles, city chips). Search is a tab that stays mounted,
   // so each visit replaces the previous visit's filters instead of piling onto them; `n` makes a
   // repeat tap on the same tile count as a new visit.
-  useEffect(() => {
-    if (!params.n) return;
+  // applied while rendering, not in an effect: the new page never flashes the previous visit's list
+  const [visit, setVisit] = useState<string>();
+  if (params.n && params.n !== visit) {
+    setVisit(params.n);
     setCat((params.cat as Category) || null);
     setCity(params.city || null);
     setSort(params.sort === 'deadline' ? 'deadline' : 'newest');
@@ -59,15 +79,21 @@ export default function Search() {
     setSoonOnly(params.soon === '1');
     setQualF(null);
     setPostedWithin(null);
-    // each visit starts at the top instead of wherever the last visit was scrolled to
-    listRef.current?.scrollToOffset({ offset: 0, animated: false });
-  }, [params.n, params.cat, params.city, params.sort, params.source, params.q, params.govt, params.eng, params.soon]);
+    setMineOnly(params.mine === '1');
+    setFreshOnly(params.fresh === '1');
+    setIds(params.ids || null);
+  }
+  // each visit starts at the top instead of wherever the last visit was scrolled to
+  useEffect(() => { listRef.current?.scrollToOffset({ offset: 0, animated: false }); }, [params.n]);
 
   const results = useMemo(() => {
     const words = q.toLowerCase().split(/\s+/).filter(Boolean);
+    const wanted = ids ? new Set(ids.split(',')) : null;
     const list = jobs.filter((j) => {
+      if (wanted && !wanted.has(j.id)) return false;
+      if (freshOnly && !isNew(j)) return false;
+      if (mineOnly && !homeCategories.includes(j.category)) return false;
       if (isStale(j)) return false;
-      if (!showClosed && urgency(j) === 'closed') return false;
       if (postedWithin != null && ageDays(j) > Number(postedWithin)) return false;
       if (govtOnly && (j.source === 'user' || j.category === 'private')) return false;
       if (engOnly && !isEngineeringJob(j)) return false;
@@ -84,7 +110,7 @@ export default function Search() {
       return true;
     });
     return sortJobs(list, sort);
-  }, [jobs, q, cat, qualF, city, source, sort, showClosed, govtOnly, engOnly, soonOnly, postedWithin]);
+  }, [jobs, q, cat, qualF, city, source, sort, govtOnly, engOnly, soonOnly, postedWithin, ids, freshOnly, mineOnly, homeCategories]);
 
   const rows = useMemo<Row[]>(() => {
     const out: Row[] = [];
@@ -95,19 +121,22 @@ export default function Search() {
     return out;
   }, [results]);
 
-  const active = [cat, qualF, city, source, q, govtOnly, engOnly, soonOnly, postedWithin].filter(Boolean).length;
-  const clear = () => { setQ(''); setCat(null); setQualF(null); setCity(null); setSource(null); setGovtOnly(false); setEngOnly(false); setSoonOnly(false); setPostedWithin(null); };
+  // typed searches also cover private jobs from the web, unless a government-only filter is on
+  const webSearch = q.trim().length >= 2 && !govtOnly && !engOnly && !source && !ids && !freshOnly && !mineOnly && (!cat || cat === 'private');
+
+  const active = [cat, qualF, city, source, q, govtOnly, engOnly, soonOnly, postedWithin, ids, freshOnly, mineOnly].filter(Boolean).length;
+  const clear = () => { setQ(''); setCat(null); setQualF(null); setCity(null); setSource(null); setGovtOnly(false); setEngOnly(false); setSoonOnly(false); setPostedWithin(null); setIds(null); setFreshOnly(false); setMineOnly(false); };
 
   const filters = (
     <View>
       <View style={[styles.head, { paddingTop: insets.top + 12, backgroundColor: c.bg }]}>
-        <Text style={[styles.h1, tf('bold'), { color: c.text }, isUr && { textAlign: 'right' }]}>{t('allJobs')}</Text>
+        <Text style={[styles.h1, tf('bold'), { color: c.text }, isUr && { textAlign: 'right' }]}>{govtOnly ? t('cat.govt') : t('allJobs')}</Text>
         <View style={[styles.input, { backgroundColor: c.card, borderColor: c.border }]}>
           <Icon name="magnify" size={20} color={c.faint} />
           <TextInput
             value={q}
             onChangeText={setQ}
-            placeholder={t('searchPlaceholder')}
+            placeholder={govtOnly ? t('searchGovt') : t('searchPlaceholder')}
             placeholderTextColor={c.faint}
             style={[styles.inputText, { color: c.text, textAlign: isUr && !q ? 'right' : 'left' }]}
             returnKeyType="search"
@@ -119,6 +148,9 @@ export default function Search() {
 
       {/* one line of dropdowns instead of four rows of chips */}
       <View style={styles.dropdowns}>
+        {ids && <Chip icon="bell-outline" label={t('newAlerts')} active onPress={() => setIds(null)} />}
+        {freshOnly && <Chip icon="new-box" label={t('newToday')} active onPress={() => setFreshOnly(false)} />}
+        {mineOnly && <Chip icon="star-outline" label={t('forYou')} active onPress={() => setMineOnly(false)} />}
         <Dropdown label={t('category')} icon="shape-outline" value={engOnly ? ENG : govtOnly ? GOVT_ALL : cat}
           options={[{ value: GOVT_ALL, label: t('allGovt'), icon: 'bank-outline' }, { value: ENG, label: t('engineers'), icon: 'hard-hat' },
             ...ALL_CATEGORIES.map((k) => ({ value: k, label: t(`cat.${k}`), icon: CATEGORY_META[k].icon as IconName }))]}
@@ -143,10 +175,7 @@ export default function Search() {
         </View>
       </View>
       <View style={[styles.summary, { marginTop: 0 }]}>
-        <Tap onPress={() => setShowClosed(!showClosed)} style={styles.toggle}>
-          <Icon name={showClosed ? 'checkbox-marked' : 'checkbox-blank-outline'} size={18} color={c.primary} />
-          <Text style={[tf(), { color: c.sub, fontSize: 12.5 }]}>{t('closed')}</Text>
-        </Tap>
+        <View />
         {active > 0 && (
           <Tap onPress={clear} style={styles.toggle}>
             <Icon name="filter-remove-outline" size={18} color={c.danger} />
@@ -160,16 +189,26 @@ export default function Search() {
   return (
     <FlatList
       ref={listRef}
+      refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} colors={[c.primary]} />}
       style={{ flex: 1, backgroundColor: c.bg }}
       data={rows}
       keyExtractor={(r) => (r.type === 'job' ? r.job.id : r.key)}
       renderItem={({ item }) => (item.type === 'job' ? <JobCard job={item.job} index={item.i} /> : <NativeAdCard />)}
       ListHeaderComponent={filters}
-      ListEmptyComponent={<EmptyState icon="file-search-outline" title={t('noResults')} hint={t('noResultsHint')} />}
-      ListFooterComponent={<View style={{ height: tabSpace }} />}
+      ListEmptyComponent={syncing && !jobs.length
+        ? <View>{[0, 1, 2].map((k) => <JobCardSkeleton key={k} />)}</View>
+        : webSearch && webHits ? null : <EmptyState icon="file-search-outline" title={t('noResults')} hint={t('noResultsHint')} />}
+      ListFooterComponent={
+        <View>
+          {webSearch && <WebJobs industry={null} area={city} query={q} onHits={setWebHits} />}
+          <View style={{ height: tabSpace }} />
+        </View>
+      }
       keyboardShouldPersistTaps="handled"
       keyboardDismissMode="on-drag"
-      initialNumToRender={8}
+      initialNumToRender={6}
+      maxToRenderPerBatch={8}
+      windowSize={7}
       showsVerticalScrollIndicator={false}
     />
   );

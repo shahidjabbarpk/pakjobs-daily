@@ -11,9 +11,10 @@ import { Comments, ReportSheet } from '@/components/community';
 import { ImageViewer } from '@/components/ImageViewer';
 import { examForJob } from '@/data/exams';
 import { adOnOpen } from '@/lib/ads';
-import { deadlineMs, isNew, prettyDate, safeUrl, toIntl, windowProgress } from '@/lib/format';
+import { cleanDescription, deadlineMs, isNew, postedAgo, prettyDate, safeUrl, toIntl, windowProgress } from '@/lib/format';
 import { useI18n } from '@/lib/i18n';
-import { cancelReminder, scheduleDeadlineReminder } from '@/lib/notify';
+import { cancelReminder, notificationsAllowed, scheduleDeadlineReminder } from '@/lib/notify';
+import { askNotifications } from '@/components/NotifyPrompt';
 import { useApp } from '@/lib/store';
 import { CATEGORY_META, font, useTheme } from '@/lib/theme';
 import { track } from '@/lib/analytics';
@@ -46,7 +47,7 @@ export default function JobDetail() {
     return (
       <View style={{ flex: 1, backgroundColor: c.bg, justifyContent: 'center' }}>
         <EmptyState icon="briefcase-remove-outline" title={t('closed')} hint={t('noResultsHint')} />
-        <Tap onPress={() => router.back()} style={[styles.apply, { backgroundColor: c.primary, marginHorizontal: 40 }]}>
+        <Tap onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))} style={[styles.apply, { backgroundColor: c.primary, marginHorizontal: 40 }]}>
           <Text style={styles.applyText}>OK</Text>
         </Tap>
       </View>
@@ -84,6 +85,8 @@ function Detail({ job }: { job: Job }) {
       confirmAction(t('removeReminderQ'), job.title, t('cancel'), t('remove'), () => { cancelReminder(job.id); });
       return;
     }
+    // not allowed yet: say why first, then the user taps the bell again
+    if (!(await notificationsAllowed())) { askNotifications(); return; }
     flash((await scheduleDeadlineReminder(job)) ? t('remindSet3') : t('reminderPast'));
   };
 
@@ -116,7 +119,7 @@ function Detail({ job }: { job: Job }) {
     ['cash-multiple', t('salary'), job.salary],
     ['cash', t('fee'), job.fee],
     ['pound', t('advertNo'), job.advertNo],
-    ['calendar-start', t('posted'), job.postedDate ? prettyDate(job.postedDate) : undefined],
+    ['calendar-start', postedAgo(job, t), job.postedDate ? prettyDate(job.postedDate) : undefined],
     ['calendar-end', t('lastDate'), job.lastDate ? prettyDate(job.lastDate) : undefined],
   ];
 
@@ -180,24 +183,7 @@ function Detail({ job }: { job: Job }) {
           </Animated.View>
         )}
 
-        {!!job.description && (
-          <Animated.View style={[styles.card, { backgroundColor: c.card, borderColor: c.border }]}>
-            <Text style={[styles.cardTitle, tf('bold'), { color: c.text }]}>{t('description')}</Text>
-            {job.description.split('\n').filter(Boolean).map((line, i) => {
-              const [k, ...rest] = line.split(':');
-              const keyed = rest.length > 0 && k!.length < 32;
-              return (
-                <View key={i} style={styles.descLine}>
-                  <View style={[styles.bullet, { backgroundColor: c.primary }]} />
-                  <Text style={[styles.desc, { color: c.sub }]}>
-                    {keyed && <Text style={{ fontFamily: font.semi, color: c.text }}>{k}:</Text>}
-                    {keyed ? rest.join(':') : line}
-                  </Text>
-                </View>
-              );
-            })}
-          </Animated.View>
-        )}
+        {!!job.description && <Description text={job.description} />}
 
         {isUser && (
           <Animated.View style={[styles.card, { backgroundColor: c.card, borderColor: c.border }]}>
@@ -238,10 +224,18 @@ function Detail({ job }: { job: Job }) {
 
         <Comments jobId={job.id} onToast={flash} />
 
-        <View style={styles.sourceRow}>
-          <Icon name={isUser ? 'account-group' : 'shield-check'} size={14} color={c.ok} />
-          <Text style={[styles.sourceText, { color: c.faint }]}>{t('source')}: {isUser ? t('privateJobs') : SOURCE_NAME[job.source] ?? job.source}</Text>
-        </View>
+        {/* Play policy: government information always shows its official source, as a working link */}
+        {!isUser && (
+          <View style={[styles.card, { backgroundColor: c.card, borderColor: c.border }]}>
+            <Text style={[styles.cardTitle, tf('bold'), { color: c.text }]}>{t('officialSource')}</Text>
+            <Text style={[styles.desc, { color: c.sub, flex: 0, marginBottom: 10 }]}>
+              {SOURCE_NAME[job.source] ?? job.source}{job.url && !(SOURCE_NAME[job.source] ?? '').includes(hostOf(job.url)) ? ` • ${hostOf(job.url)}` : ''}
+            </Text>
+            {!!job.url && <LinkRow icon="shield-check" label={t('openSource')}
+              onPress={() => { track('source_click', { source: job.source }); open(job.url); }} />}
+            <Text style={[tf(), styles.notGovt, { color: c.faint }]}>{t('notGovt')}</Text>
+          </View>
+        )}
         {isImage && <ImageViewer uri={safeUrl(job.advertImage!)} visible={viewer} onClose={() => setViewer(false)}
           onOpenOriginal={() => { setViewer(false); open(job.advertImage); }} />}
         <ReportSheet visible={reporting} kind="job" jobId={job.id} onClose={(done) => { setReporting(false); if (done) flash(t('reportDone')); }} />
@@ -276,6 +270,40 @@ function Detail({ job }: { job: Job }) {
           </Tap>
         )}
       </Animated.View>
+    </View>
+  );
+}
+
+/** First lines of the advert; "Read more" opens the whole text in place. */
+function Description({ text }: { text: string }) {
+  const c = useTheme();
+  const { t, tf } = useI18n();
+  const [all, setAll] = useState(false);
+  const lines = cleanDescription(text);
+  const long = lines.length > 6 || lines.join(' ').length > 320;
+  return (
+    <View style={[styles.card, { backgroundColor: c.card, borderColor: c.border }]}>
+      <Text style={[styles.cardTitle, tf('bold'), { color: c.text }]}>{t('description')}</Text>
+      <Text style={[styles.desc, { color: c.sub, flex: 0 }]} numberOfLines={long && !all ? 7 : undefined}>
+        {lines.map((line, i) => {
+          const [k, ...rest] = line.split(':');
+          const keyed = rest.length > 0 && k!.length < 32;
+          return (
+            <Text key={i}>
+              {i > 0 ? '\n' : ''}
+              {keyed && <Text style={{ fontFamily: font.semi, color: c.text }}>{k}:</Text>}
+              {keyed ? rest.join(':') : line}
+            </Text>
+          );
+        })}
+      </Text>
+      {/* the source cut this one off: say so instead of ending mid-word */}
+      {text.length >= 2490 && (all || !long) && <Text style={[tf(), styles.notGovt, { color: c.faint }]}>{t('descCut')}</Text>}
+      {long && (
+        <Tap onPress={() => setAll(!all)} style={styles.readMore}>
+          <Text style={[tf('bold'), { color: c.primary, fontSize: 13.5 }]}>{t(all ? 'showLess' : 'readMore')}</Text>
+        </Tap>
+      )}
     </View>
   );
 }
@@ -360,6 +388,8 @@ function Countdown({ job }: { job: Job }) {
   );
 }
 
+const hostOf = (url: string) => { try { return new URL(url).host.replace(/^www\./, ''); } catch { return url; } };
+
 const styles = StyleSheet.create({
   hero: { paddingHorizontal: 18, paddingBottom: 54, borderBottomLeftRadius: 32, borderBottomRightRadius: 32, overflow: 'hidden' },
   nav: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
@@ -391,11 +421,9 @@ const styles = StyleSheet.create({
   zoom: { position: 'absolute', right: 10, bottom: 10, backgroundColor: '#0008', borderRadius: 16, padding: 6 },
   link: { flexDirection: 'row', alignItems: 'center', gap: 10, padding: 14, borderRadius: 14 },
   linkText: { flex: 1, fontSize: 13.5 },
-  descLine: { flexDirection: 'row', gap: 10, marginBottom: 8 },
-  bullet: { width: 6, height: 6, borderRadius: 3, marginTop: 8 },
-  desc: { flex: 1, fontFamily: font.regular, fontSize: 13, lineHeight: 21 },
-  sourceRow: { flexDirection: 'row', alignItems: 'center', gap: 6, justifyContent: 'center', marginTop: 18, paddingHorizontal: 20 },
-  sourceText: { fontFamily: font.regular, fontSize: 11.5 },
+  desc: { flex: 1, fontFamily: font.regular, fontSize: 13, lineHeight: 22 },
+  readMore: { alignSelf: 'flex-start', paddingVertical: 10, marginTop: 4 },
+  notGovt: { fontSize: 11.5, lineHeight: 17, marginTop: 10 },
   bar: { position: 'absolute', left: 0, right: 0, bottom: 0, flexDirection: 'row', gap: 10, paddingHorizontal: 16, paddingTop: 12, borderTopWidth: StyleSheet.hairlineWidth },
   iconBtn: { width: 54, height: 54, borderRadius: 16, alignItems: 'center', justifyContent: 'center' },
   apply: { height: 54, borderRadius: 16, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8 },

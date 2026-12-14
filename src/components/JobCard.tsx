@@ -3,7 +3,7 @@ import { router } from 'expo-router';
 import { memo } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { isNew, prettyDate, safeUrl, windowProgress } from '@/lib/format';
+import { isNew, postedAgo, prettyDate, safeUrl, windowProgress } from '@/lib/format';
 import { useI18n } from '@/lib/i18n';
 import { jobSaveToggled } from '@/lib/engagement';
 import { useApp } from '@/lib/store';
@@ -53,11 +53,11 @@ function JobCardBase({ job, index = 0 }: { job: Job; index?: number }) {
         </View>
 
         <View style={styles.tags}>
-          <Tag icon="school-outline" label={qual(job.qualification)} />
+          {!!job.qualification && job.qualification !== 'Any' && <Tag icon="school-outline" label={`${t('qualification')}: ${qual(job.qualification)}`} />}
           {!!place && <Tag icon="map-marker-outline" label={place} />}
           {!!job.salary && <Tag icon="cash" label={job.salary} tint={c.ok} />}
           {!!job.grade && <Tag icon="star-four-points-outline" label={job.grade} />}
-          {!!job.vacancies && <Tag icon="account-multiple-outline" label={`${job.vacancies}`} />}
+          {!!job.vacancies && <Tag icon="account-multiple-outline" label={`${t('vacancies')}: ${job.vacancies}`} />}
           {advertPdf && <Tag icon="newspaper-variant-outline" label={t('viewAdvert')} tint={c.primary} />}
         </View>
 
@@ -75,7 +75,7 @@ function JobCardBase({ job, index = 0 }: { job: Job; index?: number }) {
         <View style={styles.bottom}>
           <DeadlineBadge job={job} />
           <Text style={[styles.date, { color: c.faint }]}>
-            {job.lastDate ? `${t('lastDate')}: ${prettyDate(job.lastDate)}` : `${t('posted')}: ${prettyDate(job.postedDate ?? job.firstSeen)}`}
+            {postedAgo(job, t)}{job.lastDate ? ` • ${t('lastDate')}: ${prettyDate(job.lastDate)}` : ''}
           </Text>
         </View>
         {!!job.lastDate && (

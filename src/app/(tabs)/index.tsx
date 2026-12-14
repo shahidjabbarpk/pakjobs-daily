@@ -1,26 +1,23 @@
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import { useCallback, useMemo, useState } from 'react';
-import { ActivityIndicator, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import Animated, { Extrapolation, interpolate, useAnimatedScrollHandler, useAnimatedStyle, useSharedValue } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { CategorySheet } from '@/components/CategorySheet';
-import { JobCard } from '@/components/JobCard';
+import { CityPicker } from '@/components/CityPicker';
 import {
-  BrandSpinner, brandRefreshControl, Chip, DeadlineBadge, EmptyState, Icon, type IconName, JobCardSkeleton, OrgAvatar, SectionTitle, Tap, useStatusBar,
+  BrandSpinner, brandRefreshControl, Chip, DeadlineBadge, Icon, type IconName, JobCardSkeleton, OrgAvatar, SectionTitle, Tap, useStatusBar,
   useTabBarSpace,
 } from '@/components/ui';
-import { BottomBanner, NativeAdCard } from '@/lib/ads';
-import { NATIVE_AD_EVERY } from '@/lib/config';
+import { NativeAdCard } from '@/lib/ads';
 import { refreshJobs } from '@/lib/feed';
 import { isEngineeringJob, isNew, isStale, sortJobs, urgency } from '@/lib/format';
 import { useI18n } from '@/lib/i18n';
-import { jobInCity, SOURCE_CHIPS } from '@/lib/places';
+import { jobMatchesPlace, SOURCE_CHIPS } from '@/lib/places';
 import { ALL_CATEGORIES, useApp } from '@/lib/store';
 import { CATEGORY_META, font, useTheme } from '@/lib/theme';
 import type { Job } from '@/lib/types';
-
-const CITY_CHIPS = ['Islamabad', 'Lahore', 'Karachi', 'Peshawar', 'Quetta', 'Rawalpindi', 'Multan', 'Punjab', 'Sindh', 'KPK', 'Balochistan'];
 
 // The Services grid: every main feature one tap from Home, so a first-time
 // user finds Results / Roll No / Prep etc. without hunting through tabs.
@@ -35,8 +32,6 @@ const SERVICES: Service[] = [
   { key: 'lastDateSoon', icon: 'timer-sand', color: '#F97316', href: '/search', params: { sort: 'deadline', soon: '1' } },
   { key: 'pastPapers', icon: 'file-document-multiple', color: '#B45309', href: '/past-papers' },
 ];
-
-type Row = { type: 'job'; job: Job; i: number } | { type: 'ad'; key: string };
 
 /** Opens Search with exactly these filters (`n` tells Search it's a new visit, see search.tsx). */
 const openSearch = (params: Record<string, string> = {}) =>
@@ -62,7 +57,6 @@ export default function Home() {
   const homeCategories = useApp((s) => s.homeCategories);
   const homeScope = useApp((s) => s.homeScope);
   const savedCount = useApp((s) => Object.keys(s.saved).length);
-  const [bannerH, setBannerH] = useState(0);
   const catsAsked = useApp((s) => s.catsAsked);
   const onboarded = useApp((s) => s.onboarded);
   const [catSheet, setCatSheet] = useState(false);
@@ -72,45 +66,38 @@ export default function Home() {
   const [toast, setToast] = useState<string | null>(null);
   const scrollY = useSharedValue(0);
 
-  const allLive = useMemo(() => jobs.filter((j) => urgency(j) !== 'closed' && !isStale(j)), [jobs]);
+  const allLive = useMemo(() => jobs.filter((j) => !isStale(j)), [jobs]);
   // "For you" = the categories picked at the start: every job section on Home (latest, closing soon,
   // your city, featured, new count) shows only those. "All jobs" switches Home back to everything.
   // Category / commission tile counters stay global, so the tiles still show what exists.
   const personal = homeCategories.length > 0 && homeCategories.length < ALL_CATEGORIES.length;
   const forYou = personal && homeScope === 'forYou';
+  const near = useMemo(() => (homeCity ? allLive.filter((j) => jobMatchesPlace(j, homeCity)) : allLive), [allLive, homeCity]);
   const live = useMemo(
-    () => (forYou ? allLive.filter((j) => homeCategories.includes(j.category)) : allLive),
-    [allLive, forYou, homeCategories],
+    () => (forYou ? near.filter((j) => homeCategories.includes(j.category)) : near),
+    [near, forYou, homeCategories],
   );
-  const latest = useMemo(() => sortJobs(live, 'newest'), [live]);
   const closing = useMemo(
     () => sortJobs(live.filter((j) => ['today', 'urgent', 'soon'].includes(urgency(j))), 'deadline').slice(0, 10),
     [live],
   );
   const sourceCounts = useMemo(() => {
     const m: Record<string, number> = {};
-    for (const j of allLive) m[j.source] = (m[j.source] ?? 0) + 1;
+    for (const j of near) m[j.source] = (m[j.source] ?? 0) + 1;
     return m;
-  }, [allLive]);
+  }, [near]);
   const featured = useMemo(() => live.filter((j) => j.featured).slice(0, 10), [live]);
-  const cityJobs = useMemo(() => sortJobs(live.filter((j) => jobInCity(j, homeCity)), 'newest').slice(0, 12), [live, homeCity]);
   const newCount = useMemo(() => live.filter((j) => isNew(j)).length, [live]);
   const counts = useMemo(() => {
     const m: Record<string, number> = {};
-    for (const j of allLive) m[j.category] = (m[j.category] ?? 0) + 1;
+    for (const j of near) m[j.category] = (m[j.category] ?? 0) + 1;
     return m;
-  }, [allLive]);
+  }, [near]);
 
-  const engCount = useMemo(() => allLive.filter(isEngineeringJob).length, [allLive]);
+  const engCount = useMemo(() => near.filter(isEngineeringJob).length, [near]);
 
-  const rows = useMemo<Row[]>(() => {
-    const out: Row[] = [];
-    latest.slice(0, 40).forEach((job, i) => {
-      out.push({ type: 'job', job, i });
-      if ((i + 1) % NATIVE_AD_EVERY === 0) out.push({ type: 'ad', key: `ad-${i}` });
-    });
-    return out;
-  }, [latest]);
+  // every Home shortcut opens the Jobs page already narrowed to the chosen place
+  const openHere = (params: Record<string, string> = {}) => openSearch({ ...(homeCity ? { city: homeCity } : {}), ...params });
 
   const onRefresh = useCallback(async () => {
     setRefreshing(true);
@@ -168,7 +155,7 @@ export default function Home() {
                 </View>
               )}
             </Tap>
-            <Tap style={styles.bell} onPress={() => openSearch({ sort: 'newest' })}>
+            <Tap style={styles.bell} onPress={() => openHere({ sort: 'newest' })}>
               <Icon name="bell-outline" size={21} color="#fff" />
               {newCount > 0 && (
                 <Animated.View style={[styles.bellDot, { backgroundColor: c.danger, borderColor: c.heroB }]}>
@@ -184,7 +171,7 @@ export default function Home() {
 
       {/* floating search pill over the hero's edge */}
       <Animated.View style={styles.searchWrap}>
-        <Tap haptic={false} scaleTo={0.98} onPress={() => openSearch()}
+        <Tap haptic={false} scaleTo={0.98} onPress={() => openHere()}
           style={[styles.searchBar, { backgroundColor: c.card, shadowColor: c.shadow, borderColor: c.border }]}>
           <Icon name="magnify" size={21} color={c.primary} />
           <Text style={[styles.searchText, tf(), { color: c.faint }]} numberOfLines={1}>{t('searchPlaceholder')}</Text>
@@ -194,11 +181,31 @@ export default function Home() {
         </Tap>
       </Animated.View>
 
+      {/* the chosen place, always visible and one tap to change */}
+      <View style={[styles.scope, { marginTop: 14, alignItems: 'center' }]}>
+        <Icon name="map-marker" size={20} color={c.primary} />
+        <CityPicker inline value={homeCity} onChange={(place) => setApp({ homeCity: place, alertCity: place })} />
+      </View>
+
       {/* For you (picked categories) | All jobs, plus a pencil to change the categories */}
       <View style={[styles.scope, { marginTop: 14 }]}>
         {personal && <Chip icon="star-outline" label={t('forYou')} active={homeScope === 'forYou'} onPress={() => setApp({ homeScope: 'forYou' })} />}
         <Chip icon="format-list-bulleted" label={t('allJobs')} active={!forYou} onPress={() => setApp({ homeScope: 'all' })} />
         <Chip icon="pencil-outline" label={t('pickCategoriesShort')} onPress={() => setCatSheet(true)} />
+      </View>
+
+      <View style={styles.big}>
+        {([
+          { key: 'latestJobs', icon: 'briefcase-search', count: live.length, params: { sort: 'newest' } },
+          { key: 'newToday', icon: 'new-box', count: newCount, params: { fresh: '1' } },
+        ] as const).map((b) => (
+          <Tap key={b.key} style={[styles.bigBtn, { backgroundColor: c.primary }]}
+            onPress={() => openHere({ ...b.params, ...(forYou ? { mine: '1' } : {}) })}>
+            <Icon name={b.icon} size={26} color="#fff" />
+            <Text style={[styles.bigCount, tf('bold')]}>{b.count}</Text>
+            <Text style={[styles.bigText, tf('bold')]} numberOfLines={1}>{t(b.key)}</Text>
+          </Tap>
+        ))}
       </View>
 
       <View style={styles.servicesHead}>
@@ -211,7 +218,7 @@ export default function Home() {
             : sv.params?.sort === 'deadline' ? closing.length : 0;
           return (
             <Animated.View key={sv.key} style={styles.serviceCell}>
-              <Tap onPress={() => (sv.href === '/search' ? openSearch(sv.params) : router.push({ pathname: sv.href as any, params: sv.params ?? {} }))}
+              <Tap onPress={() => (sv.href === '/search' ? openHere(sv.params) : router.push({ pathname: sv.href as any, params: sv.params ?? {} }))}
                 style={[styles.service, { backgroundColor: c.card, borderColor: c.border, shadowColor: c.shadow }]}>
                 <View style={[styles.serviceIcon, { backgroundColor: sv.color + '1F' }]}>
                   <Icon name={sv.icon} size={26} color={sv.color} />
@@ -233,7 +240,7 @@ export default function Home() {
           const cat = meta.key;
           return (
             <Animated.View key={cat} style={styles.cell}>
-              <Tap style={styles.cellInner} onPress={() => openSearch(meta.params)}>
+              <Tap style={styles.cellInner} onPress={() => openHere(meta.params)}>
                 <LinearGradient colors={meta.colors} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.catIcon}>
                   <Icon name={meta.icon as IconName} size={24} color="#fff" />
                   {!!meta.count && (
@@ -254,23 +261,10 @@ export default function Home() {
         {SOURCE_CHIPS.filter(([k]) => k !== 'user' && k !== 'njp').map(([k, label], i) => (
           <Animated.View key={k}>
             <Tap style={[styles.cityChip, { backgroundColor: c.card, borderColor: c.border }]}
-              onPress={() => openSearch({ source: k })}>
+              onPress={() => openHere({ source: k })}>
               <Icon name="bank-outline" size={16} color={c.primary} />
               <Text style={[styles.cityText, { color: c.text }]}>{label}</Text>
               {!!sourceCounts[k] && <Text style={[styles.srcCount, { color: c.primary, backgroundColor: c.primarySoft }]}>{sourceCounts[k]}</Text>}
-            </Tap>
-          </Animated.View>
-        ))}
-      </ScrollView>
-
-      <SectionTitle title={t('byCity')} />
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.hList}>
-        {CITY_CHIPS.map((city, i) => (
-          <Animated.View key={city}>
-            <Tap style={[styles.cityChip, { backgroundColor: c.card, borderColor: c.border }]}
-              onPress={() => openSearch({ city })}>
-              <Icon name="map-marker-radius" size={16} color={c.primary} />
-              <Text style={[styles.cityText, { color: c.text }]}>{city}</Text>
             </Tap>
           </Animated.View>
         ))}
@@ -283,57 +277,22 @@ export default function Home() {
         </>
       )}
 
-      {cityJobs.length > 0 && (
-        <>
-          <SectionTitle title={`📍 ${t('yourCity')} ${homeCity}`} action={t('seeAll')}
-            onAction={() => openSearch({ city: homeCity! })} />
-          <JobStrip jobs={cityJobs} />
-        </>
-      )}
-
-      {closing.length > 0 && (
-        <>
-          <SectionTitle title={`⏳ ${t('closingSoon')}`} action={t('seeAll')}
-            onAction={() => openSearch({ sort: 'deadline', soon: '1' })} />
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.hList} decelerationRate="fast" snapToInterval={262}>
-            {closing.map((job, i) => (
-              <Animated.View key={job.id}>
-                <Tap style={[styles.closeCard, { backgroundColor: c.card, borderColor: c.border, shadowColor: c.shadow }]}
-                  onPress={() => router.push(`/job/${job.id}`)}>
-                  <View style={{ flexDirection: 'row', gap: 10, alignItems: 'center' }}>
-                    <OrgAvatar job={job} size={38} />
-                    <Text style={[styles.closeOrg, { color: c.sub }]} numberOfLines={2}>{job.organization}</Text>
-                  </View>
-                  <Text style={[styles.closeTitle, { color: c.text }]} numberOfLines={2}>{job.title}</Text>
-                  <DeadlineBadge job={job} />
-                </Tap>
-              </Animated.View>
-            ))}
-          </ScrollView>
-        </>
-      )}
-
-      <SectionTitle title={`🆕 ${t('latestJobs')}`} action={t('seeAll')} onAction={() => openSearch()} />
     </View>
   );
 
   return (
     <View style={{ flex: 1, backgroundColor: c.bg }}>
-      <Animated.FlatList
-        data={rows}
-        keyExtractor={(r) => (r.type === 'job' ? r.job.id : r.key)}
-        renderItem={({ item }) => (item.type === 'job' ? <JobCard job={item.job} index={item.i} /> : <NativeAdCard />)}
-        ListHeaderComponent={header}
-        ListEmptyComponent={syncing ? <View>{[0, 1, 2, 3].map((k) => <JobCardSkeleton key={k} />)}</View>
-          : forYou ? <EmptyState icon="briefcase-search-outline" title={t('noResults')} hint={t('allJobs')} /> : null}
-        ListFooterComponent={<View style={{ height: tabSpace + bannerH + 8 }} />}
+      <Animated.ScrollView
         onScroll={onScroll}
         scrollEventThrottle={16}
         showsVerticalScrollIndicator={false}
-        initialNumToRender={8}
-        windowSize={9}
         refreshControl={brandRefreshControl(refreshing, onRefresh)}
-      />
+      >
+        {header}
+        {syncing && !allLive.length && <View>{[0, 1].map((k) => <JobCardSkeleton key={k} />)}</View>}
+        <NativeAdCard />
+        <View style={{ height: tabSpace + 8 }} />
+      </Animated.ScrollView>
 
       {/* compact header that slides in once the hero scrolls away */}
       <Animated.View pointerEvents="none" style={[styles.mini, { paddingTop: insets.top + 6, backgroundColor: c.heroA }, miniHeader]}>
@@ -348,18 +307,7 @@ export default function Home() {
         </Animated.View>
       )}
       <BrandSpinner visible={refreshing} top={insets.top + 64} />
-      {/* automatic refresh (app opened / back from background): the list stays, a small pill says so */}
-      {syncing && !refreshing && (
-        <View pointerEvents="none" style={[styles.updating, { top: insets.top + 56, backgroundColor: c.card, shadowColor: c.shadow }]}>
-          <ActivityIndicator size="small" color={c.primary} />
-          <Text style={[tf(), { color: c.text, fontSize: 12.5 }]}>{t('updatingJobs')}</Text>
-        </View>
-      )}
       <CategorySheet visible={showCatSheet} onClose={() => setCatSheet(false)} />
-      {/* the ad banner sits just above the floating tab bar; it takes space only once an ad loaded */}
-      <View pointerEvents="box-none" style={[styles.banner, { bottom: tabSpace - 8 }]}>
-        <BottomBanner onHeight={setBannerH} />
-      </View>
     </View>
   );
 }
@@ -397,7 +345,6 @@ const styles = StyleSheet.create({
   },
   serviceIcon: { width: 50, height: 50, borderRadius: 16, alignItems: 'center', justifyContent: 'center' },
   serviceText: { fontSize: 11.5, lineHeight: 15, textAlign: 'center' },
-  banner: { position: 'absolute', left: 0, right: 0 },
   grid: { flexDirection: 'row', flexWrap: 'wrap', paddingHorizontal: 10 },
   cell: { width: '33.33%', padding: 4 },
   cellInner: { alignItems: 'center', gap: 6, paddingVertical: 6 },
@@ -417,11 +364,11 @@ const styles = StyleSheet.create({
   mini: { position: 'absolute', left: 0, right: 0, top: 0, flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 18, paddingBottom: 12 },
   miniTitle: { color: '#fff', fontSize: 16, flex: 1 },
   miniCount: { color: 'rgba(255,255,255,0.8)', fontFamily: font.medium, fontSize: 12 },
+  big: { flexDirection: 'row', gap: 10, paddingHorizontal: 16, marginTop: 14 },
+  bigBtn: { flex: 1, borderRadius: 20, paddingVertical: 14, alignItems: 'center', gap: 2 },
+  bigCount: { color: '#fff', fontSize: 22 },
+  bigText: { color: '#fff', fontSize: 13.5 },
   scope: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, paddingHorizontal: 16 },
-  updating: {
-    position: 'absolute', alignSelf: 'center', flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 14, height: 34,
-    borderRadius: 17, elevation: 6, shadowOpacity: 0.15, shadowRadius: 8, shadowOffset: { width: 0, height: 3 },
-  },
   toast: { position: 'absolute', alignSelf: 'center', paddingHorizontal: 18, paddingVertical: 10, borderRadius: 22, elevation: 6 },
   toastText: { fontSize: 13 },
 });

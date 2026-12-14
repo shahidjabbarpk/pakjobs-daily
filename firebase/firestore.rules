@@ -106,7 +106,8 @@ service cloud.firestore {
     match /reports/{id} {
       allow create: if signedIn() && data().uid == me() && str(data().reason, 1, 200)
         && data().kind in ['job', 'comment'];
-      allow read, delete: if isAdmin();
+      // the reporter may read and delete their own, so "delete my account" removes them too
+      allow read, delete: if isAdmin() || (signedIn() && resource.data.uid == me());
     }
   }
 }

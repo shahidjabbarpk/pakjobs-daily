@@ -5,24 +5,27 @@ import Animated from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { FeaturedPayInfo } from '@/components/community';
 import { EmptyState, Icon, Tap, useStatusBar } from '@/components/ui';
-import { deletePost, fetchMyPosts, requestFeature } from '@/lib/community';
+import { currentUid, deletePost, fetchMyPosts, requestFeature } from '@/lib/community';
 import { refreshJobs } from '@/lib/feed';
 import { prettyDate } from '@/lib/format';
 import { useI18n } from '@/lib/i18n';
 import { font, useTheme } from '@/lib/theme';
 import type { Job } from '@/lib/types';
 
+// shown at once on the next visit while the fresh list loads; tied to the account that loaded it
+let cache: { uid: string | null; posts: Job[] } | null = null;
+
 export default function MyPosts() {
   useStatusBar('plain');
   const c = useTheme();
   const { t, tf } = useI18n();
   const insets = useSafeAreaInsets();
-  const [posts, setPosts] = useState<Job[] | null>(null);
+  const [posts, setPosts] = useState<Job[] | null>(() => (cache?.uid === currentUid() ? cache.posts : null));
   const [err, setErr] = useState(false);
 
   const load = useCallback(() => {
     setErr(false);
-    fetchMyPosts().then(setPosts).catch(() => setErr(true));
+    fetchMyPosts().then((list) => { cache = { uid: currentUid(), posts: list }; setPosts(list); }).catch(() => setErr(true));
   }, []);
   useFocusEffect(load);
 

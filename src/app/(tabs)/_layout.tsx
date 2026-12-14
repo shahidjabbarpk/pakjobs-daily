@@ -1,10 +1,12 @@
 import { BlurView } from 'expo-blur';
 import { Tabs } from 'expo-router';
 import { type ComponentProps, useEffect, useState } from 'react';
-import { Platform, StyleSheet, Text, View } from 'react-native';
+import { Keyboard, Platform, StyleSheet, Text, View } from 'react-native';
 import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Icon, type IconName, TAB_BAR_H as BAR_H, Tap } from '@/components/ui';
+import { BANNER_GAP, Icon, type IconName, TAB_BAR_H as BAR_H, Tap } from '@/components/ui';
+import { BottomBanner } from '@/lib/ads';
+import { useBannerHeight } from '@/lib/bannerHeight';
 import { useI18n } from '@/lib/i18n';
 import { useApp } from '@/lib/store';
 import { font, useTheme } from '@/lib/theme';
@@ -35,13 +37,30 @@ function TabBar({ state, navigation }: BottomTabBarProps) {
   const current = state.routes[state.index]?.name;
   const idx = TABS.findIndex((tab) => tab.name === current);
 
+  const bannerH = useBannerHeight((s) => s.height);
+  const setBannerH = useBannerHeight((s) => s.set);
+  // while typing, the bar and the ad step aside so neither sits on the keyboard
+  const [typing, setTyping] = useState(false);
+  useEffect(() => {
+    const show = Keyboard.addListener('keyboardDidShow', () => setTyping(true));
+    const hide = Keyboard.addListener('keyboardDidHide', () => setTyping(false));
+    return () => { show.remove(); hide.remove(); };
+  }, []);
+
   useEffect(() => {
     if (idx >= 0) x.value = withTiming(idx * tabW, { duration: 200 });
   }, [idx, tabW, x]);
   const pill = useAnimatedStyle(() => ({ transform: [{ translateX: x.value }] }));
 
+  const bottom = Math.max(insets.bottom, 12);
   return (
-    <View pointerEvents="box-none" style={[styles.float, { bottom: Math.max(insets.bottom, 12) }]}>
+    <>
+    {/* one banner for all tabs: it stays loaded while the user moves between pages */}
+    <View pointerEvents="box-none" style={[styles.banner, { bottom: bottom + BAR_H + BANNER_GAP, display: typing ? 'none' : 'flex' },
+      bannerH > 0 && { backgroundColor: c.bg }]}>
+      <BottomBanner onHeight={setBannerH} />
+    </View>
+    <View pointerEvents="box-none" style={[styles.float, { bottom, display: typing ? 'none' : 'flex' }]}>
       <View style={[styles.bar, { borderColor: c.glassBorder, shadowColor: c.shadow }]}>
         {/* Android's BlurView doesn't actually blur, so content would show through: use a solid bar there */}
         {Platform.OS === 'ios' && <BlurView intensity={60} tint={c.dark ? 'dark' : 'light'} style={StyleSheet.absoluteFill} />}
@@ -79,12 +98,19 @@ function TabBar({ state, navigation }: BottomTabBarProps) {
         </View>
       </View>
     </View>
+    </>
   );
 }
 
 export default function TabsLayout() {
+  const c = useTheme();
+  const insets = useSafeAreaInsets();
+  const bannerH = useBannerHeight((s) => s.height);
+  // with an ad showing, pages end above it: nothing sits behind or right against the banner
+  const adSpace = bannerH ? Math.max(insets.bottom, 12) + BAR_H + BANNER_GAP + bannerH + 6 : 0;
   return (
-    <Tabs tabBar={(p) => <TabBar {...p} />} backBehavior="history" screenOptions={{ headerShown: false, animation: 'shift' }}>
+    <Tabs tabBar={(p) => <TabBar {...p} />} backBehavior="history"
+      screenOptions={{ headerShown: false, animation: 'shift', sceneStyle: { paddingBottom: adSpace, backgroundColor: c.bg } }}>
       {TABS.map((tab) => <Tabs.Screen key={tab.name} name={tab.name} />)}
       {HIDDEN.map((name) => <Tabs.Screen key={name} name={name} />)}
     </Tabs>
@@ -93,6 +119,7 @@ export default function TabsLayout() {
 
 const styles = StyleSheet.create({
   float: { position: 'absolute', left: 14, right: 14 },
+  banner: { position: 'absolute', left: 0, right: 0 },
   bar: {
     height: BAR_H, borderRadius: 26, borderWidth: 1, overflow: 'hidden', justifyContent: 'center', paddingHorizontal: 6,
     shadowOpacity: 0.16, shadowRadius: 20, shadowOffset: { width: 0, height: 8 }, elevation: 12,

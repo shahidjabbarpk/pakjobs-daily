@@ -29,13 +29,16 @@ await addDoc(collection(db, 'posts'), {
 });
 for (const t of ['njp-1', 'u-abc']) await addDoc(collection(db, 'threads', t, 'comments'), { uid, name: 'Tester', text: 'Hello', createdAt: serverTimestamp() });
 
+await addDoc(collection(db, 'reports'), { kind: 'job', jobId: 'njp-1', commentId: null, reason: 'reportScam', uid, createdAt: serverTimestamp() });
+
 // --- same steps as deleteAccount()
 const refs = [
   ...(await getDocs(query(collectionGroup(db, 'comments'), where('uid', '==', uid)))).docs.map((d) => d.ref),
   ...(await getDocs(query(collection(db, 'posts'), where('ownerUid', '==', uid)))).docs.map((d) => d.ref),
   doc(db, 'profiles', uid),
+  ...(await getDocs(query(collection(db, 'reports'), where('uid', '==', uid)))).docs.map((d) => d.ref),
 ];
-ok(refs.length === 4, `found 2 comments + 1 post + profile (${refs.length} docs)`);
+ok(refs.length === 5, `found 2 comments + 1 post + profile + 1 report (${refs.length} docs)`);
 const batch = writeBatch(db);
 refs.forEach((r) => batch.delete(r));
 await batch.commit();

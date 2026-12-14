@@ -15,15 +15,30 @@ import { registerBackgroundDetector } from '@/lib/background';
 import { isAdmin } from '@/lib/community';
 import { refreshJobs } from '@/lib/feed';
 import { refreshUpdates } from '@/lib/updates';
-import { askNotificationsOnce } from '@/lib/notify';
+import { NotifyPrompt } from '@/components/NotifyPrompt';
+import { prepareNotifications } from '@/lib/notify';
 import { useApp, waitForHydration } from '@/lib/store';
 import { useTheme } from '@/lib/theme';
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
 
-function useNotificationTaps() {
+// a screen opened from a notification or link still has Home underneath, so Back works
+export const unstable_settings = { initialRouteName: '(tabs)' };
+
+// one tap = one screen: a double tap must not open the same page twice
+const push = router.push.bind(router);
+let lastPush = { key: '', at: 0 };
+router.push = (href, options) => {
+  // `n` is a per-tap stamp (see search.tsx), so it is left out of the comparison
+  const key = JSON.stringify(href, (k, v) => (k === 'n' ? undefined : v));
+  if (key === lastPush.key && Date.now() - lastPush.at < 800) return;
+  lastPush = { key, at: Date.now() };
+  push(href, options);
+};
+
+function useNotificationTaps(enabled: boolean) {
   useEffect(() => {
-    if (Platform.OS === 'web') return;
+    if (!enabled || Platform.OS === 'web') return;
     const openJob = (r: Notifications.NotificationResponse | null) => {
       const data = r?.notification.request.content.data;
       // handled once: otherwise the same tap re-opens the job whenever the app restarts its JS
@@ -33,31 +48,32 @@ function useNotificationTaps() {
       }
       if (typeof data?.jobId === 'string') router.push(`/job/${data.jobId}`);
       else if (typeof data?.screen === 'string') router.push(data.screen as any);
+      // "N new jobs" opens exactly those jobs
+      else if (Array.isArray(data?.jobIds)) router.push({ pathname: '/search', params: { ids: data.jobIds.join(','), n: String(Date.now()) } });
+      else if (r) router.push({ pathname: '/search', params: { fresh: '1', n: String(Date.now()) } });
     };
     // cold start from a notification tap, then taps while running
     Notifications.getLastNotificationResponseAsync().then(openJob).catch(() => {});
     const sub = Notifications.addNotificationResponseReceivedListener(openJob);
     return () => sub.remove();
-  }, []);
+  }, [enabled]);
 }
 
-const RESUME_REFRESH_GAP_MS = 60 * 1000;
+const RESUME_REFRESH_GAP_MS = 30 * 60 * 1000;
 
 /**
- * Jobs refresh by themselves whenever the app comes back to the foreground, so nobody has to
- * pull-to-refresh to see new jobs. The old list stays on screen meanwhile (ingest swaps it only
- * when the new feed is in) and Home shows an "Updating jobs" pill while `syncing` is true.
+ * Coming back to the app refreshes quietly once the list is over 30 minutes old. The old list stays
+ * on screen meanwhile (ingest swaps it only when the new feed is in).
  */
 function useAutoRefresh(enabled: boolean) {
-  const last = useRef(Date.now());
   const state = useRef(AppState.currentState);
   useEffect(() => {
     if (!enabled) return;
     const sub = AppState.addEventListener('change', (next) => {
       const wasAway = state.current !== 'active';
       state.current = next;
-      if (next !== 'active' || !wasAway || Date.now() - last.current < RESUME_REFRESH_GAP_MS) return;
-      last.current = Date.now();
+      const { lastChecked } = useApp.getState();
+      if (next !== 'active' || !wasAway || (lastChecked && Date.now() - Date.parse(lastChecked) < RESUME_REFRESH_GAP_MS)) return;
       refreshJobs().catch(() => {});
       refreshUpdates().catch(() => {});
     });
@@ -71,7 +87,6 @@ export default function RootLayout() {
     Poppins_400Regular, Poppins_500Medium, Poppins_600SemiBold, Poppins_700Bold,
     NotoNastaliqUrdu_400Regular, NotoNastaliqUrdu_700Bold,
   });
-  useNotificationTaps();
 
   useEffect(() => {
     SystemUI.setBackgroundColorAsync(c.bg).catch(() => {});
@@ -81,7 +96,7 @@ export default function RootLayout() {
     if (loaded) SplashScreen.hideAsync().catch(() => {});
   }, [loaded]);
 
-  const [hydrated, setHydrated] = useState(useApp.persist.hasHydrated());
+  const [hydrated, setHydrated] = useState(false);
   const onboarded = useApp((s) => s.onboarded);
   const segments = useSegments();
 
@@ -95,8 +110,8 @@ export default function RootLayout() {
       if (Platform.OS === 'web') return;
       startAds();
       startUsageTimer();
-      // new-job alerts are ON by default: the first launch asks for the Android 13+ permission itself
-      askNotificationsOnce()
+      // alerts are ON by default; the permission popup comes later (NotifyPrompt)
+      prepareNotifications()
         .catch(() => {})
         .then(() => registerBackgroundDetector())
         .catch(() => {});
@@ -105,6 +120,7 @@ export default function RootLayout() {
 
   const ready = loaded && hydrated;
   useAutoRefresh(hydrated);
+  useNotificationTaps(ready && onboarded);
   useEffect(() => {
     if (ready && !onboarded && segments[0] !== 'onboarding') router.replace('/onboarding');
   }, [ready, onboarded, segments]);
@@ -129,6 +145,7 @@ export default function RootLayout() {
         <Stack.Screen name="past-papers" />
         <Stack.Screen name="paper" />
       </Stack>
+      <NotifyPrompt />
     </GestureHandlerRootView>
   );
 }

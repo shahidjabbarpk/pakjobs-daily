@@ -14,7 +14,10 @@ async function fetchFeed(): Promise<Feed> {
   const timer = setTimeout(() => ctrl.abort(), 15000);
   try {
     // cache-buster: raw.githubusercontent caches ~5 min
-    const r = await fetch(`${FEED_URL}?t=${Math.floor(Date.now() / 300000)}`, { signal: ctrl.signal });
+    const r = await fetch(`${FEED_URL}?t=${Math.floor(Date.now() / 300000)}`, {
+      signal: ctrl.signal,
+      headers: { 'Cache-Control': 'no-cache' }, // never answer a refresh from the phone's HTTP cache while offline
+    });
     if (!r.ok) throw new Error(`feed ${r.status}`);
     const feed = (await r.json()) as Feed;
     if (!Array.isArray(feed.jobs)) throw new Error('bad feed');
@@ -32,7 +35,12 @@ export function refreshJobs(): Promise<RefreshResult> {
     const { jobs, ingest } = useApp.getState();
     useApp.getState().set({ syncing: true });
     // private jobs posted in the app (Firestore); keep the cached ones if Firestore is unreachable
-    const postsP = fetchApprovedPosts().catch(() => jobs.filter((j) => j.source === 'user'));
+    // (offline, Firestore can stay silent for a long time: give up after 8s so the refresh can finish)
+    const cachedPosts = () => jobs.filter((j) => j.source === 'user');
+    const postsP = Promise.race([
+      fetchApprovedPosts().catch(cachedPosts),
+      new Promise<Job[]>((done) => setTimeout(() => done(cachedPosts()), 8000)),
+    ]);
     const official = (list: Job[]) => list.filter((j) => j.source !== 'user');
     try {
       const feed = await fetchFeed();

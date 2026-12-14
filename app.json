@@ -3,7 +3,7 @@
     "name": "PakJobs Daily",
     "slug": "pakjobs-daily",
     "scheme": "pakjobs",
-    "version": "1.0.7",
+    "version": "1.0.8",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
@@ -59,7 +59,7 @@
     },
     "android": {
       "package": "com.pakjobs.daily.mza",
-      "versionCode": 8,
+      "versionCode": 9,
       "googleServicesFile": "./google-services.json",
       "adaptiveIcon": {
         "backgroundColor": "#FFFFFF",
@@ -120,7 +120,7 @@
             "enableShrinkResourcesInReleaseBuilds": true
           },
           "ios": {
-            "useFrameworks": "static"
+            "useFrameworks": "dynamic"
           }
         }
       ],
@@ -143,7 +143,11 @@
       "typedRoutes": false
     },
     "extra": {
-      "router": {}
-    }
+      "router": {},
+      "eas": {
+        "projectId": "95f93f58-d112-4afb-a5cc-163b3bf87bc0"
+      }
+    },
+    "owner": "shahidjabbarpks-team"
   }
 }

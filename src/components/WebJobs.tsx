@@ -1,19 +1,25 @@
 import * as WebBrowser from 'expo-web-browser';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 import { adOnOpen } from '@/lib/ads';
+import { prettyDate } from '@/lib/format';
 import { useI18n } from '@/lib/i18n';
 import { PROVINCE_NAMES } from '@/lib/places';
 import { font, useTheme } from '@/lib/theme';
 import { fetchWebJobs, INDUSTRY_KEYWORDS, type WebJob } from '@/lib/webjobs';
 import { Icon, SectionTitle, Tap } from './ui';
 
+// last answer per search, so reopening a page shows its jobs at once and updates them quietly
+const cache = new Map<string, { jobs: WebJob[]; pages: number; hits: number }>();
+
 /**
  * Private-sector jobs from across the web (Careerjet), filtered by the Private tab's industry and area.
  * Renders nothing while the feature is off (no proxy URL or no API key yet).
  * `onHits` reports how many web jobs match (null while off / offline), so the screen can count them.
  */
-export function WebJobs({ industry, area, onHits }: { industry: string | null; area: string | null; onHits?: (hits: number | null) => void }) {
+export function WebJobs({ industry, area, query, onHits }: {
+  industry: string | null; area: string | null; query?: string; onHits?: (hits: number | null) => void;
+}) {
   const c = useTheme();
   const { t, tf } = useI18n();
   const [jobs, setJobs] = useState<WebJob[]>([]);
@@ -22,28 +28,45 @@ export function WebJobs({ industry, area, onHits }: { industry: string | null; a
   // shown only once Careerjet has actually answered with jobs; off / offline / errors keep it hidden
   const [live, setLive] = useState(false);
   const [loading, setLoading] = useState(false);
-  const keywords = industry ? INDUSTRY_KEYWORDS[industry] : undefined;
+  // wait for a pause in typing before asking the web again
+  const [typed, setTyped] = useState(query?.trim() ?? '');
+  useEffect(() => {
+    const timer = setTimeout(() => setTyped(query?.trim() ?? ''), 600);
+    return () => clearTimeout(timer);
+  }, [query]);
+  const keywords = [typed, industry ? INDUSTRY_KEYWORDS[industry] : ''].filter(Boolean).join(' ') || undefined;
+  // "Other" has no search word on the web, so without typed text it would just list everything
+  const off = industry === 'other' && !typed;
+  const latest = useRef(0); // a slow older answer must not replace a newer one
   const location = area ? (PROVINCE_NAMES as Record<string, string>)[area] ?? area : undefined;
 
+  const key = `${keywords ?? ''}|${location ?? ''}`;
+
   const load = async (p: number) => {
-    setLoading(true);
+    const id = ++latest.current;
+    if (off) { setLive(false); setLoading(false); onHits?.(null); return; }
+    const old = p === 1 ? cache.get(key) : undefined;
+    if (old) { setJobs(old.jobs); setPages(old.pages); setPage(1); setLive(true); onHits?.(old.hits); }
+    setLoading(!old);
     try {
       const res = await fetchWebJobs({ keywords, location, page: p });
+      if (id !== latest.current) return;
       if (!res) { setLive(false); onHits?.(null); return; }
       setLive(true);
-      if (p === 1) onHits?.(res.hits);
+      if (p === 1) { onHits?.(res.hits); cache.set(key, res); }
       setJobs((prev) => (p === 1 ? res.jobs : [...prev, ...res.jobs]));
       setPages(res.pages);
       setPage(p);
     } catch {
-      if (p === 1) { setJobs([]); setLive(false); onHits?.(null); }
+      if (id !== latest.current) return;
+      if (p === 1 && !old) { setJobs([]); setLive(false); onHits?.(null); }
     } finally {
-      setLoading(false);
+      if (id === latest.current) setLoading(false);
     }
   };
 
-  // a new industry or area starts again from page 1
-  useEffect(() => { load(1); }, [keywords, location]); // eslint-disable-line react-hooks/exhaustive-deps
+  // new words, industry or area start again from page 1
+  useEffect(() => { load(1); }, [keywords, location, off]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (!live) return null;
   return (
@@ -57,7 +80,7 @@ export function WebJobs({ industry, area, onHits }: { industry: string | null; a
           <View style={styles.meta}>
             {!!j.locations && <Meta icon="map-marker-outline" text={j.locations} />}
             {!!j.salary && <Meta icon="cash" text={j.salary} />}
-            {!!j.date && <Meta icon="calendar-outline" text={new Date(j.date).toDateString().slice(4)} />}
+            {!Number.isNaN(Date.parse(j.date ?? '')) && <Meta icon="calendar-outline" text={prettyDate(new Date(j.date!).toISOString())} />}
           </View>
           {!!j.description && <Text style={[styles.desc, { color: c.faint }]} numberOfLines={2}>{j.description.replace(/<[^>]+>/g, '')}</Text>}
         </Tap>

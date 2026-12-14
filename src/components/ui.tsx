@@ -8,6 +8,7 @@ import { type ReactNode, useCallback, useEffect, useState } from 'react';
 import { Alert, Pressable, type PressableProps, RefreshControl, type StyleProp, StyleSheet, Text, View, type ViewStyle } from 'react-native';
 import Animated, { Easing, useAnimatedStyle, useSharedValue, withRepeat, withSequence, withTiming } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useBannerHeight } from '@/lib/bannerHeight';
 import { daysLeft, initials, urgency } from '@/lib/format';
 import { useI18n } from '@/lib/i18n';
 import { CATEGORY_META, font, useTheme } from '@/lib/theme';
@@ -44,6 +45,7 @@ export function Tap({ style, children, haptic: withHaptic = true, scaleTo = 0.96
   const anim = useAnimatedStyle(() => ({ transform: [{ scale: s.value }] }));
   return (
     <APressable
+      hitSlop={6}
       {...rest}
       onPressIn={() => { s.value = withTiming(scaleTo, { duration: 80 }); }}
       onPressOut={() => { s.value = withTiming(1, { duration: 120 }); }}
@@ -367,7 +369,14 @@ export function useStatusBar(kind: 'hero' | 'plain') {
 export const TAB_BAR_H = 64;
 
 /** Bottom space tab screens leave free so the floating tab bar never covers content. */
+/** Clear space between the ad and the tab buttons, so a tab tap never lands on the ad. */
+export const BANNER_GAP = 10;
+
 export function useTabBarSpace() {
   const insets = useSafeAreaInsets();
+  // the ad above the tab bar, only once one has loaded
+  const banner = useBannerHeight((s) => s.height);
+  // with a banner the tab page already ends above it (see (tabs)/_layout), so only a small margin is left
+  if (banner) return Math.max(insets.bottom, 12) + 16;
   return TAB_BAR_H + Math.max(insets.bottom, 12) + 16;
 }

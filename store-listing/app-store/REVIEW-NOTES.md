@@ -1,11 +1,11 @@
-# App Review notes + age rating (PakJobs Daily 1.0.7)
+# App Review notes + age rating (Pakjobs 1.0.7)
 
 ## Sign-in information
 Sign-in required: **No** (untick it). Everything can be browsed as a guest. Email login is only needed to post a job or write a comment.
 
 ## Notes for the reviewer (paste)
 ```
-PakJobs Daily lists public job advertisements published by Pakistani government departments and recruitment commissions (njp.gov.pk, ppsc.gop.pk, fpsc.gov.pk, kppsc.gov.pk, spsc.gov.pk, bpsc.gob.pk, nts.org.pk, joinpakarmy.gov.pk, joinpaknavy.gov.pk, joinpaf.gov.pk). The app is independent and not affiliated with any government. This is stated in the app (Profile > Disclaimer) and in the description, and every job links to its official source.
+Pakjobs lists public job advertisements published by Pakistani government departments and recruitment commissions (njp.gov.pk, ppsc.gop.pk, fpsc.gov.pk, kppsc.gov.pk, spsc.gov.pk, bpsc.gob.pk, nts.org.pk, joinpakarmy.gov.pk, joinpaknavy.gov.pk, joinpaf.gov.pk). The app is independent and not affiliated with any government. This is stated in the app (Profile > Disclaimer) and in the description, and every job links to its official source.
 
 No login is needed to use the app. Email login is optional and only used to post a private job or write a comment.
 

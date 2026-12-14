@@ -1,4 +1,4 @@
-# PakJobs Daily: Apple App Store listing (App Store Connect)
+# Pakjobs: Apple App Store listing (App Store Connect)
 
 Copy each block into App Store Connect → the app → **App Information** and the **1.0.7 version page**.
 Every block fits Apple's limits.
@@ -7,7 +7,7 @@ Every block fits Apple's limits.
 
 | Field | Value |
 |---|---|
-| Name (max 30) | `PakJobs Daily: Govt Jobs Alert` |
+| Name (max 30) | `Pakjobs: Govt & Private Job` |
 | Subtitle (max 30) | `Pakistan Jobs, Results & MCQs` |
 | Bundle ID | `com.pakjobs.daily.mza` |
 | SKU | `pakjobs-daily-ios` |
@@ -40,9 +40,9 @@ ppsc,fpsc,nts,kppsc,spsc,bpsc,naukri,sarkari,vacancy,army,police,roll no,result,
 
 ### Description (max 4000)
 ```
-PakJobs Daily brings new government and private jobs in Pakistan to your phone, every day, in English and Urdu.
+Pakjobs brings new government and private jobs in Pakistan to your phone, every day, in English and Urdu.
 
-Stop checking ten websites. PakJobs Daily watches the official job portals and recruitment commissions for you and alerts you when a new vacancy for your district is announced.
+Stop checking ten websites. Pakjobs watches the official job portals and recruitment commissions for you and alerts you when a new vacancy for your district is announced.
 
 GOVERNMENT JOBS
 • New vacancies from the National Jobs Portal, PPSC, FPSC, KPPSC, SPSC, BPSC, NTS, Pak Army, Pak Navy, PAF and other departments
@@ -73,7 +73,7 @@ ENGLISH & URDU
 • The whole app in English and اردو
 
 IMPORTANT
-PakJobs Daily is an independent app. It is NOT affiliated with, endorsed by or representing any government entity. Job information is collected from the public websites of the departments and commissions: njp.gov.pk, ppsc.gop.pk, fpsc.gov.pk, kppsc.gov.pk, spsc.gov.pk, bpsc.gob.pk, nts.org.pk, joinpakarmy.gov.pk, joinpaknavy.gov.pk and joinpaf.gov.pk. Every job links to its original advertisement; always confirm the details and apply at the official source. PakJobs Daily never asks job seekers for any fee.
+Pakjobs is an independent app. It is NOT affiliated with, endorsed by or representing any government entity. Job information is collected from the public websites of the departments and commissions: njp.gov.pk, ppsc.gop.pk, fpsc.gov.pk, kppsc.gov.pk, spsc.gov.pk, bpsc.gob.pk, nts.org.pk, joinpakarmy.gov.pk, joinpaknavy.gov.pk and joinpaf.gov.pk. Every job links to its original advertisement; always confirm the details and apply at the official source. Pakjobs never asks job seekers for any fee.
 ```
 
 ### What's New
@@ -89,7 +89,7 @@ PakJobs Daily is an independent app. It is NOT affiliated with, endorsed by or r
 
 | Field | Value |
 |---|---|
-| Name (max 30) | `پاک جابز ڈیلی: سرکاری نوکریاں` |
+| Name (max 30) | `پاک جابز: سرکاری و نجی نوکریاں` |
 | Subtitle (max 30) | `نوکریاں، رزلٹ اور ٹیسٹ تیاری` |
 
 ### Keywords
@@ -104,7 +104,7 @@ PakJobs Daily is an independent app. It is NOT affiliated with, endorsed by or r
 
 ### Description
 ```
-پاک جابز ڈیلی پاکستان کی نئی سرکاری اور پرائیویٹ نوکریاں روزانہ آپ کے فون پر لاتی ہے، اردو اور انگریزی میں۔
+پاک جابز پاکستان کی نئی سرکاری اور پرائیویٹ نوکریاں روزانہ آپ کے فون پر لاتی ہے، اردو اور انگریزی میں۔
 
 • نیشنل جابز پورٹل، PPSC، FPSC، KPPSC، SPSC، BPSC، NTS، پاک آرمی، نیوی اور PAF کی نئی آسامیاں
 • آخری تاریخ، سکیل، تعلیم اور سیٹوں کی تعداد کے ساتھ
@@ -115,7 +115,7 @@ PakJobs Daily is an independent app. It is NOT affiliated with, endorsed by or r
 • موک ٹیسٹ، MCQs اور سرکاری پرانے پرچے
 • مفت سی وی میکر (PDF)
 
-ضروری بات: پاک جابز ڈیلی ایک آزاد ایپ ہے اور کسی سرکاری ادارے سے منسلک نہیں۔ تمام معلومات سرکاری ویب سائٹس سے لی جاتی ہیں اور ہر نوکری اصل اشتہار سے جڑی ہے۔ ہمیشہ سرکاری ذریعے سے تصدیق کر کے اپلائی کریں۔ ہم کبھی کوئی فیس نہیں مانگتے۔
+ضروری بات: پاک جابز ایک آزاد ایپ ہے اور کسی سرکاری ادارے سے منسلک نہیں۔ تمام معلومات سرکاری ویب سائٹس سے لی جاتی ہیں اور ہر نوکری اصل اشتہار سے جڑی ہے۔ ہمیشہ سرکاری ذریعے سے تصدیق کر کے اپلائی کریں۔ ہم کبھی کوئی فیس نہیں مانگتے۔
 ```
 
 ## Screenshots

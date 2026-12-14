@@ -113,7 +113,7 @@ async function njpDetail(num: string): Promise<Job | null> {
     qualification: detectQual(qualLine || desc.join(' ')),
     url,
     applyUrl: url,
-    description: desc.join('\n').slice(0, 2500),
+    description: desc.join('\n').slice(0, 8000),
     grade: after(lines, 'Grade'),
     jobType: after(lines, 'Job Type'),
     vacancies: vac ? Number(vac) : undefined,
@@ -128,14 +128,17 @@ async function njpDetail(num: string): Promise<Job | null> {
 
 async function detectNjp(knownUrls: Set<string>): Promise<Job[]> {
   const nums: string[] = [];
+  let reached = 0;
   for (const page of ['https://www.njp.gov.pk/', 'https://www.njp.gov.pk/jobs/live?page=1']) {
     try {
       const html = await (await get(page)).text();
+      reached++;
       for (const m of html.matchAll(/njp\.gov\.pk\/jobs\/(\d+)["']/g)) if (!nums.includes(m[1]!)) nums.push(m[1]!);
     } catch {
       /* try next page */
     }
   }
+  if (!reached) throw new Error('njp unreachable'); // lets detectOnDevice report "offline"
   const todo = nums.filter((n) => !knownUrls.has(`https://www.njp.gov.pk/jobs/${n}`)).slice(0, MAX_NEW_DETAILS);
   const out = await Promise.all(todo.map((n) => njpDetail(n).catch(() => null)));
   return out.filter((j): j is Job => !!j);

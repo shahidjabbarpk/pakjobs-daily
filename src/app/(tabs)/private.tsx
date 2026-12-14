@@ -1,9 +1,10 @@
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
-import { useCallback, useMemo, useState } from 'react';
-import { FlatList, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { FlatList, StyleSheet, Text, TextInput, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { Dropdown } from '@/components/Dropdown';
 import { JobCard } from '@/components/JobCard';
 import { WebJobs } from '@/components/WebJobs';
 import {
@@ -13,7 +14,7 @@ import { NativeAdCard } from '@/lib/ads';
 import { NATIVE_AD_EVERY } from '@/lib/config';
 import { communityReady } from '@/lib/community';
 import { refreshJobs } from '@/lib/feed';
-import { isStale, urgency } from '@/lib/format';
+import { ageDays, DATE_FILTERS, isStale } from '@/lib/format';
 import { useI18n } from '@/lib/i18n';
 import { jobInArea } from '@/lib/places';
 import { INDUSTRIES, jobIndustry } from '@/lib/industries';
@@ -26,23 +27,32 @@ type Row = { type: 'job'; job: Job; i: number } | { type: 'ad'; key: string };
 export default function PrivateJobs() {
   useStatusBar('hero');
   const c = useTheme();
-  const { t, tf } = useI18n();
+  const { t, tf, isUr } = useI18n();
+  const [q, setQ] = useState('');
   const insets = useSafeAreaInsets();
   const jobs = useApp((s) => s.jobs);
   const homeCity = useApp((s) => s.homeCity);
   const [area, setArea] = useState<string | null>(homeCity);
+  // this screen stays mounted: follow a city changed in Settings or on Home
+  useEffect(() => setArea(homeCity), [homeCity]);
   const [industry, setIndustry] = useState<string | null>(null);
+  const [postedWithin, setPostedWithin] = useState<string | null>(null); // days
   const [refreshing, setRefreshing] = useState(false);
   // matching jobs from the web (Careerjet); null while that section is off or offline
   const [webHits, setWebHits] = useState<number | null>(null);
   const syncing = useApp((s) => s.syncing);
   const tabSpace = useTabBarSpace();
 
-  const list = useMemo(() => jobs
+  const list = useMemo(() => {
+    const words = q.toLowerCase().split(/\s+/).filter(Boolean);
+    return jobs
     // employers' own posts plus private-company ads found on the official portals
-    .filter((j) => (j.source === 'user' || j.category === 'private') && urgency(j) !== 'closed' && !isStale(j) && jobInArea(j, area)
-      && (!industry || jobIndustry(j) === industry))
-    .sort((a, b) => Number(!!b.featured) - Number(!!a.featured) || b.firstSeen.localeCompare(a.firstSeen)), [jobs, area, industry]);
+    .filter((j) => (j.source === 'user' || j.category === 'private') && !isStale(j) && jobInArea(j, area)
+      && (!industry || jobIndustry(j) === industry)
+      && (postedWithin == null || ageDays(j) <= Number(postedWithin))
+      && words.every((w) => `${j.title} ${j.organization} ${j.cities.join(' ')} ${j.jobType ?? ''}`.toLowerCase().includes(w)))
+      .sort((a, b) => Number(!!b.featured) - Number(!!a.featured) || b.firstSeen.localeCompare(a.firstSeen));
+  }, [jobs, area, industry, q, postedWithin]);
 
   const rows = useMemo<Row[]>(() => {
     const out: Row[] = [];
@@ -88,17 +98,23 @@ export default function PrivateJobs() {
               </Animated.View>
               <Icon name="briefcase-variant" size={150} color="rgba(255,255,255,0.08)" style={styles.deco} />
             </LinearGradient>
+            <View style={[styles.input, { backgroundColor: c.card, borderColor: c.border }]}>
+              <Icon name="magnify" size={20} color={c.faint} />
+              <TextInput value={q} onChangeText={setQ} placeholder={t('searchPrivate')} placeholderTextColor={c.faint}
+                style={[styles.inputText, { color: c.text, textAlign: isUr && !q ? 'right' : 'left' }]}
+                returnKeyType="search" autoCorrect={false} />
+              {!!q && <Tap onPress={() => setQ('')}><Icon name="close-circle" size={18} color={c.faint} /></Tap>}
+            </View>
             <View style={styles.filters}>
               <Chip icon="earth" label={t('allPakistan')} active={!area} onPress={() => setArea(null)} />
               {homeCity && <Chip icon="map-marker" label={homeCity} active={area === homeCity} onPress={() => setArea(homeCity)} />}
+              {/* every field including Other, in one searchable list */}
+              <Dropdown label={t('category')} icon="view-grid-outline" value={industry} searchable
+                options={INDUSTRIES.map((i) => ({ value: i.key, label: t(`ind.${i.key}` as any), icon: i.icon }))}
+                onChange={setIndustry} />
+              <Dropdown label={t('datePosted')} icon="calendar-range" value={postedWithin}
+                options={DATE_FILTERS.map((d) => ({ value: String(d.days), label: t(d.key) }))} onChange={setPostedWithin} />
             </View>
-            <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.industries}>
-              <Chip icon="view-grid-outline" label={t('all')} active={!industry} onPress={() => setIndustry(null)} />
-              {INDUSTRIES.map((i) => (
-                <Chip key={i.key} icon={i.icon} label={t(`ind.${i.key}` as any)} active={industry === i.key}
-                  onPress={() => setIndustry(industry === i.key ? null : i.key)} />
-              ))}
-            </ScrollView>
             <Animated.View style={[styles.warn, { backgroundColor: c.danger + '12' }]}>
               <Icon name="shield-alert-outline" size={16} color={c.danger} />
               <Text style={[tf(), { color: c.danger, fontSize: 12, flex: 1 }]}>{t('scamWarning')}</Text>
@@ -109,7 +125,9 @@ export default function PrivateJobs() {
         ListEmptyComponent={syncing
           ? <View>{[0, 1, 2].map((k) => <JobCardSkeleton key={k} />)}</View>
           : webHits ? null : <EmptyState icon="briefcase-search-outline" title={t('nothingHere')} hint={communityReady() ? t('postJob') : t('communityOff')} />}
-        ListFooterComponent={<View><WebJobs industry={industry} area={area} onHits={setWebHits} /><View style={{ height: tabSpace }} /></View>}
+        keyboardShouldPersistTaps="handled"
+        keyboardDismissMode="on-drag"
+        ListFooterComponent={<View><WebJobs industry={industry} area={area} query={q} onHits={setWebHits} /><View style={{ height: tabSpace }} /></View>}
         showsVerticalScrollIndicator={false}
       />
       <BrandSpinner visible={refreshing} top={insets.top + 12} />
@@ -127,7 +145,8 @@ const styles = StyleSheet.create({
   postText: { color: '#0E7490', fontSize: 16 },
   free: { fontFamily: font.bold, fontSize: 10, color: '#fff', backgroundColor: '#00C853', paddingHorizontal: 6, paddingVertical: 2, borderRadius: 6, overflow: 'hidden' },
   deco: { position: 'absolute', right: -30, top: 0 },
-  filters: { flexDirection: 'row', gap: 8, paddingHorizontal: 16, marginTop: 14 },
-  industries: { gap: 8, paddingHorizontal: 16, marginTop: 10 },
+  input: { flexDirection: 'row', alignItems: 'center', gap: 10, height: 50, borderRadius: 16, paddingHorizontal: 14, borderWidth: 1, marginHorizontal: 16, marginTop: 14 },
+  inputText: { flex: 1, fontFamily: font.regular, fontSize: 14 },
+  filters: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, paddingHorizontal: 16, marginTop: 12 },
   warn: { flexDirection: 'row', gap: 8, alignItems: 'center', marginHorizontal: 16, marginVertical: 12, padding: 10, borderRadius: 12 },
 });

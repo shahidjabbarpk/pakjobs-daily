@@ -9,7 +9,8 @@ import {
   deleteUser,
   EmailAuthProvider,
   linkWithCredential,
-  onAuthStateChanged,
+  onIdTokenChanged,
+  reauthenticateWithCredential,
   sendPasswordResetEmail,
   signInAnonymously,
   signInWithCredential,
@@ -89,11 +90,19 @@ const toAuthUser = (u: User | null): AuthUser | null =>
 /** Calls back with the signed-in user (null while signed out); returns the unsubscribe. */
 export function watchAuth(cb: (u: AuthUser | null) => void): () => void {
   try {
-    return onAuthStateChanged(fb().auth, (u) => cb(toAuthUser(u)));
+    // not onAuthStateChanged: that one stays silent when a guest links a login
+    return onIdTokenChanged(fb().auth, (u) => cb(toAuthUser(u)));
   } catch {
     cb(null);
     return () => {};
   }
+}
+
+/** After linking, reload so every screen sees a logged-in user at once. */
+async function refreshUser() {
+  const u = fb().auth.currentUser;
+  await u?.reload().catch(() => {});
+  await u?.getIdToken(true).catch(() => {});
 }
 
 /** A guest's posts stay theirs: link the new login onto the anonymous account when possible. */
@@ -103,10 +112,11 @@ async function linkOrSignIn(cred: AuthCredential) {
   if (cur?.isAnonymous) {
     try {
       await linkWithCredential(cur, cred);
+      await refreshUser();
       return;
     } catch (e: any) {
-      // that Google account already has a PakJobs account: just sign into it
-      if (e?.code !== 'auth/credential-already-in-use') throw e;
+      // that Google account (or its email) already has a PakJobs account: just sign into it
+      if (e?.code !== 'auth/credential-already-in-use' && e?.code !== 'auth/email-already-in-use') throw e;
     }
   }
   await signInWithCredential(auth, cred);
@@ -115,8 +125,10 @@ async function linkOrSignIn(cred: AuthCredential) {
 export async function signUpEmail(email: string, password: string) {
   await ensureUser().catch(() => {});
   const cur = fb().auth.currentUser;
-  if (cur?.isAnonymous) await linkWithCredential(cur, EmailAuthProvider.credential(email.trim(), password));
-  else await createUserWithEmailAndPassword(fb().auth, email.trim(), password);
+  if (cur?.isAnonymous) {
+    await linkWithCredential(cur, EmailAuthProvider.credential(email.trim(), password));
+    await refreshUser();
+  } else await createUserWithEmailAndPassword(fb().auth, email.trim(), password);
 }
 
 export async function signInEmail(email: string, password: string) {
@@ -144,17 +156,31 @@ export async function signOutUser() {
 /**
  * Permanently deletes the logged-in account: every comment and job post it made, its profile, then
  * the login itself, and starts a fresh guest session. Firebase refuses to delete a login that was
- * not used recently; that surfaces as 'auth/requires-recent-login' (log out, log in, try again).
+ * not used recently, so that is settled first (otherwise the data would go and the login stay):
+ * Google users pick their account again, email users get 'auth/requires-recent-login'.
+ * False when the user closed the Google picker.
  */
-export async function deleteAccount() {
+export async function deleteAccount(): Promise<boolean> {
   const { auth, db } = fb();
   const user = auth.currentUser;
   if (!user || user.isAnonymous) throw new Error('not-logged-in');
+  const { authTime } = await user.getIdTokenResult();
+  if (Date.now() - Date.parse(authTime) > 4 * 60_000) {
+    if (!user.providerData.some((p) => p.providerId === 'google.com')) {
+      throw Object.assign(new Error('recent-login'), { code: 'auth/requires-recent-login' });
+    }
+    const cred = await googleCredential();
+    if (!cred) return false;
+    await reauthenticateWithCredential(user, cred);
+  }
   const uid = user.uid;
   const refs = [
     ...(await getDocs(query(collectionGroup(db, 'comments'), where('uid', '==', uid)))).docs.map((d) => d.ref),
     ...(await getDocs(query(collection(db, 'posts'), where('ownerUid', '==', uid)))).docs.map((d) => d.ref),
     doc(db, 'profiles', uid),
+    // the user's own reports; rules that don't allow this yet must not block the rest of the deletion
+    ...(await getDocs(query(collection(db, 'reports'), where('uid', '==', uid)))
+      .then((s) => s.docs.map((d) => d.ref), () => [])),
   ];
   // a batch holds at most 500 writes
   for (let i = 0; i < refs.length; i += 450) {
@@ -165,6 +191,7 @@ export async function deleteAccount() {
   await deleteUser(user);
   await googleSignOut();
   await ensureUser().catch(() => {});
+  return true;
 }
 
 // ------------------------------------------------------------------ profile / roles

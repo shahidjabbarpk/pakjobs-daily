@@ -210,7 +210,7 @@ def njp_detail(url: str) -> dict | None:
     desc_start = lines.index("Job Description") + 1 if "Job Description" in lines else 0
     desc_end = next((i for i, l in enumerate(lines) if l in ("Read More", "Eligibility Criteria")), len(lines))
     desc_lines = lines[desc_start:desc_end] if desc_start else []
-    description = "\n".join(desc_lines)[:2500]
+    description = "\n".join(desc_lines)[:8000]
     qual_line = next((l.partition(":")[2] for l in desc_lines if l.lower().startswith("qualification")), "")
     num = re.search(r"/jobs/(\d+)", url).group(1)
     logo = next((i["src"] for i in s.find_all("img", src=True) if "/images/profiles/" in i["src"]), None)

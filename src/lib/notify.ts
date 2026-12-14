@@ -1,6 +1,6 @@
 import * as Notifications from 'expo-notifications';
 import { Platform } from 'react-native';
-import { deadlineMs, isStale } from './format';
+import { deadlineMs, isStale, prettyDate } from './format';
 import { jobInArea } from './places';
 import { translate } from './i18n';
 import { useApp } from './store';
@@ -37,24 +37,11 @@ export async function setupNotifications(): Promise<boolean> {
 }
 
 /**
- * New-job alerts are ON by default. On the first launch (and once after updating to v1.0.7) the app
- * asks for the Android 13+ POST_NOTIFICATIONS permission by itself, so the default actually works.
- * Later launches never ask again; the Settings switch can.
+ * At launch only the channels are prepared (when already allowed): the app never asks for the
+ * permission on opening. components/NotifyPrompt asks after a couple of minutes of use.
  */
-export async function askNotificationsOnce(): Promise<void> {
-  const { notifAsked, notify, set } = useApp.getState();
-  if (notifAsked) {
-    // channels must exist for alerts from the background task; never prompts again
-    if (notify) await setupChannelsOnly();
-    return;
-  }
-  set({ notifAsked: true });
-  if (notify) await setupNotifications();
-}
-
-async function setupChannelsOnly() {
-  const cur = await Notifications.getPermissionsAsync();
-  if (cur.granted) await setupNotifications();
+export async function prepareNotifications(): Promise<void> {
+  if ((await Notifications.getPermissionsAsync()).granted) await setupNotifications();
 }
 
 /** OS-level permission state, for the Settings switch. */
@@ -69,36 +56,41 @@ export function matchesAlerts(job: Job): boolean {
   return jobInArea(job, alertCity);
 }
 
-export async function notifyNewJobs(jobs: Job[]): Promise<void> {
-  const { notify, lang } = useApp.getState();
-  if (!notify) return;
-  const wanted = jobs.filter(matchesAlerts);
-  if (!wanted.length) return;
-  const perm = await Notifications.getPermissionsAsync();
-  if (!perm.granted) return;
+// new jobs are collected and sent together: at most two alerts a day, hours apart
+const DIGEST_GAP_MS = 4.5 * 3_600_000;
+const JOB_ALERTS_PER_DAY = 2;
+const pkDay = (ms: number) => new Date(ms + 5 * 3_600_000).toISOString().slice(0, 10);
 
-  if (wanted.length <= 3) {
-    for (const j of wanted) {
-      await Notifications.scheduleNotificationAsync({
-        content: {
-          title: `🆕 ${translate(lang, 'notifTitleOne')}: ${j.title}`,
-          body: `${j.organization}${j.lastDate ? ` • ${translate(lang, 'lastDate')}: ${j.lastDate}` : ''}`,
-          data: { url: `pakjobs://job/${j.id}`, jobId: j.id },
-        },
-        trigger: Platform.OS === 'android' ? { channelId: CHANNEL } : null,
-      });
-    }
-  } else {
-    const top = wanted.slice(0, 4).map((j) => `• ${j.title}`).join('\n');
-    await Notifications.scheduleNotificationAsync({
-      content: {
-        title: `🔔 ${wanted.length} ${translate(lang, 'notifTitleMany')}`,
-        body: `${top}\n${translate(lang, 'notifBodyMany')}`,
-        data: { url: 'pakjobs://' },
+export async function notifyNewJobs(jobs: Job[]): Promise<void> {
+  const s = useApp.getState();
+  if (!s.notify) return;
+  const byId = new Map(s.jobs.map((j) => [j.id, j]));
+  const wanted = [...new Set([...s.pendingAlerts, ...jobs.map((j) => j.id)])]
+    .map((id) => byId.get(id))
+    .filter((j): j is Job => !!j && matchesAlerts(j));
+  s.set({ pendingAlerts: wanted.map((j) => j.id).slice(0, 200) });
+  if (!wanted.length || !(await Notifications.getPermissionsAsync()).granted) return;
+
+  const now = Date.now();
+  const today = s.jobAlertsAt.filter((at) => pkDay(at) === pkDay(now));
+  if (today.length >= JOB_ALERTS_PER_DAY || today.some((at) => now - at < DIGEST_GAP_MS)) return;
+  useApp.getState().set({ jobAlertsAt: [...today, now], pendingAlerts: [] });
+
+  const one = wanted.length === 1 ? wanted[0]! : null;
+  await Notifications.scheduleNotificationAsync({
+    content: one
+      ? {
+        title: `🆕 ${translate(s.lang, 'notifTitleOne')}: ${one.title}`,
+        body: `${one.organization}${one.lastDate ? ` • ${translate(s.lang, 'lastDate')}: ${prettyDate(one.lastDate)}` : ''}`,
+        data: { url: `pakjobs://job/${one.id}`, jobId: one.id },
+      }
+      : {
+        title: `🔔 ${wanted.length} ${translate(s.lang, 'notifTitleMany')}`,
+        body: `${wanted.slice(0, 4).map((j) => `• ${j.title}`).join('\n')}\n${translate(s.lang, 'notifBodyMany')}`,
+        data: { jobIds: wanted.slice(0, 60).map((j) => j.id) },
       },
-      trigger: Platform.OS === 'android' ? { channelId: CHANNEL } : null,
-    });
-  }
+    trigger: Platform.OS === 'android' ? { channelId: CHANNEL } : null,
+  });
 }
 
 /** Local reminders at 9 AM PKT, 3 days and 1 day before the deadline. Returns false if both are already past. */

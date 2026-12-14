@@ -102,7 +102,7 @@ export default function Admin() {
               else if (r.jobId.startsWith('u-')) await deletePost(r.jobId);
               await dismissReport(r.id);
             })} />
-            <Action icon="close" label={t('dismiss')} color={c.faint} onPress={() => act(() => dismissReport(r.id))} />
+            <Action icon="close" label={t('dismiss')} color={c.faint} onPress={sure(t('dismiss'), () => dismissReport(r.id))} />
           </View>
         </Animated.View>
       ))}

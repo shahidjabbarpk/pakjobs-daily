@@ -99,7 +99,7 @@ export function isEngineeringJob(job: Job): boolean {
   return ENGINEERING.test(`${job.title} | ${job.qualification ?? ''}`);
 }
 
-/** Jobs posted longer ago than this are hidden everywhere (checklist #14), unless the deadline is still ahead. */
+/** Jobs posted longer ago than this are dropped, whatever their last date says (checklist #14). */
 export const MAX_AGE_DAYS = 60;
 
 /** Whole days since the job was advertised (posted date, else when the detector first saw it). */
@@ -109,16 +109,30 @@ export function ageDays(job: Job, now = Date.now()): number {
   return Math.max(0, Math.floor((now - at) / DAY));
 }
 
-/** Too old to show: posted over MAX_AGE_DAYS ago and no last date still to come. */
+/** Never listed: past its last date, or posted over MAX_AGE_DAYS ago. */
 export function isStale(job: Job, now = Date.now()): boolean {
-  if (ageDays(job, now) <= MAX_AGE_DAYS) return false;
-  const end = deadlineMs(job);
-  return end == null || end < now;
+  return urgency(job, now) === 'closed' || ageDays(job, now) > MAX_AGE_DAYS;
+}
+
+/** Portal text tidied for display: no list numbering ("i:", "2)"), no blank or repeated lines. */
+export function cleanDescription(text: string): string[] {
+  const lines = text.split('\n')
+    .map((l) => l.replace(/^\s*(?:[ivx]{1,4}|\d{1,2}|[a-z])\s*[.:)]\s+/i, '').replace(/\s+/g, ' ').trim())
+    .filter((l) => l.length > 1);
+  return [...new Set(lines)];
+}
+
+/** "Posted today" / "Posted yesterday" / "Posted 5 days ago", the same everywhere. */
+export function postedAgo(job: Job, t: (k: any) => string): string {
+  const d = ageDays(job);
+  if (d === 0) return t('agoToday');
+  if (d === 1) return t('agoYesterday');
+  return t('agoDays').replace('{n}', String(d));
 }
 
 /** Date-posted filter values used by Search. */
 export const DATE_FILTERS = [
-  { days: 0, key: 'postedToday' },
+  { days: 1, key: 'last24h' },
   { days: 3, key: 'last3Days' },
   { days: 7, key: 'last7Days' },
   { days: 30, key: 'last30Days' },

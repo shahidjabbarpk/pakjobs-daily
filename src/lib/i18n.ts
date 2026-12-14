@@ -9,6 +9,28 @@ const en = {
   greetAfternoon: 'Good afternoon',
   greetEvening: 'Good evening',
   searchPlaceholder: 'Search jobs, departments, cities…',
+
+  searchGovt: 'Search government jobs…',
+
+  searchPrivate: 'Search private jobs…',
+
+
+  notifAskTitle: 'Get new job alerts?',
+
+
+  notifAskBody: 'Know about a new job in your area the same day, before the last date passes.',
+
+
+  allow: 'Allow',
+
+
+  notNow: 'Not now',
+
+
+  wholeProvince: 'Whole province',
+
+
+  newAlerts: 'New alerts',
   liveJobs: 'Live jobs',
   newToday: 'New today',
   closingSoon: 'Closing soon',
@@ -264,7 +286,13 @@ const en = {
   authEmail: "Email (e.g. name@gmail.com)",
   authPassword: "Password (min 6 characters)",
   authForgot: "Forgot password?",
-  authResetSent: "Password reset link sent. Check your email (also Spam).",
+  authResetSent: "If an account exists for this email, a reset link has been sent. Check your inbox and Spam.",
+  authResetTitle: "Reset your password",
+  authResetHint: "Enter your account email and we will send you a link to set a new password.",
+  authSendReset: "Send reset link",
+  authBackToLogin: "Back to login",
+  authOffline: "Could not reach the server. Check your internet connection and try again.",
+  logoutQ: "Log out of your account?",
   authBadEmail: "Please enter a valid email address.",
   authWeakPassword: "Password must be at least 6 characters.",
   authEmailUsed: "This email already has an account. Please login instead.",
@@ -342,7 +370,18 @@ const en = {
   forYou: 'For you',
   allJobs: 'All jobs',
   datePosted: 'Date posted',
-  postedToday: 'Today',
+  last24h: 'Last 24 hours',
+  agoToday: 'Posted today',
+  agoYesterday: 'Posted yesterday',
+  agoDays: 'Posted {n} days ago',
+  postsCount: 'posts',
+  readMore: 'Read more',
+  showLess: 'Show less',
+  officialSource: 'Official source',
+  openSource: 'Open official page',
+  notGovt: 'PakJobs Daily is not affiliated with any government body. Please confirm details on the official source before applying.',
+  descCut: 'The rest of this advert is on the official page.',
+  retry: 'Retry',
   last3Days: 'Last 3 days',
   last7Days: 'Last 7 days',
   last30Days: 'Last 30 days',
@@ -375,6 +414,28 @@ const ur: Record<Key, string> = {
   greetAfternoon: 'السلام علیکم',
   greetEvening: 'شام بخیر',
   searchPlaceholder: 'نوکری، محکمہ یا شہر تلاش کریں…',
+
+  searchGovt: 'سرکاری نوکری تلاش کریں…',
+
+  searchPrivate: 'پرائیویٹ نوکری تلاش کریں…',
+
+
+  notifAskTitle: 'نئی نوکریوں کے الرٹس چاہئیں؟',
+
+
+  notifAskBody: 'اپنے علاقے کی نئی نوکری کا اسی دن پتا چلے، آخری تاریخ سے پہلے۔',
+
+
+  allow: 'اجازت دیں',
+
+
+  notNow: 'ابھی نہیں',
+
+
+  wholeProvince: 'پورا صوبہ',
+
+
+  newAlerts: 'نئے الرٹس',
   liveJobs: 'موجودہ نوکریاں',
   newToday: 'آج نئی',
   closingSoon: 'جلد ختم',
@@ -630,7 +691,13 @@ const ur: Record<Key, string> = {
   authEmail: "ای میل (مثلاً name@gmail.com)",
   authPassword: "پاس ورڈ (کم از کم 6 حروف)",
   authForgot: "پاس ورڈ بھول گئے؟",
-  authResetSent: "پاس ورڈ ری سیٹ لنک بھیج دیا گیا۔ اپنی ای میل (اسپیم بھی) دیکھیں۔",
+  authResetSent: "اگر اس ای میل پر اکاؤنٹ موجود ہے تو ری سیٹ لنک بھیج دیا گیا ہے۔ ان باکس اور اسپیم دیکھیں۔",
+  authResetTitle: "پاس ورڈ دوبارہ بنائیں",
+  authResetHint: "اپنے اکاؤنٹ کی ای میل لکھیں، ہم نیا پاس ورڈ بنانے کا لنک بھیجیں گے۔",
+  authSendReset: "ری سیٹ لنک بھیجیں",
+  authBackToLogin: "لاگ اِن پر واپس",
+  authOffline: "سرور سے رابطہ نہیں ہو سکا۔ انٹرنیٹ چیک کر کے دوبارہ کوشش کریں۔",
+  logoutQ: "کیا آپ لاگ آؤٹ کرنا چاہتے ہیں؟",
   authBadEmail: "درست ای میل لکھیں۔",
   authWeakPassword: "پاس ورڈ کم از کم 6 حروف کا ہو۔",
   authEmailUsed: "اس ای میل کا اکاؤنٹ پہلے سے موجود ہے، لاگ اِن کریں۔",
@@ -708,7 +775,18 @@ const ur: Record<Key, string> = {
   forYou: 'آپ کے لیے',
   allJobs: 'تمام نوکریاں',
   datePosted: 'اشتہار کی تاریخ',
-  postedToday: 'آج',
+  last24h: 'پچھلے 24 گھنٹے',
+  agoToday: 'آج شائع ہوئی',
+  agoYesterday: 'کل شائع ہوئی',
+  agoDays: '{n} دن پہلے شائع ہوئی',
+  postsCount: 'اسامیاں',
+  readMore: 'مزید پڑھیں',
+  showLess: 'کم دکھائیں',
+  officialSource: 'سرکاری ذریعہ',
+  openSource: 'سرکاری صفحہ کھولیں',
+  notGovt: '\u200fPakJobs Daily کا کسی سرکاری ادارے سے کوئی تعلق نہیں۔ اپلائی کرنے سے پہلے سرکاری ذریعے سے تصدیق کر لیں۔',
+  descCut: 'اس اشتہار کا باقی حصہ سرکاری صفحے پر ہے۔',
+  retry: 'دوبارہ کوشش',
   last3Days: 'پچھلے 3 دن',
   last7Days: 'پچھلے 7 دن',
   last30Days: 'پچھلے 30 دن',

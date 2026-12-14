@@ -22,6 +22,7 @@ export async function refreshUpdates(): Promise<Update[]> {
   refreshPapers().catch(() => {});
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), 15000);
+  useApp.getState().set({ updatesSyncing: true });
   try {
     const r = await fetch(`${UPDATES_URL}?t=${Math.floor(Date.now() / 300000)}`, { signal: ctrl.signal });
     if (!r.ok) throw new Error(`updates ${r.status}`);
@@ -30,17 +31,22 @@ export async function refreshUpdates(): Promise<Update[]> {
     const first = seenUpdateIds.length === 0; // first sync: don't flood the user with old notices
     const seen = new Set(seenUpdateIds);
     const fresh = first ? [] : updates.filter((u) => !seen.has(u.id));
+    for (const u of updates) u.title = u.title.replace(/\s+New$/, ''); // "new" badge text glued on by the source page
     set({ updates, seenUpdateIds: [...new Set([...updates.map((u) => u.id), ...seenUpdateIds])].slice(0, 2000) });
     return fresh;
   } finally {
     clearTimeout(timer);
+    useApp.getState().set({ updatesSyncing: false });
   }
 }
 
 export async function notifyUpdates(fresh: Update[]) {
-  const { notifyUpdates: on, notify, lang } = useApp.getState();
+  const { notifyUpdates: on, notify, lang, noticeAlertAt, set } = useApp.getState();
   if (!on || !notify || !fresh.length || Platform.OS === 'web') return;
+  // one results / roll-no alert a day; the rest wait in the Results tab
+  if (Date.now() - noticeAlertAt < 20 * 3_600_000) return;
   if (!(await Notifications.getPermissionsAsync()).granted) return;
+  set({ noticeAlertAt: Date.now() });
   const top = fresh.slice(0, 3);
   const title = fresh.length === 1
     ? `📋 ${translate(lang, `kind.${top[0]!.kind}` as any)}: ${top[0]!.source.toUpperCase()}`

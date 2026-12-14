@@ -27,7 +27,8 @@ const ERRORS: Record<string, string> = {
   'auth/wrong-password': 'authWrongPassword',
   'auth/user-not-found': 'authWrongPassword',
   'auth/too-many-requests': 'authTooMany',
-  'auth/network-request-failed': 'offline',
+  'auth/network-request-failed': 'authOffline',
+  '7': 'authOffline', // Google Sign-In NETWORK_ERROR
 };
 
 /** After any login: the uid may have changed, so re-read profile + admin flag for it. */
@@ -45,7 +46,7 @@ async function afterLogin(name: string | null) {
 export function AuthCard({ onDone, title, style }: { onDone?: () => void; title?: string; style?: ViewStyle }) {
   const c = useTheme();
   const { t, tf } = useI18n();
-  const [mode, setMode] = useState<'login' | 'signup'>('login');
+  const [mode, setMode] = useState<'login' | 'signup' | 'reset'>('login');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [show, setShow] = useState(false);
@@ -55,6 +56,8 @@ export function AuthCard({ onDone, title, style }: { onDone?: () => void; title?
 
   const fail = (e: any) => setErr(t((ERRORS[e?.code] ?? 'errorGeneric') as any));
 
+  const go = (m: typeof mode) => { setMode(m); setErr(null); setNote(null); };
+
   const google = async () => {
     setBusy('google'); setErr(null); setNote(null);
     try {
@@ -63,13 +66,18 @@ export function AuthCard({ onDone, title, style }: { onDone?: () => void; title?
         onDone?.();
       }
     } catch (e: any) {
-      setErr(String(e?.message).includes('google-web') ? t('authGoogleApp') : t((ERRORS[e?.code] ?? 'authGoogleFail') as any));
+      const known = ERRORS[e?.code];
+      setErr(String(e?.message).includes('google-web') ? t('authGoogleApp')
+        : known ? t(known as any)
+        // the code says what really went wrong (e.g. 10 = app signature not registered)
+        : `${t('authGoogleFail')} (${e?.code ?? e?.message ?? '?'})`);
     } finally {
       setBusy(null);
     }
   };
 
   const submit = async () => {
+    if (mode === 'reset') { forgot(); return; }
     if (!/^\S+@\S+\.\S+$/.test(email.trim())) { setErr(t('authBadEmail')); return; }
     if (password.length < 6) { setErr(t('authWeakPassword')); return; }
     setBusy('email'); setErr(null); setNote(null);
@@ -87,7 +95,7 @@ export function AuthCard({ onDone, title, style }: { onDone?: () => void; title?
 
   const forgot = async () => {
     if (!/^\S+@\S+\.\S+$/.test(email.trim())) { setErr(t('authBadEmail')); return; }
-    setBusy('reset'); setErr(null);
+    setBusy('reset'); setErr(null); setNote(null);
     try {
       await resetPassword(email);
       setNote(t('authResetSent'));
@@ -105,8 +113,11 @@ export function AuthCard({ onDone, title, style }: { onDone?: () => void; title?
       <View style={[styles.badge, { backgroundColor: c.primarySoft }]}>
         <Icon name="account-lock-outline" size={26} color={c.primary} />
       </View>
-      <Text style={[styles.title, tf('bold'), { color: c.text }]}>{title ?? t('authTitle')}</Text>
-      <Text style={[tf(), styles.hint, { color: c.sub }]}>{t('authHint')}</Text>
+      <Text style={[styles.title, tf('bold'), { color: c.text }]}>{mode === 'reset' ? t('authResetTitle') : title ?? t('authTitle')}</Text>
+      <Text style={[tf(), styles.hint, { color: c.sub }]}>{t(mode === 'reset' ? 'authResetHint' : 'authHint')}</Text>
+
+      {mode !== 'reset' && (
+        <>
 
       {/* iPhone: email login only. A Google button there would make App Store guideline 4.8 require Sign in with Apple too */}
       {Platform.OS !== 'ios' && (
@@ -130,7 +141,7 @@ export function AuthCard({ onDone, title, style }: { onDone?: () => void; title?
 
       <View style={[styles.segment, { backgroundColor: c.cardAlt }]}>
         {(['login', 'signup'] as const).map((m) => (
-          <Tap key={m} onPress={() => { setMode(m); setErr(null); setNote(null); }}
+          <Tap key={m} onPress={() => go(m)}
             style={[styles.segBtn, mode === m && { backgroundColor: c.card }]}>
             <Text style={[tf('bold'), { fontSize: 13, color: mode === m ? c.primary : c.sub }]}>
               {t(m === 'login' ? 'authLogin' : 'authSignup')}
@@ -138,29 +149,33 @@ export function AuthCard({ onDone, title, style }: { onDone?: () => void; title?
           </Tap>
         ))}
       </View>
+        </>
+      )}
 
       <TextInput value={email} onChangeText={setEmail} placeholder={t('authEmail')} placeholderTextColor={c.faint}
         autoCapitalize="none" autoComplete="email" keyboardType="email-address" textContentType="emailAddress" style={input} />
-      <View>
-        <TextInput value={password} onChangeText={setPassword} placeholder={t('authPassword')} placeholderTextColor={c.faint}
-          secureTextEntry={!show} autoCapitalize="none" autoComplete={mode === 'signup' ? 'new-password' : 'current-password'}
-          onSubmitEditing={submit} style={[input, { paddingRight: 48 }]} />
-        <Tap onPress={() => setShow(!show)} style={styles.eye}>
-          <Icon name={show ? 'eye-off-outline' : 'eye-outline'} size={20} color={c.faint} />
-        </Tap>
-      </View>
+      {mode !== 'reset' && (
+        <View>
+          <TextInput value={password} onChangeText={setPassword} placeholder={t('authPassword')} placeholderTextColor={c.faint}
+            secureTextEntry={!show} autoCapitalize="none" autoComplete={mode === 'signup' ? 'new-password' : 'current-password'}
+            onSubmitEditing={submit} style={[input, { paddingRight: 48 }]} />
+          <Tap onPress={() => setShow(!show)} style={styles.eye}>
+            <Icon name={show ? 'eye-off-outline' : 'eye-outline'} size={20} color={c.faint} />
+          </Tap>
+        </View>
+      )}
 
       {err && <Animated.Text style={[styles.msg, { color: c.danger }]}>{err}</Animated.Text>}
       {note && <Animated.Text style={[styles.msg, { color: c.primary }]}>{note}</Animated.Text>}
 
       <Tap onPress={submit} disabled={!!busy} style={[styles.btn, { backgroundColor: c.primary }]}>
-        {busy === 'email' ? <ActivityIndicator color="#fff" /> : (
-          <Text style={[tf('bold'), styles.btnText]}>{t(mode === 'login' ? 'authLogin' : 'authCreate')}</Text>
+        {busy === 'email' || busy === 'reset' ? <ActivityIndicator color="#fff" /> : (
+          <Text style={[tf('bold'), styles.btnText]}>{t(mode === 'login' ? 'authLogin' : mode === 'signup' ? 'authCreate' : 'authSendReset')}</Text>
         )}
       </Tap>
-      {mode === 'login' && (
-        <Tap onPress={forgot} disabled={!!busy} style={styles.forgot}>
-          <Text style={[tf(), { color: c.primary, fontSize: 13 }]}>{busy === 'reset' ? '…' : t('authForgot')}</Text>
+      {mode !== 'signup' && (
+        <Tap onPress={() => go(mode === 'login' ? 'reset' : 'login')} disabled={!!busy} style={styles.forgot}>
+          <Text style={[tf(), { color: c.primary, fontSize: 13 }]}>{t(mode === 'login' ? 'authForgot' : 'authBackToLogin')}</Text>
         </Tap>
       )}
     </Animated.View>

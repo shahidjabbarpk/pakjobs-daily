@@ -1,4 +1,5 @@
 import * as Clipboard from 'expo-clipboard';
+import Constants from 'expo-constants';
 import { router } from 'expo-router';
 import * as WebBrowser from 'expo-web-browser';
 import { useState } from 'react';
@@ -9,7 +10,8 @@ import { AuthCard, isLoggedIn, useAuthUser } from '@/components/AuthCard';
 import { CityPicker } from '@/components/CityPicker';
 import { Dropdown } from '@/components/Dropdown';
 import { ProfileForm } from '@/components/community';
-import { Chip, Icon, type IconName, Tap, useStatusBar, useTabBarSpace } from '@/components/ui';
+import { askNotifications } from '@/components/NotifyPrompt';
+import { Chip, confirmAction, Icon, type IconName, Tap, useStatusBar, useTabBarSpace } from '@/components/ui';
 import { needsBatteryHelp, openBatterySettings } from '@/lib/battery';
 import { track } from '@/lib/analytics';
 import { PRIVACY_URL } from '@/lib/config';
@@ -57,11 +59,11 @@ export default function Settings() {
   const [copied, setCopied] = useState(false);
   const user = useAuthUser();
   const [login, setLogin] = useState(false);
-  const logout = async () => {
+  const logout = () => confirmAction(t('logoutQ'), user?.email ?? '', t('cancel'), t('logout'), async () => {
     await signOutUser().catch(() => {});
     s.set({ profile: null, admin: false });
     setUid(currentUid());
-  };
+  });
   const [deleting, setDeleting] = useState(false);
   const confirmDelete = () =>
     Alert.alert(t('deleteAccount'), t('deleteAccountWarn'), [
@@ -72,7 +74,7 @@ export default function Settings() {
         onPress: async () => {
           setDeleting(true);
           try {
-            await deleteAccount();
+            if (!(await deleteAccount())) return;
             s.set({ profile: null, admin: false });
             setUid(currentUid());
             Alert.alert(t('deleteAccount'), t('accountDeleted'));
@@ -131,7 +133,7 @@ export default function Settings() {
 
       <Card>
         <Label icon="map-marker-radius" text={t('pickCity')} />
-        <CityPicker value={s.homeCity} onChange={(city) => { s.set({ homeCity: city, alertCity: city }); if (city) track('alert_setup', { city, from: 'profile' }); }} />
+        <CityPicker value={s.homeCity} onChange={(city) => { s.set({ homeCity: city, alertCity: city }); if (city) { track('alert_setup', { city, from: 'profile' }); askNotifications(); } }} />
       </Card>
 
       <Card>
@@ -225,7 +227,7 @@ export default function Settings() {
               ))}
             </View>
             <Text style={[styles.sub, tf('bold'), { color: c.sub }]}>{t('city')}</Text>
-            <CityPicker value={s.alertCity} onChange={(v) => { s.set({ alertCity: v }); if (v) track('alert_setup', { city: v, from: 'alerts' }); }} />
+            <CityPicker value={s.alertCity} onChange={(v) => { s.set({ alertCity: v }); if (v) { track('alert_setup', { city: v, from: 'alerts' }); askNotifications(); } }} />
           </Animated.View>
         )}
       </Card>
@@ -303,7 +305,7 @@ export default function Settings() {
             {t('yourId')}: {uid ?? '—'} {copied ? `✓ ${t('copied')}` : '⧉'}
           </Text>
         </Tap>
-        <Text style={[styles.version, { color: c.faint }]}>PakJobs Daily v1.0.7</Text>
+        <Text style={[styles.version, { color: c.faint }]}>PakJobs Daily v{Constants.expoConfig?.version}</Text>
       </Card>
     </ScrollView>
   );
