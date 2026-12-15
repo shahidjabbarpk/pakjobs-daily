@@ -1,6 +1,24 @@
 {
- "updatedAt": "2026-12-14T20:41:14+05:00",
+ "updatedAt": "2026-12-15T17:41:25+05:00",
  "updates": [
+  {
+   "id": "9aa6209b9449f0e1",
+   "source": "bpsc",
+   "kind": "result",
+   "title": "Final Result for the Post of Patwari (B-09) Kalat Division",
+   "url": "https://www.bpsc.gob.pk/uploads/Result/1797328318.pdf",
+   "date": "2026-12-15",
+   "firstSeen": "2026-12-15T17:41:25+05:00"
+  },
+  {
+   "id": "80b6633b7aaeeec5",
+   "source": "bpsc",
+   "kind": "interview",
+   "title": "Interview for the Post of District Literacy Officer (B-16) Social Welfare Department",
+   "url": "https://www.bpsc.gob.pk/uploads/Interview/1797327831.pdf",
+   "date": "2026-12-15",
+   "firstSeen": "2026-12-15T17:41:25+05:00"
+  },
   {
    "id": "9d4fe708b5500f2a",
    "source": "spsc",
@@ -281,15 +299,6 @@
    "firstSeen": "2026-11-04T17:00:23+05:00"
   },
   {
-   "id": "8f624c0b54fca2d0",
-   "source": "bpsc",
-   "kind": "result",
-   "title": "Press Release Dated 03-11-2026 Final result for the post of Professor B-20.",
-   "url": "https://www.bpsc.gob.pk/uploads/Result/1793706976.jpeg",
-   "date": "2026-11-03",
-   "firstSeen": "2026-11-03T16:58:23+05:00"
-  },
-  {
    "id": "19a73f605f57e009",
    "source": "spsc",
    "kind": "schedule",
@@ -403,15 +412,6 @@
    "kind": "interview",
    "title": "Press release Dated 06-10-2026. Interviews for the post of patwari-B-09.",
    "url": "https://www.bpsc.gob.pk/uploads/Interview/1791353819.jpeg",
-   "date": "2026-10-06",
-   "firstSeen": "2026-11-02T03:51:49+05:00"
-  },
-  {
-   "id": "acedd5aff590bf1b",
-   "source": "bpsc",
-   "kind": "interview",
-   "title": "Interview of MCqs test press release Dated 06-10-2026",
-   "url": "https://www.bpsc.gob.pk/uploads/Interview/1791353446.jpeg",
    "date": "2026-10-06",
    "firstSeen": "2026-11-02T03:51:49+05:00"
   }
