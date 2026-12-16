@@ -1,18 +1,24 @@
 {
- "updatedAt": "2026-12-15T17:41:25+05:00",
+ "updatedAt": "2026-12-16T11:34:59+05:00",
  "jobs": [
   {
-   "id": "a0024a9b20407a0b",
-   "source": "nts",
-   "title": "Security Papers Limited, SPL-Accounts Assistant",
-   "organization": "National Testing Service (NTS)",
-   "category": "private",
+   "id": "745f793500d32f8f",
+   "source": "njp",
+   "title": "Member Pakistan Digital Authority",
+   "organization": "Ministry of Information Technology and Telecommunication (MOITT)",
+   "category": "it",
    "cities": [],
-   "qualification": null,
-   "url": "https://portal.nts.org.pk/Alldetail/MTAxNDQy",
-   "applyUrl": "https://portal.nts.org.pk/Alldetail/MTAxNDQy",
-   "description": "Recruitment test conducted through NTS. Open the official NTS page for posts, eligibility, test date and online application.",
-   "firstSeen": "2026-12-15T17:41:25+05:00"
+   "qualification": "Bachelor",
+   "url": "https://www.njp.gov.pk/jobs/10809",
+   "description": "The Ministry of Information Technology and Telecommunications (MoITT), Government of Pakistan, invites eminent professionals of integrity, competence, and visionary leadership to apply for the position of Member of the Pakistan Digital Authority (PDA).\nPDA is established under the Digital Nation Pakistan Act, 2025 (Act No. 1 of 2025) and is mandated to accelerate Pakistan’s digital transformation, fostering a vibrant digital society, a thriving digital economy, transparent and efficient digital governance.\nKey Responsibilities:\nMember (1 Position):\nAssist the Chairperson in implementing the National Digital Masterplan and related policies.\nProvide expert advice on regulatory frameworks, digital transformation standards, and operational excellence.\nEnsure security, interoperability, and inclusive accessibility of DPI initiatives.\nEnsure responsible technology adoption.\nEngage with stakeholders across government, private sector, and international organizations.\nRegularly monitor, evaluate, and report on compliance, performance, and operational efficiency.\nEligibility Criteria:\nEducation:\nMinimum: Bachelor’s degree in Computer Science, IT, Engineering, Data Science, Public Policy, Economics, or related fields.\nPreferred: Master’s or higher (MS, MBA, MPA, PhD, or equivalent).\nExperience:\nMinimum 10 years of professional experience in digital transformation, technology policy, governance, or related fields.\nPreferred: Demonstrate leadership in national or regional digital initiatives, Digital Public Infrastructure (DPI), data governance, and collaboration with government and international entities.\nAge Limit:\nMaximum 62 years at the time of Appointment.\nTerms of Appointment:\nContract duration: Five (5) years.\nMarket based competitive salary and benefits commensurate with qualifications and experience.\nApplication Process: Submit the following documents in one PDF file within 15 days of publication through email address given below (no hard copy will be accepted):\nDetailed CV\nAttested copies of educational degrees and certifications\nRecent passport-sized photograph\nCopy of CNIC\nStatement (max. 1,000 words) outlining your experience, vision, suitability for the role, and how will you contribute to PDA’s goals\nClearly indicate the position applied for (Member)\nContact Details : In case of any query\nTel: +92 051-9201012 , +92 51 9210228 | Email: pda.recruitment@moitt.gov.pk\nImportant Notes:\nGovernment/Semi-Government employees must apply through proper channels and if selected shall resign from their current positions.\nThe candidates serving in the Government-Semi-Government shall provide NOC of their employer/Division.\nOnly shortlisted candidates will be contacted.\nNo TA/DA will be admissible.\nIncomplete or late applications will not be considered.\nJoin us to shape Pakistan’s innovative, inclusive, and secure digital future.",
+   "grade": "Professionals",
+   "jobType": "Contract",
+   "vacancies": 1,
+   "ageLimit": "Maximum 62 years at the time of Appointment.",
+   "postedDate": "2026-12-16",
+   "lastDate": "2026-12-30",
+   "applyUrl": "https://www.njp.gov.pk/jobs/10809",
+   "firstSeen": "2026-12-16T11:34:59+05:00"
   }
  ]
 }
