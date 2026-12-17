@@ -1,6 +1,33 @@
 {
- "updatedAt": "2026-12-17T05:07:57+05:00",
+ "updatedAt": "2026-12-17T10:55:54+05:00",
  "updates": [
+  {
+   "id": "3e63b62cee5063c5",
+   "source": "kppsc",
+   "kind": "interview",
+   "title": "1: Interview Call up / Shall stand rejected / Rejection e-Letters",
+   "url": "https://www.kppsc.gov.pk/interview_calls",
+   "date": null,
+   "firstSeen": "2026-12-17T10:55:54+05:00"
+  },
+  {
+   "id": "2c4a80c7bd74f020",
+   "source": "spsc",
+   "kind": "schedule",
+   "title": "REVISED Centre wise Detail of Candidates for Combined Competitive Examination 2025 (CCE-2025) Executive Cadre..",
+   "url": "https://spsc.gov.pk/written-and-interview-schedule/Sep2026/Rev_Centerwisedetail_CCE-2025.pdf",
+   "date": null,
+   "firstSeen": "2026-12-17T10:55:54+05:00"
+  },
+  {
+   "id": "08189d10d552276c",
+   "source": "spsc",
+   "kind": "schedule",
+   "title": "It is to inform all the candidates of Combined Competitive Examination-2026 (CCE-2026) that the \"Screening Test\" scheduled to be held on 24th October, 2026 is hereby postponed.",
+   "url": "https://spsc.gov.pk/recent-announcements/Oct2026/PN_CCE-2026_postponed.pdf",
+   "date": null,
+   "firstSeen": "2026-12-17T10:55:54+05:00"
+  },
   {
    "id": "424e5bee437d6186",
    "source": "kppsc",
@@ -315,6 +342,33 @@
    "url": "https://spsc.gov.pk/recent-announcements/Nov2026/PR_E-Attendance.pdf",
    "date": null,
    "firstSeen": "2026-11-03T15:06:02+05:00"
+  },
+  {
+   "id": "fbe176c26d0b76bd",
+   "source": "bpsc",
+   "kind": "interview",
+   "title": "Press Release Dated 16-10-2026 interview Schedule for the post of Assistant Excise and Taxation Officer.",
+   "url": "https://www.bpsc.gob.pk/uploads/Interview/1792146957.jpeg",
+   "date": "2026-10-16",
+   "firstSeen": "2026-12-17T10:55:54+05:00"
+  },
+  {
+   "id": "4a8056805b81ae9b",
+   "source": "bpsc",
+   "kind": "schedule",
+   "title": "List for the post of Patwari as per schedule below (Division-wise). Dated 10-10-2026.",
+   "url": "https://www.bpsc.gob.pk/uploads/Interview/1791632942.pdf",
+   "date": "2026-10-10",
+   "firstSeen": "2026-12-17T10:55:54+05:00"
+  },
+  {
+   "id": "9d260e5660fe5313",
+   "source": "bpsc",
+   "kind": "interview",
+   "title": "Press release Dated 06-10-2026. Interviews for the post of patwari-B-09.",
+   "url": "https://www.bpsc.gob.pk/uploads/Interview/1791353819.jpeg",
+   "date": "2026-10-06",
+   "firstSeen": "2026-12-17T10:55:54+05:00"
   }
  ]
 }
