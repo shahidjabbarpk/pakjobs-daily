@@ -1,6 +1,24 @@
 {
- "updatedAt": "2026-12-17T10:55:54+05:00",
+ "updatedAt": "2026-12-17T18:10:15+05:00",
  "updates": [
+  {
+   "id": "3cd9cd7b6bbcf34a",
+   "source": "kppsc",
+   "kind": "result",
+   "title": "Revised Result of written examination: Provincial Management Service Officer (In-Service) (Bps-17) (Advt: No. 04/2026 (Sr. No. 1) New",
+   "url": "https://kppsc.gov.pk/public/assets/downloads/files/REVISE_PMS_IN_SERVICE_04_2026_ANNOUNCEMENT_17122026.pdf",
+   "date": null,
+   "firstSeen": "2026-12-17T18:10:15+05:00"
+  },
+  {
+   "id": "6dcec70faa33ce3f",
+   "source": "bpsc",
+   "kind": "result",
+   "title": "Final Result for the post of Assistant Excise and Taxation Officer (B-16) in the Excise & Taxation Department",
+   "url": "https://www.bpsc.gob.pk/uploads/Result/1797497209.pdf",
+   "date": "2026-12-17",
+   "firstSeen": "2026-12-17T18:10:15+05:00"
+  },
   {
    "id": "3e63b62cee5063c5",
    "source": "kppsc",
@@ -43,15 +61,6 @@
    "kind": "result",
    "title": "Interview Result:Assistant Excise & Taxation Officer (BPS-17) in Excise, Taxation & Narcotics Control Department (Advt No. 02/2025 S.No. 02)",
    "url": "https://www.kppsc.gov.pk/interview/interview_details/3478",
-   "date": null,
-   "firstSeen": "2026-12-16T22:58:37+05:00"
-  },
-  {
-   "id": "358497ce6b0f5c80",
-   "source": "kppsc",
-   "kind": "schedule",
-   "title": "Written Examination Schedule for the post of PMS Officer (Adv#01/2026,S#01)",
-   "url": "https://www.kppsc.gov.pk/public/assets/schedule/files/20ith_Schedule_Written_Examination_PMS_Officer_01_2026_01_Rescheduled_22102026.pdf",
    "date": null,
    "firstSeen": "2026-12-16T22:58:37+05:00"
   },
@@ -324,15 +333,6 @@
    "url": "https://www.bpsc.gob.pk/uploads/Result/1793874063.pdf",
    "date": "2026-11-05",
    "firstSeen": "2026-11-05T15:22:13+05:00"
-  },
-  {
-   "id": "5ec153747c523efd",
-   "source": "bpsc",
-   "kind": "result",
-   "title": "Result of the various Lecturer Posts (Men's and Female Section) in the Colleges, Higher & Technical Department",
-   "url": "https://www.bpsc.gob.pk/uploads/Result/1793789307.pdf",
-   "date": "2026-11-04",
-   "firstSeen": "2026-11-04T17:00:23+05:00"
   },
   {
    "id": "19a73f605f57e009",
