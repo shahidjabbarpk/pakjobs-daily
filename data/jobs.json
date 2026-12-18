@@ -1,6 +1,78 @@
 {
- "updatedAt": "2026-12-18T03:49:33+05:00",
+ "updatedAt": "2026-12-18T07:22:04+05:00",
  "jobs": [
+  {
+   "id": "77fe68d98e972a76",
+   "source": "nts",
+   "title": "Multinational Oil and Gas Company (Induction of Field Production Trainees)",
+   "organization": "National Testing Service (NTS)",
+   "category": "govt",
+   "cities": [],
+   "qualification": null,
+   "url": "https://nts.org.pk/Test&Products/Announced/07_26/UEP_June2026_Online/UEP.php",
+   "applyUrl": "https://nts.org.pk/Test&Products/Announced/07_26/UEP_June2026_Online/UEP.php",
+   "description": "Recruitment test conducted through NTS. Open the official NTS page for posts, eligibility, test date and online application.",
+   "firstSeen": "2026-12-18T07:22:04+05:00"
+  },
+  {
+   "id": "447fa1e6f3691646",
+   "source": "nts",
+   "title": "Child Protection Welfare Bureau, Punjab October 2026 (Vacancy Announcement)",
+   "organization": "National Testing Service (NTS)",
+   "category": "govt",
+   "cities": [
+    "Punjab"
+   ],
+   "qualification": null,
+   "url": "https://portal.nts.org.pk/Alldetail/MTAxMzcy",
+   "applyUrl": "https://portal.nts.org.pk/Alldetail/MTAxMzcy",
+   "description": "Recruitment test conducted through NTS. Open the official NTS page for posts, eligibility, test date and online application.",
+   "firstSeen": "2026-12-18T07:22:04+05:00"
+  },
+  {
+   "id": "ebc29afb48463cba",
+   "source": "nts",
+   "title": "Govt. Of The Punjab Specialized Healthcare & Medical Education Department Vacancy Announcement (College-Of-Ophthalmology-&-Allied-Vision-Sciences-Lahore-KEMU/MAYO Hospital Lahore)",
+   "organization": "National Testing Service (NTS)",
+   "category": "education",
+   "cities": [
+    "Lahore",
+    "Punjab"
+   ],
+   "qualification": null,
+   "url": "https://portal.nts.org.pk/Alldetail/MTAxMzc0",
+   "applyUrl": "https://portal.nts.org.pk/Alldetail/MTAxMzc0",
+   "description": "Recruitment test conducted through NTS. Open the official NTS page for posts, eligibility, test date and online application.",
+   "firstSeen": "2026-12-18T07:22:04+05:00"
+  },
+  {
+   "id": "7a62fd7fae97c308",
+   "source": "nts",
+   "title": "Independent System & Market Operator (ISMO) (Exciting Job Opportunities)",
+   "organization": "National Testing Service (NTS)",
+   "category": "govt",
+   "cities": [],
+   "qualification": null,
+   "url": "https://nts.org.pk/Test&Products/Announced/06_26/ISMO_June2026_Online/ISMO.php",
+   "applyUrl": "https://nts.org.pk/Test&Products/Announced/06_26/ISMO_June2026_Online/ISMO.php",
+   "description": "Recruitment test conducted through NTS. Open the official NTS page for posts, eligibility, test date and online application.",
+   "firstSeen": "2026-12-18T07:22:04+05:00"
+  },
+  {
+   "id": "341055543ff0f46e",
+   "source": "nts",
+   "title": "Sindh Social Protection Authority, Government of Sindh (Vacancies Announcement)",
+   "organization": "National Testing Service (NTS)",
+   "category": "govt",
+   "cities": [
+    "Sindh"
+   ],
+   "qualification": null,
+   "url": "https://nts.org.pk/Test&Products/Announced/07_26/SPU_Aug2026_Online/SPU.php",
+   "applyUrl": "https://nts.org.pk/Test&Products/Announced/07_26/SPU_Aug2026_Online/SPU.php",
+   "description": "Recruitment test conducted through NTS. Open the official NTS page for posts, eligibility, test date and online application.",
+   "firstSeen": "2026-12-18T07:22:04+05:00"
+  },
   {
    "id": "19995f787899440a",
    "source": "njp",
