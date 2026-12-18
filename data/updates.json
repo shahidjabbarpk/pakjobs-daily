@@ -1,6 +1,33 @@
 {
- "updatedAt": "2026-12-18T14:40:02+05:00",
+ "updatedAt": "2026-12-18T21:16:07+05:00",
  "updates": [
+  {
+   "id": "780b516f7f5c9d11",
+   "source": "bpsc",
+   "kind": "result",
+   "title": "Press release Written Results for Various Posts in Different Departments.",
+   "url": "https://www.bpsc.gob.pk/uploads/Result/1797595724.pdf",
+   "date": "2026-12-18",
+   "firstSeen": "2026-12-18T21:16:07+05:00"
+  },
+  {
+   "id": "b697bd16bf4eded5",
+   "source": "nts",
+   "kind": "schedule",
+   "title": "JINNAH POSTGRADUATE MEDICAL CENTER (JPMC-DPT 5 YEARS DEGREE) & JPMC SCHOOL OF NURSING - BS GENERIC NURSING 04 YEARS PROGRAM (FEMALE ONLY))",
+   "url": "https://nts.org.pk/Test&Products/Results/12_26/JPMC_13_12_2026_result/Search.php",
+   "date": null,
+   "firstSeen": "2026-12-18T21:16:07+05:00"
+  },
+  {
+   "id": "18fee5384effe3e6",
+   "source": "nts",
+   "kind": "result",
+   "title": "JINNAH POSTGRADUATE MEDICAL CENTER (JPMC-DPT 5 YEARS DEGREE) & JPMC SCHOOL OF NURSING - BS GENERIC NURSING 04 YEARS PROGRAM (FEMALE ONLY)) (Answer Keys)",
+   "url": "https://nts.org.pk/Test&Products/Lists/JPMC_13_12_2026_Keys/Posts.php",
+   "date": null,
+   "firstSeen": "2026-12-18T21:16:07+05:00"
+  },
   {
    "id": "5e17dd34a412ead5",
    "source": "kppsc",
@@ -236,24 +263,6 @@
    "firstSeen": "2026-11-23T17:50:32+05:00"
   },
   {
-   "id": "5759e3a12de26f5e",
-   "source": "nts",
-   "kind": "result",
-   "title": "Lasbela University Uthal (Hiring of Faculty Members and Administrative Officers/Officials for Sub-Campus Awaran) (Answer Keys)",
-   "url": "https://nts.org.pk/Test&Products/Lists/Lasbela_15Nov2026_Keys/Posts.php",
-   "date": null,
-   "firstSeen": "2026-11-23T17:50:32+05:00"
-  },
-  {
-   "id": "958f274e4291131c",
-   "source": "nts",
-   "kind": "result",
-   "title": "Balochistan University of Engineering and Technology, Khuzdar (Entry Test for Admission in Undergrauate Prorgams) (Answer Keys)",
-   "url": "https://nts.org.pk/Test&Products/Lists/BUET_Khuzdar_08Nov2026_Keys/Posts.php",
-   "date": null,
-   "firstSeen": "2026-11-17T18:29:58+05:00"
-  },
-  {
    "id": "930d6e05c7ffa49f",
    "source": "bpsc",
    "kind": "result",
@@ -306,24 +315,6 @@
    "url": "https://www.bpsc.gob.pk/uploads/Interview/1794310766.jpeg",
    "date": "2026-11-10",
    "firstSeen": "2026-11-10T16:59:48+05:00"
-  },
-  {
-   "id": "b02de6d45a66fe45",
-   "source": "bpsc",
-   "kind": "result",
-   "title": "Press Release Date 05-11-2026, MCQs test results for the post of Health Management Cadre B-17, Lecturer Mass Communication B-17 Male and Staff Nurse B-16.",
-   "url": "https://www.bpsc.gob.pk/uploads/Result/1793874063.pdf",
-   "date": "2026-11-05",
-   "firstSeen": "2026-11-05T15:22:13+05:00"
-  },
-  {
-   "id": "19a73f605f57e009",
-   "source": "spsc",
-   "kind": "schedule",
-   "title": "Sindh Public Service Commission Introduces Electronic Attendance System to Curb Impersonation in Examinations.",
-   "url": "https://spsc.gov.pk/recent-announcements/Nov2026/PR_E-Attendance.pdf",
-   "date": null,
-   "firstSeen": "2026-11-03T15:06:02+05:00"
   },
   {
    "id": "fbe176c26d0b76bd",
