@@ -1,6 +1,15 @@
 {
- "updatedAt": "2026-12-18T21:16:07+05:00",
+ "updatedAt": "2026-12-19T01:37:05+05:00",
  "updates": [
+  {
+   "id": "19a73f605f57e009",
+   "source": "spsc",
+   "kind": "schedule",
+   "title": "Sindh Public Service Commission Introduces Electronic Attendance System to Curb Impersonation in Examinations.",
+   "url": "https://spsc.gov.pk/recent-announcements/Nov2026/PR_E-Attendance.pdf",
+   "date": null,
+   "firstSeen": "2026-12-19T01:37:05+05:00"
+  },
   {
    "id": "780b516f7f5c9d11",
    "source": "bpsc",
