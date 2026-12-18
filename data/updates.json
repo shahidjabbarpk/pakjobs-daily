@@ -1,14 +1,41 @@
 {
- "updatedAt": "2026-12-18T07:22:04+05:00",
+ "updatedAt": "2026-12-18T14:40:02+05:00",
  "updates": [
   {
-   "id": "3cd9cd7b6bbcf34a",
+   "id": "5e17dd34a412ead5",
+   "source": "kppsc",
+   "kind": "schedule",
+   "title": "E Letters: Written Examination for the post of Provincial Management Service Officer (Advertisement No.01/2026 & Post Serial No. 1) New",
+   "url": "https://www.kppsc.gov.pk/e_letter_pms",
+   "date": null,
+   "firstSeen": "2026-12-18T14:40:02+05:00"
+  },
+  {
+   "id": "bd6629706d21d048",
+   "source": "kppsc",
+   "kind": "schedule",
+   "title": "Written Examination Schedule for the post of PMS Officer (Adv#01/2026,S#01) New",
+   "url": "https://www.kppsc.gov.pk/public/assets/schedule/files/20ith_Schedule_Written_Examination_PMS_Officer_01_2026_01_Rescheduled_22102026.pdf",
+   "date": null,
+   "firstSeen": "2026-12-18T14:40:02+05:00"
+  },
+  {
+   "id": "3c692515f23ba585",
    "source": "kppsc",
    "kind": "result",
-   "title": "Revised Result of written examination: Provincial Management Service Officer (In-Service) (Bps-17) (Advt: No. 04/2026 (Sr. No. 1) New",
+   "title": "Revised Result of written examination: Provincial Management Service Officer (In-Service) (Bps-17) (Advt: No. 04/2026 (Sr. No. 1)",
    "url": "https://kppsc.gov.pk/public/assets/downloads/files/REVISE_PMS_IN_SERVICE_04_2026_ANNOUNCEMENT_17122026.pdf",
    "date": null,
-   "firstSeen": "2026-12-17T18:10:15+05:00"
+   "firstSeen": "2026-12-18T14:40:02+05:00"
+  },
+  {
+   "id": "993da6cef50cde33",
+   "source": "kppsc",
+   "kind": "result",
+   "title": "Interview Result: Provincial Planning Service Officer (BPS-17), advertised vide Advertisement No. 06/2025",
+   "url": "https://www.kppsc.gov.pk/interview/interview_details/3479",
+   "date": null,
+   "firstSeen": "2026-12-18T14:40:02+05:00"
   },
   {
    "id": "6dcec70faa33ce3f",
@@ -45,15 +72,6 @@
    "url": "https://spsc.gov.pk/recent-announcements/Oct2026/PN_CCE-2026_postponed.pdf",
    "date": null,
    "firstSeen": "2026-12-17T10:55:54+05:00"
-  },
-  {
-   "id": "424e5bee437d6186",
-   "source": "kppsc",
-   "kind": "result",
-   "title": "Interview Result: Provincial Planning Service Officer (BPS-17), advertised vide Advertisement No. 06/2025 New",
-   "url": "https://www.kppsc.gov.pk/interview/interview_details/3479",
-   "date": null,
-   "firstSeen": "2026-12-16T22:58:37+05:00"
   },
   {
    "id": "e44df9b461b87b24",
@@ -155,24 +173,6 @@
    "firstSeen": "2026-12-05T00:07:12+05:00"
   },
   {
-   "id": "7c6c7b070e4c8536",
-   "source": "kppsc",
-   "kind": "schedule",
-   "title": "3: PMS Written Exam",
-   "url": "https://www.kppsc.gov.pk/e_letter_pms",
-   "date": null,
-   "firstSeen": "2026-12-04T14:43:21+05:00"
-  },
-  {
-   "id": "471a94f363d0ba8f",
-   "source": "spsc",
-   "kind": "schedule",
-   "title": "(Click for more info) TIME TABLE / SCHEDULE",
-   "url": "https://spsc.gov.pk/recent-annoucement.php",
-   "date": null,
-   "firstSeen": "2026-12-03T23:13:43+05:00"
-  },
-  {
    "id": "a07b642e8b5079f8",
    "source": "spsc",
    "kind": "schedule",
@@ -252,24 +252,6 @@
    "url": "https://nts.org.pk/Test&Products/Lists/BUET_Khuzdar_08Nov2026_Keys/Posts.php",
    "date": null,
    "firstSeen": "2026-11-17T18:29:58+05:00"
-  },
-  {
-   "id": "a9131950093c0c01",
-   "source": "kppsc",
-   "kind": "result",
-   "title": "Result of Written Examination for the Posts of AETO (Adv No. 02/2025 Sr. No. 2)",
-   "url": "https://kppsc.gov.pk/public/assets/downloads/files/AETO_written_exam_result_02_2025_12112026.pdf",
-   "date": null,
-   "firstSeen": "2026-11-15T22:13:07+05:00"
-  },
-  {
-   "id": "b8bfa078420c40ad",
-   "source": "kppsc",
-   "kind": "result",
-   "title": "Result of Written Examination for the Posts of PMS Officer (Adv No. 02/2025 Sr. No. 1)",
-   "url": "https://kppsc.gov.pk/public/assets/downloads/files/PMS_written_exam_result_02_2025_12112026.pdf",
-   "date": null,
-   "firstSeen": "2026-11-15T22:13:07+05:00"
   },
   {
    "id": "930d6e05c7ffa49f",

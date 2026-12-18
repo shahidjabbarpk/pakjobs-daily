@@ -1,6 +1,28 @@
 {
- "updatedAt": "2026-12-18T07:22:04+05:00",
+ "updatedAt": "2026-12-18T14:40:02+05:00",
  "jobs": [
+  {
+   "id": "19dfe34781601b35",
+   "source": "njp",
+   "title": "ADVISOR / Information Technology (MP-I Scale)",
+   "organization": "Ministry of Railways",
+   "category": "it",
+   "cities": [
+    "Islamabad"
+   ],
+   "qualification": "PhD",
+   "url": "https://www.njp.gov.pk/jobs/10823",
+   "description": "Qualification and Experience:\nPh.D. in Computer Engineering, Information Technology, Computer Science with 07 years professional experience of working in the relevant field, in a large organization and demonstrative experience of working with the Public Sector Organization. At least three years’ experience of designing and implementing large IT related physical and institutional infrastructure\nOR\nMaster’s degree in Computer Engineering, Information Technology, Computer Science /MBA IT with 09 years professional experience of working in the relevant field in large organization and demonstrative experience of working with Public Sector Organization at least 05 years’ experience of designing and implementing large IT related physical and institutional infrastructure.\nJob Location: Place of posting shall be Islamabad with frequent travelling all over the Pakistan Railways.\nJob Description:\nDigital Transformation Strategy & Roadmap: Conduct an enterprise-wide assessment of Pakistan Railways’ digital maturity, systems, infrastructure and capabilities and develop a Digital Transformation Strategy and 2026–2028 Roadmap aligned with the Digital Nation Pakistan agenda.\nDigital Transformation Implementation Framework: Develop and maintain an integrated implementation framework covering priority initiatives, timelines, responsibilities, resources, KPIs, risks and benefits, with a mechanism for monitoring and reporting progress to senior management.\nDigital Railway & Systems Integration Plan: Develop a roadmap for digitising and integrating core railway functions, including passenger services, freight, operations, asset and infrastructure management, rolling stock, maintenance, finance, HR, procurement and supply chain, including ERP and e-Office.\nEnterprise Digital Architecture & Governance: Establish the framework for enterprise architecture, data governance, interoperability, cybersecurity, digital standards and technology governance, ensuring that new digital investments conform to approved enterprise standards.\nDigital Workforce & Institutional Capacity Plan: Develop short-, medium- and long-term plans for strengthening Pakistan Railways’ digital workforce, organisational structure, technical competencies and capacity, including effective utilisation and development of existing ministry’s personnel.\nDigital Investment & Performance Framework: Support preparation of the annual digital transformation budget and establish mechanisms for investment prioritisation, project monitoring, benefits realisation, value for money and performance reporting.\nProcurement, Partnerships & Vendor Governance: Develop and oversee frameworks for digital/IT procurement, technology partnerships, vendor performance and SLA management, including oversight of major existing and future digital platforms and partnerships.\nEmerging Technology & Innovation Programme: Identify, evaluate and pilot strategic applications of AI, IoT, GIS, predictive maintenance, digital twins, automation and other emerging technologies to improve railway safety, efficiency, revenue and passenger experience.\nDigital Policy, Regulatory & Compliance Framework: Provide technical input for the development and review of Pakistan Railways-specific policies, rules, regulations, standards, SOPs and digital governance frameworks, including cybersecurity, data protection and compliance requirements.\nStrategic Advisory & National Coordination: Provide high-level technical advice on digital transformation matters, represent Pakistan Railways in relevant national/whole-of-government digital forums, and support coordination with ministries, regulators, provinces, development partners and other strategic stakeholders.",
+   "grade": "MP-I",
+   "jobType": "Contract",
+   "vacancies": 1,
+   "ageLimit": "Max: 62 years",
+   "postedDate": "2026-12-18",
+   "lastDate": "2026-12-31",
+   "logo": "https://www.njp.gov.pk/images/profiles/insg-Ministry-of-Railways-1043712409211148.png",
+   "applyUrl": "https://www.njp.gov.pk/jobs/10823",
+   "firstSeen": "2026-12-18T14:40:02+05:00"
+  },
   {
    "id": "77fe68d98e972a76",
    "source": "nts",
@@ -260,24 +282,6 @@
    "firstSeen": "2026-12-16T22:58:37+05:00"
   },
   {
-   "id": "8f65fbba7f815f68",
-   "source": "njp",
-   "title": "Sector Lead",
-   "organization": "Pakistan Digital Authority",
-   "category": "govt",
-   "cities": [],
-   "qualification": "Bachelor",
-   "url": "https://www.njp.gov.pk/jobs/10813",
-   "description": "Job Purpose\nThe Sector Lead is accountable for PDA’s digital transformation agenda in the assigned sector. The role owns the sectoral transformation plan, leads the sector team, and is PDA’s senior working counterpart to the relevant Divisions, provincial departments, regulators and partners.\nKey Responsibilities\nOwn the sectoral transformation plan and implementation plan, and secure their adoption into the National Digital Masterplan and its annual review.\nSet the sector’s digital priorities, roadmap and target outcomes, aligned with the Masterplan strategic framework and the digital economy plan.\nApprove the sector team’s project review recommendations before they go to senior management and the Authority.\nOwn sector KPIs and milestones, and sign off sector content for reports to the Commission, the Oversight Committee and the annual report.\nLead senior-level engagement with Secretaries, provincial departments, regulators, development partners and industry, and resolve escalated coordination issues.\nOversee public entities’ alignment with the Masterplan; recommend corrective measures, formal notices or escalation to the Commission where needed.\nLead PDA advice to the Division concerned on sector laws, rules, policies and regulations, and contribute to PDA regulations, guidelines and standards.\nEnsure sector initiatives use national DPI, data exchange, data governance and citizen experience standards, working with the relevant PDA practices.\nPlan the sector team’s work and resources; recruit, develop and manage the performance of team members.\nBrief the Chairperson, Members and the Authority on sector progress, risks and decisions required.\nQualifications and Experience\nBachelor's degree in Public Policy, Economics, Statistics, Social Sciences, Computer Science, Information Systems, Data Science, Engineering, Business Administration, or a field relevant to the sector with at least 6 years of relevant experience.\nDemonstrated record of senior stakeholder engagement in government or with development partners.\nKey Competencies\nStrategic thinking and the ability to set direction for a sector.\nDeep understanding of the assigned sector’s institutions, policies, systems and service delivery challenges.\nStrong command of digital government, DPI, data governance and programme oversight.\nLeadership, people development and team performance management.\nInfluence and negotiation at senior levels of federal and provincial government.\nExecutive-level writing and presentation.",
-   "grade": "Grade-9",
-   "jobType": "Contract",
-   "vacancies": 1,
-   "postedDate": "2026-12-16",
-   "lastDate": "2026-12-30",
-   "applyUrl": "https://www.njp.gov.pk/jobs/10813",
-   "firstSeen": "2026-12-16T22:58:37+05:00"
-  },
-  {
    "id": "acb91a0ee4ba2918",
    "source": "njp",
    "title": "Junior Analyst",
@@ -329,6 +333,24 @@
    "postedDate": "2026-12-16",
    "lastDate": "2026-12-30",
    "applyUrl": "https://www.njp.gov.pk/jobs/10812",
+   "firstSeen": "2026-12-16T22:58:37+05:00"
+  },
+  {
+   "id": "8f65fbba7f815f68",
+   "source": "njp",
+   "title": "Sector Lead",
+   "organization": "Pakistan Digital Authority",
+   "category": "govt",
+   "cities": [],
+   "qualification": "Bachelor",
+   "url": "https://www.njp.gov.pk/jobs/10813",
+   "description": "Job Purpose\nThe Sector Lead is accountable for PDA’s digital transformation agenda in the assigned sector. The role owns the sectoral transformation plan, leads the sector team, and is PDA’s senior working counterpart to the relevant Divisions, provincial departments, regulators and partners.\nKey Responsibilities\nOwn the sectoral transformation plan and implementation plan, and secure their adoption into the National Digital Masterplan and its annual review.\nSet the sector’s digital priorities, roadmap and target outcomes, aligned with the Masterplan strategic framework and the digital economy plan.\nApprove the sector team’s project review recommendations before they go to senior management and the Authority.\nOwn sector KPIs and milestones, and sign off sector content for reports to the Commission, the Oversight Committee and the annual report.\nLead senior-level engagement with Secretaries, provincial departments, regulators, development partners and industry, and resolve escalated coordination issues.\nOversee public entities’ alignment with the Masterplan; recommend corrective measures, formal notices or escalation to the Commission where needed.\nLead PDA advice to the Division concerned on sector laws, rules, policies and regulations, and contribute to PDA regulations, guidelines and standards.\nEnsure sector initiatives use national DPI, data exchange, data governance and citizen experience standards, working with the relevant PDA practices.\nPlan the sector team’s work and resources; recruit, develop and manage the performance of team members.\nBrief the Chairperson, Members and the Authority on sector progress, risks and decisions required.\nQualifications and Experience\nBachelor's degree in Public Policy, Economics, Statistics, Social Sciences, Computer Science, Information Systems, Data Science, Engineering, Business Administration, or a field relevant to the sector with at least 6 years of relevant experience.\nDemonstrated record of senior stakeholder engagement in government or with development partners.\nKey Competencies\nStrategic thinking and the ability to set direction for a sector.\nDeep understanding of the assigned sector’s institutions, policies, systems and service delivery challenges.\nStrong command of digital government, DPI, data governance and programme oversight.\nLeadership, people development and team performance management.\nInfluence and negotiation at senior levels of federal and provincial government.\nExecutive-level writing and presentation.",
+   "grade": "Grade-9",
+   "jobType": "Contract",
+   "vacancies": 1,
+   "postedDate": "2026-12-16",
+   "lastDate": "2026-12-30",
+   "applyUrl": "https://www.njp.gov.pk/jobs/10813",
    "firstSeen": "2026-12-16T22:58:37+05:00"
   },
   {
