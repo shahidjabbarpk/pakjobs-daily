@@ -1,6 +1,15 @@
 {
- "updatedAt": "2026-12-20T18:22:25+05:00",
+ "updatedAt": "2026-12-20T23:26:00+05:00",
  "updates": [
+  {
+   "id": "0197f5fbb71044cf",
+   "source": "nts",
+   "kind": "result",
+   "title": "Punjab Safe City Authority-PSCA(CBT & Typing Test For The Post of Police Communication Officer)(Provisional Result)",
+   "url": "https://nts.org.pk/Test&Products/Results/12_26/PSCA_20Dec2026_Result/Search.php",
+   "date": null,
+   "firstSeen": "2026-12-20T23:26:00+05:00"
+  },
   {
    "id": "19a73f605f57e009",
    "source": "spsc",
@@ -242,15 +251,6 @@
    "title": "Press Release Dated 24-11-2026. Written Evaluation Test Result For the post of Patwari (B-09)",
    "url": "https://www.bpsc.gob.pk/uploads/Result/1795516855.pdf",
    "date": "2026-11-24",
-   "firstSeen": "2026-11-24T15:57:51+05:00"
-  },
-  {
-   "id": "bd77aff7c01eae01",
-   "source": "nts",
-   "kind": "schedule",
-   "title": "Indus College of Nursing & Midwifery(Admissions Tests for BS Nursing (4 Years) Degree Program and Post RN-BSc Nursing)",
-   "url": "https://nts.org.pk/Test&Products/Results/11_26/Indus_College_15_11_2026_result/Search.php",
-   "date": null,
    "firstSeen": "2026-11-24T15:57:51+05:00"
   },
   {
