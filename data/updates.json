@@ -1,6 +1,24 @@
 {
- "updatedAt": "2026-12-21T07:09:31+05:00",
+ "updatedAt": "2026-12-21T13:58:12+05:00",
  "updates": [
+  {
+   "id": "a376dbec92510b43",
+   "source": "fpsc",
+   "kind": "schedule",
+   "title": "Phase-II Schedule for Medical Examination of CSS CE-2026 Candidates NEW",
+   "url": "https://www.fpsc.gov.pk/tende/218",
+   "date": null,
+   "firstSeen": "2026-12-21T13:58:12+05:00"
+  },
+  {
+   "id": "fd125d6beea26972",
+   "source": "nts",
+   "kind": "result",
+   "title": "Benazir Bhutto Shaheed University Lyari (Provisional Merit List)",
+   "url": "https://nts.org.pk/Test&Products/Results/12_26/BBSUL_Dec2026_Merit/BBSUL.php",
+   "date": null,
+   "firstSeen": "2026-12-21T13:58:12+05:00"
+  },
   {
    "id": "0197f5fbb71044cf",
    "source": "nts",
@@ -234,15 +252,6 @@
    "url": "https://spsc.gov.pk/written-and-interview-schedule/Nov2026/Screening_Timetable_CCE2026.pdf",
    "date": null,
    "firstSeen": "2026-11-28T00:59:00+05:00"
-  },
-  {
-   "id": "7cca13d77701ec7e",
-   "source": "nts",
-   "kind": "schedule",
-   "title": "Shaheed Zulfikar Ali Bhutto Institute of Science and Technology SZABIST(Special Test for MS Programs-I))",
-   "url": "https://portal.nts.org.pk/login",
-   "date": null,
-   "firstSeen": "2026-11-25T19:36:52+05:00"
   },
   {
    "id": "c8ea714f553a299a",
