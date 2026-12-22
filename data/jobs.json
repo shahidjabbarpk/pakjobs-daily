@@ -1,6 +1,26 @@
 {
- "updatedAt": "2026-12-22T06:28:38+05:00",
+ "updatedAt": "2026-12-22T13:57:32+05:00",
  "jobs": [
+  {
+   "id": "a1f5bd5ca08d57ef",
+   "source": "njp",
+   "title": "Assistant Manager Internal Audit",
+   "organization": "Ignite - National Technology Fund",
+   "category": "govt",
+   "cities": [],
+   "qualification": "Bachelor",
+   "url": "https://www.njp.gov.pk/jobs/10844",
+   "description": "Main Purpose (Role Summary):\nProvide an independent and objective assessment of the effectiveness and efficiency of a company’s operations, in its internal control structure.\nAssist Manager Internal Audit to accomplish Company objectives by conducting internal audit assignments and by bringing a systematic, disciplined approach to evaluate and improve the effectiveness of risk management, control, and governance processes.\nMin. Experience Required:\nMinimum 3 to 5 years of relevant work experience\nPossesses the capability and tenacity to drive process improvements and change as the position is responsible for generating value added recommendations to enhance overall internal control and operational effectiveness of business processes.\nKnowledge about governance, risk management and internal controls processes.\nUnderstanding and application of Financial and Management Accounting for analysis in audits of various departments / processes / projects.\nJob Description:\nAssist Chief Internal Auditor in the preparation of Risk Based annual Internal Audit Plan.\nConduct engagement level risk assessments to identify areas for audit focus and prepare audit programs.\nCollaborate with cross functional teams to gather information and understand business processes.\nExecute audit fieldwork, including test of controls and substantive testing to gather relevant and reliable audit evidences.\nEvaluate the adequacy and effectiveness of internal controls and compliance with relevant laws, regulations, and internal policies.\nConduct internal audits in accordance with IIA standards including segments of financial, operational and compliance audits of various departments / processes / projects.\nDiscuss audit findings with concerned stakeholders and carry out follow up on corrective actions.\nDraft concise, complete and clear audit reports free from technical jargons.\nPrepare working papers documenting work performed during the course of audit.\nStay updated on industry trends, regulatory changes, and best practices in internal auditing.\nEducation:\nB.Com/BBA/BS(Accounts & Finance) from HEC recognized University / ACCA/ICMA Or;\nACCA/ICMA Finalist/CA (Inter) with B.com/BBA/BS(Accounts & Finance)\nAdditional qualification related to Internal Audit including CIA will be preferred.",
+   "grade": "Grade-III",
+   "jobType": "Contract",
+   "vacancies": 1,
+   "ageLimit": "Max: 35 years",
+   "postedDate": "2026-12-22",
+   "lastDate": "2027-01-07",
+   "logo": "https://www.njp.gov.pk/images/profiles/insg-Ignite---National-Technology-Fund-1099200610211056.png",
+   "applyUrl": "https://www.njp.gov.pk/jobs/10844",
+   "firstSeen": "2026-12-22T13:57:32+05:00"
+  },
   {
    "id": "9dfddf0b6c288132",
    "source": "njp",
@@ -257,25 +277,6 @@
    "firstSeen": "2026-12-18T21:16:07+05:00"
   },
   {
-   "id": "5dc9f19afdc0bfce",
-   "source": "njp",
-   "title": "Data Analyst / Data Visualizer",
-   "organization": "Ministry of Planning, Development & Special Initiatives",
-   "category": "govt",
-   "cities": [],
-   "qualification": null,
-   "url": "https://www.njp.gov.pk/jobs/10834",
-   "description": "Gather and manage data from multiple sources, ensuring its accuracy, completeness, and integrity.\nDevelop and maintain databases and data systems to support data entry, analysis, and reporting.\nConduct quantitative and qualitative analyses to identify trends, patterns, and correlations in data relevant to project objectives.\nUtilize statistical methods and tools to perform data analysis and interpret results.\nCreate clear and concise reports, dashboards, and visualizations to communicate findings to stakeholders.\nPrepare presentations that effectively convey complex data insights in an accessible format for non-technical audiences.\nWork closely with project teams and stakeholders to understand their data needs and provide analytics support.\nParticipate in regular meetings to share insights and recommendations based on data analyses.\nStay informed about emerging trends and best practices in data analytics to enhance the quality and efficiency of analyses.\nContribute to the development of data analytics protocols and methodologies.\nCoordination with other units/departments for data consolidation, data management and reporting\nAny other task assigned by Supervisor/Head, Support Unit",
-   "grade": "PPS-8",
-   "jobType": "Contract",
-   "vacancies": 1,
-   "ageLimit": "Max: 45 years",
-   "postedDate": "2026-12-18",
-   "lastDate": "2027-01-01",
-   "applyUrl": "https://www.njp.gov.pk/jobs/10834",
-   "firstSeen": "2026-12-18T21:16:07+05:00"
-  },
-  {
    "id": "60b53f4696527167",
    "source": "njp",
    "title": "Sector Lead - Energy and Infrastructure",
@@ -387,6 +388,25 @@
    "postedDate": "2026-12-18",
    "lastDate": "2027-01-01",
    "applyUrl": "https://www.njp.gov.pk/jobs/10833",
+   "firstSeen": "2026-12-18T21:16:07+05:00"
+  },
+  {
+   "id": "5dc9f19afdc0bfce",
+   "source": "njp",
+   "title": "Data Analyst / Data Visualizer",
+   "organization": "Ministry of Planning, Development & Special Initiatives",
+   "category": "govt",
+   "cities": [],
+   "qualification": null,
+   "url": "https://www.njp.gov.pk/jobs/10834",
+   "description": "Gather and manage data from multiple sources, ensuring its accuracy, completeness, and integrity.\nDevelop and maintain databases and data systems to support data entry, analysis, and reporting.\nConduct quantitative and qualitative analyses to identify trends, patterns, and correlations in data relevant to project objectives.\nUtilize statistical methods and tools to perform data analysis and interpret results.\nCreate clear and concise reports, dashboards, and visualizations to communicate findings to stakeholders.\nPrepare presentations that effectively convey complex data insights in an accessible format for non-technical audiences.\nWork closely with project teams and stakeholders to understand their data needs and provide analytics support.\nParticipate in regular meetings to share insights and recommendations based on data analyses.\nStay informed about emerging trends and best practices in data analytics to enhance the quality and efficiency of analyses.\nContribute to the development of data analytics protocols and methodologies.\nCoordination with other units/departments for data consolidation, data management and reporting\nAny other task assigned by Supervisor/Head, Support Unit",
+   "grade": "PPS-8",
+   "jobType": "Contract",
+   "vacancies": 1,
+   "ageLimit": "Max: 45 years",
+   "postedDate": "2026-12-18",
+   "lastDate": "2027-01-01",
+   "applyUrl": "https://www.njp.gov.pk/jobs/10834",
    "firstSeen": "2026-12-18T21:16:07+05:00"
   },
   {
