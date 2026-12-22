@@ -1,6 +1,24 @@
 {
- "updatedAt": "2026-12-22T13:57:32+05:00",
+ "updatedAt": "2026-12-22T21:49:49+05:00",
  "updates": [
+  {
+   "id": "7f791dbc98643c06",
+   "source": "bpsc",
+   "kind": "rollno",
+   "title": "Syed Moeed Ahmed Roll no 10103 is declared to have qualified for the post of Assistant Professor B-18 Neonatology dated 22-12-2026",
+   "url": "https://www.bpsc.gob.pk/uploads/Result/1797940436.jpeg",
+   "date": "2026-12-22",
+   "firstSeen": "2026-12-22T21:49:49+05:00"
+  },
+  {
+   "id": "8248aa07434ce5e6",
+   "source": "bpsc",
+   "kind": "result",
+   "title": "Final result for the post of District Account Officer B-18 Dated 22-12-2026",
+   "url": "https://www.bpsc.gob.pk/uploads/Result/1797940242.jpeg",
+   "date": "2026-12-22",
+   "firstSeen": "2026-12-22T21:49:49+05:00"
+  },
   {
    "id": "ac64ee848bc25ea8",
    "source": "kppsc",
@@ -297,24 +315,6 @@
    "url": "https://www.bpsc.gob.pk/uploads/Result/1794395885.jpeg",
    "date": "2026-11-11",
    "firstSeen": "2026-11-11T16:12:28+05:00"
-  },
-  {
-   "id": "f0c0fec0f95dd09b",
-   "source": "bpsc",
-   "kind": "result",
-   "title": "Press Release Date 10-11-2026 MCQ's Test result.",
-   "url": "https://www.bpsc.gob.pk/uploads/Result/1794310617.pdf",
-   "date": "2026-11-10",
-   "firstSeen": "2026-11-10T16:59:48+05:00"
-  },
-  {
-   "id": "022f60b98234c21a",
-   "source": "bpsc",
-   "kind": "result",
-   "title": "Press Release Dated 10-11-2026 Written Test result in the Colleges, Higher and Technical Education Department.",
-   "url": "https://www.bpsc.gob.pk/uploads/Result/1794310508.pdf",
-   "date": "2026-11-10",
-   "firstSeen": "2026-11-10T16:59:48+05:00"
   },
   {
    "id": "772d7aedb39e5f55",
