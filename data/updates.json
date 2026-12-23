@@ -1,6 +1,24 @@
 {
- "updatedAt": "2026-12-23T15:08:09+05:00",
+ "updatedAt": "2026-12-23T22:21:28+05:00",
  "updates": [
+  {
+   "id": "5fc994fb9bfcc2ea",
+   "source": "bpsc",
+   "kind": "result",
+   "title": "Press Release Dated 23-12-2026Written Evaluation Test Result for the posts of Lecturers B-17.",
+   "url": "https://www.bpsc.gob.pk/uploads/Result/1798024950.pdf",
+   "date": "2026-12-23",
+   "firstSeen": "2026-12-23T22:21:28+05:00"
+  },
+  {
+   "id": "42bf0e1a8753c7a1",
+   "source": "nts",
+   "kind": "result",
+   "title": "Sindh Social Protection Authority Social Protection Department SSPD Government of Sindh (Multiple Positions in Different Grades) (Answer Keys)",
+   "url": "https://nts.org.pk/Test&Products/Lists/SPU_12Dec2026_Keys/SSPD.php",
+   "date": null,
+   "firstSeen": "2026-12-23T22:21:28+05:00"
+  },
   {
    "id": "7f791dbc98643c06",
    "source": "bpsc",
@@ -254,15 +272,6 @@
    "firstSeen": "2026-12-05T00:07:12+05:00"
   },
   {
-   "id": "223cc7163223be43",
-   "source": "nts",
-   "kind": "result",
-   "title": "Mir Chakar Khan Rind University, Sibi (Hiring of Faculty Members) (Answer Keys)",
-   "url": "https://nts.org.pk/Test&Products/Lists/MirChakar_29_11_2026_Keys/Posts.php",
-   "date": null,
-   "firstSeen": "2026-12-05T00:07:12+05:00"
-  },
-  {
    "id": "a07b642e8b5079f8",
    "source": "spsc",
    "kind": "schedule",
@@ -297,15 +306,6 @@
    "url": "https://www.bpsc.gob.pk/uploads/Result/1795415965.pdf",
    "date": "2026-11-23",
    "firstSeen": "2026-11-23T17:50:32+05:00"
-  },
-  {
-   "id": "930d6e05c7ffa49f",
-   "source": "bpsc",
-   "kind": "result",
-   "title": "Press Release Date 11-11-2026 final result for the post of Proof Reader B-16.",
-   "url": "https://www.bpsc.gob.pk/uploads/Result/1794395885.jpeg",
-   "date": "2026-11-11",
-   "firstSeen": "2026-11-11T16:12:28+05:00"
   },
   {
    "id": "772d7aedb39e5f55",
