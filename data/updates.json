@@ -1,6 +1,24 @@
 {
- "updatedAt": "2026-12-24T16:31:19+05:00",
+ "updatedAt": "2026-12-24T23:46:24+05:00",
  "updates": [
+  {
+   "id": "ef71ef8330fd8dd2",
+   "source": "kppsc",
+   "kind": "schedule",
+   "title": "DMCs: Written Examination for the Post of Assistant Sub-Inspector (Executive Cadre) (Adv 04/2025) New",
+   "url": "https://www.kppsc.gov.pk/dmcs",
+   "date": null,
+   "firstSeen": "2026-12-24T23:46:24+05:00"
+  },
+  {
+   "id": "19e728015ff9ba4d",
+   "source": "nts",
+   "kind": "result",
+   "title": "Shaheed Mir Sikandar Zehri University Khuzdar-SMSZU (Recuitment Test) (Answer Keys)",
+   "url": "https://nts.org.pk/Test&Products/Lists/Shahee_Mir_Sikandar_20_12_2026_Keys/Posts.php",
+   "date": null,
+   "firstSeen": "2026-12-24T23:46:24+05:00"
+  },
   {
    "id": "e77496b102a4b3c0",
    "source": "kppsc",
@@ -191,15 +209,6 @@
    "firstSeen": "2026-12-17T10:55:54+05:00"
   },
   {
-   "id": "e44df9b461b87b24",
-   "source": "kppsc",
-   "kind": "result",
-   "title": "Interview Result:Assistant Excise & Taxation Officer (BPS-17) in Excise, Taxation & Narcotics Control Department (Advt No. 02/2025 S.No. 02)",
-   "url": "https://www.kppsc.gov.pk/interview/interview_details/3478",
-   "date": null,
-   "firstSeen": "2026-12-16T22:58:37+05:00"
-  },
-  {
    "id": "6f5699be773ab3e1",
    "source": "nts",
    "kind": "result",
@@ -234,15 +243,6 @@
    "url": "https://spsc.gov.pk/recent-announcements/Dec2026/PR_Dismissal_AddController&_SO.pdf",
    "date": null,
    "firstSeen": "2026-12-12T08:24:38+05:00"
-  },
-  {
-   "id": "8bcca392c514334c",
-   "source": "nts",
-   "kind": "result",
-   "title": "NICH-National Institute of Child Health (Admission-BSN Generic Session 2027-30) (Answer Keys)",
-   "url": "https://nts.org.pk/Test&Products/Lists/NICH_29_11_2026_Keys/Posts.php",
-   "date": null,
-   "firstSeen": "2026-12-09T16:28:59+05:00"
   },
   {
    "id": "9d8ba62cae554eea",
