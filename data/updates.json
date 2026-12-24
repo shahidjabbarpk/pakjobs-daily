@@ -1,6 +1,33 @@
 {
- "updatedAt": "2026-12-24T08:17:54+05:00",
+ "updatedAt": "2026-12-24T16:31:19+05:00",
  "updates": [
+  {
+   "id": "e77496b102a4b3c0",
+   "source": "kppsc",
+   "kind": "result",
+   "title": "Result of Written Examination for the Post of Assistant Sub-Inspector (Executive Cadre) (Adv 04/2025) New",
+   "url": "https://kppsc.gov.pk/public/assets/downloads/files/Result_Written_Examination_Assistant_Sub_Inspector_Executive_Cadre_04_2025_24122026.pdf",
+   "date": null,
+   "firstSeen": "2026-12-24T16:31:19+05:00"
+  },
+  {
+   "id": "14b82329ff4eb116",
+   "source": "kppsc",
+   "kind": "schedule",
+   "title": "Postponment of written examination for the post of Sub Inspector (Adv No. 05/2026)",
+   "url": "https://kppsc.gov.pk/public/assets/downloads/files/Postpone_written_exam_sub_inspector_05_2026_02_22122026.jpg",
+   "date": null,
+   "firstSeen": "2026-12-24T16:31:19+05:00"
+  },
+  {
+   "id": "4485f84bf23707ce",
+   "source": "nts",
+   "kind": "result",
+   "title": "University of Turbat (Admission Entrance Test (B.Ed. Hons -04 Years / B.Ed. 2.5 / B.Ed. 1.5 years / AD in Education)) (Answer Keys)",
+   "url": "https://nts.org.pk/Test&Products/Lists/Uni_of_Turbut_13_12_2026_Keys/Posts.php",
+   "date": null,
+   "firstSeen": "2026-12-24T16:31:19+05:00"
+  },
   {
    "id": "5fc994fb9bfcc2ea",
    "source": "bpsc",
@@ -43,15 +70,6 @@
    "kind": "schedule",
    "title": "E Letters: Written Examination for the post of Provincial Management Service Officer (Advertisement No.01/2026 & Post Serial No. 1)",
    "url": "https://www.kppsc.gov.pk/e_letter_pms",
-   "date": null,
-   "firstSeen": "2026-12-22T13:57:32+05:00"
-  },
-  {
-   "id": "49a222a24adbac84",
-   "source": "kppsc",
-   "kind": "schedule",
-   "title": "Postponment of written examination for the post of Sub Inspector (Adv No. 05/2026) New",
-   "url": "https://kppsc.gov.pk/public/assets/downloads/files/Postpone_written_exam_sub_inspector_05_2026_02_22122026.jpg",
    "date": null,
    "firstSeen": "2026-12-22T13:57:32+05:00"
   },
@@ -173,15 +191,6 @@
    "firstSeen": "2026-12-17T10:55:54+05:00"
   },
   {
-   "id": "08189d10d552276c",
-   "source": "spsc",
-   "kind": "schedule",
-   "title": "It is to inform all the candidates of Combined Competitive Examination-2026 (CCE-2026) that the \"Screening Test\" scheduled to be held on 24th October, 2026 is hereby postponed.",
-   "url": "https://spsc.gov.pk/recent-announcements/Oct2026/PN_CCE-2026_postponed.pdf",
-   "date": null,
-   "firstSeen": "2026-12-17T10:55:54+05:00"
-  },
-  {
    "id": "e44df9b461b87b24",
    "source": "kppsc",
    "kind": "result",
@@ -227,15 +236,6 @@
    "firstSeen": "2026-12-12T08:24:38+05:00"
   },
   {
-   "id": "6e56e1b11836e97f",
-   "source": "kppsc",
-   "kind": "interview",
-   "title": "Interview Programme for the Month of Febuary, 2027",
-   "url": "https://www.kppsc.gov.pk/public/assets/schedule/files/Interview_Programme_Febuary_2027.pdf",
-   "date": null,
-   "firstSeen": "2026-12-09T16:28:59+05:00"
-  },
-  {
    "id": "8bcca392c514334c",
    "source": "nts",
    "kind": "result",
@@ -259,15 +259,6 @@
    "kind": "schedule",
    "title": "Screening Test of Combined Competitive Examination CCE-2026 (Executive Cadre) in SGA&CD Department.",
    "url": "https://spsc.gov.pk/written-result/Dec2026/Screening_CCE-2026.pdf",
-   "date": null,
-   "firstSeen": "2026-12-05T00:07:12+05:00"
-  },
-  {
-   "id": "0a0370d3197de1fa",
-   "source": "nts",
-   "kind": "result",
-   "title": "Gujranwala Electric Power Company (GEPCO) Career Opportunities (Answer Keys)",
-   "url": "https://nts.org.pk/Test&Products/Lists/GEPCO_29_11_2026_Keys/Posts.php",
    "date": null,
    "firstSeen": "2026-12-05T00:07:12+05:00"
   },
