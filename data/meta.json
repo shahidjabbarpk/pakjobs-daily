@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-24T23:46:24+05:00",
+ "updatedAt": "2026-12-25T04:28:42+05:00",
  "sources": {
   "njp": {
    "count": 84,
@@ -8,7 +8,7 @@
   "ppsc": {
    "count": 0,
    "ok": false,
-   "error": "HTTPSConnectionPool(host='www.ppsc.gop.pk', port=443): Max retries exceeded with url: /Jobs.aspx (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.ppsc.gop.pk', port=443) at 0x7f3a6a4b3d40>, '"
+   "error": "HTTPSConnectionPool(host='www.ppsc.gop.pk', port=443): Max retries exceeded with url: /Jobs.aspx (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.ppsc.gop.pk', port=443) at 0x7f336bab38c0>, '"
   },
   "fpsc": {
    "count": 0,
@@ -50,7 +50,7 @@
  "new": 0,
  "updates": {
   "total": 39,
-  "new": 2,
+  "new": 0,
   "ok": {
    "ppsc": false,
    "fpsc": true,
