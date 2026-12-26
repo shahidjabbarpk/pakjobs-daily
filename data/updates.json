@@ -1,6 +1,15 @@
 {
- "updatedAt": "2026-12-26T00:51:46+05:00",
+ "updatedAt": "2026-12-26T05:01:59+05:00",
  "updates": [
+  {
+   "id": "bb2f589a010476f3",
+   "source": "fpsc",
+   "kind": "schedule",
+   "title": "Phase-II Schedule for Medical Examination of CSS CE-2026 Candidates",
+   "url": "https://www.fpsc.gov.pk/tende/218",
+   "date": null,
+   "firstSeen": "2026-12-26T05:01:59+05:00"
+  },
   {
    "id": "ef71ef8330fd8dd2",
    "source": "kppsc",
@@ -99,15 +108,6 @@
    "url": "https://www.kppsc.gov.pk/public/assets/schedule/files/20ith_Schedule_Written_Examination_PMS_Officer_01_2026_01_Rescheduled_22102026.pdf",
    "date": null,
    "firstSeen": "2026-12-22T13:57:32+05:00"
-  },
-  {
-   "id": "a376dbec92510b43",
-   "source": "fpsc",
-   "kind": "schedule",
-   "title": "Phase-II Schedule for Medical Examination of CSS CE-2026 Candidates NEW",
-   "url": "https://www.fpsc.gov.pk/tende/218",
-   "date": null,
-   "firstSeen": "2026-12-21T13:58:12+05:00"
   },
   {
    "id": "fd125d6beea26972",
