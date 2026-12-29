@@ -1,4 +1,62 @@
 {
- "updatedAt": "2026-12-29T07:25:58+05:00",
- "jobs": []
+ "updatedAt": "2026-12-29T16:02:59+05:00",
+ "jobs": [
+  {
+   "id": "949e73c935fe68f9",
+   "source": "njp",
+   "title": "Assistant (Finance & Banking)",
+   "organization": "Engineering Development Board",
+   "category": "banking",
+   "cities": [],
+   "qualification": "Masters",
+   "url": "https://www.njp.gov.pk/jobs/10862",
+   "description": "Minimum 16 years education in Finance or equivalent qualification with 2-3 years relevant experience, office coordination and record management experience preferred.",
+   "grade": "Lump-sum pay",
+   "jobType": "Contract",
+   "vacancies": 1,
+   "postedDate": "2026-12-29",
+   "lastDate": "2027-01-14",
+   "logo": "https://www.njp.gov.pk/images/profiles/insg-Engineering-Development-Board-3013360403220124.png",
+   "applyUrl": "https://www.njp.gov.pk/jobs/10862",
+   "firstSeen": "2026-12-29T16:02:59+05:00"
+  },
+  {
+   "id": "e62a4e72b53526b4",
+   "source": "njp",
+   "title": "Assistant (Accounts/ Audit)",
+   "organization": "Engineering Development Board",
+   "category": "govt",
+   "cities": [],
+   "qualification": "Masters",
+   "url": "https://www.njp.gov.pk/jobs/10861",
+   "description": "Minimum 16 years education in Accounting & Finance or equivalent qualification with 2-3 years relevant experience, office coordination and record management experience preferred.",
+   "grade": "Lump-sum pay",
+   "jobType": "Contract",
+   "vacancies": 1,
+   "postedDate": "2026-12-29",
+   "lastDate": "2027-01-14",
+   "logo": "https://www.njp.gov.pk/images/profiles/insg-Engineering-Development-Board-3013360403220124.png",
+   "applyUrl": "https://www.njp.gov.pk/jobs/10861",
+   "firstSeen": "2026-12-29T16:02:59+05:00"
+  },
+  {
+   "id": "b35f5a86a7e8fa5f",
+   "source": "njp",
+   "title": "Accounts / Audit Specialist",
+   "organization": "Engineering Development Board",
+   "category": "govt",
+   "cities": [],
+   "qualification": "Masters",
+   "url": "https://www.njp.gov.pk/jobs/10860",
+   "description": "Minimum 16 years education in Accounting & Finance (CA/ACCA/CMA/MBA Finance preferred) with 4–7 years relevant experience in accounts, audit or financial compliance.",
+   "grade": "Lump-sum pay",
+   "jobType": "Contract",
+   "vacancies": 1,
+   "postedDate": "2026-12-29",
+   "lastDate": "2027-01-14",
+   "logo": "https://www.njp.gov.pk/images/profiles/insg-Engineering-Development-Board-3013360403220124.png",
+   "applyUrl": "https://www.njp.gov.pk/jobs/10860",
+   "firstSeen": "2026-12-29T16:02:59+05:00"
+  }
+ ]
 }
