@@ -1,6 +1,50 @@
 {
- "updatedAt": "2026-12-31T07:45:16+05:00",
+ "updatedAt": "2026-12-31T16:00:14+05:00",
  "jobs": [
+  {
+   "id": "5741aaacd5d23477",
+   "source": "njp",
+   "title": "Officer E-Office",
+   "organization": "EXIM Bank of Pakistan",
+   "category": "banking",
+   "cities": [
+    "Islamabad"
+   ],
+   "qualification": "Bachelor",
+   "url": "https://www.njp.gov.pk/jobs/10871",
+   "description": "Job Details:\nQualification: Minimum of a Bachelor’s degree in Business, Economics, Computer Science, Information Technology, Management Information Systems (MIS), Software Engineering, or a related discipline from a leading international or local university recognised by the HEC of Pakistan. Candidates possessing a Master’s degree or relevant certifications in IT service management, records governance, or information security will be preferred.\nExperience: Minimum of 2(two) years’ experience in E-Office/Electronic Document Management System (EDMS) operations, workflow administration, or public-sector/SOE digital governance, preferably within banking, financial institutions, or regulated corporate entities. Demonstrated familiarity with NITB E-Office workflows, diary/dispatch digitalisation, and audit-trail reporting is desirable.\nGrade: OG-III to OG-II\nJob Location: Islamabad\nKey Responsibilities:\nE-Office Operations & Workflow Administration:\n Oversee daily file/dak creation, keep diary, noting trails, endorsements, approvals, and archival indexing; resolve routing bottlenecks and enforce turnaround-time (TAT) tracking.\nUser Management & Access Governance:\n Coordinate account creation, role/hierarchy mapping, transfers, offboarding, and periodic access recertification in coordination with HR and Information Security.\nFederal SOE Compliance & Audit Readiness:\n Maintain SOPs, compliance checklists, and periodic maturity/usage reports for the Board, Management, Ministry/oversight bodies, and internal/external auditors.\nDigitalisation & Records Integrity:\n Enforce scanning/naming standards, metadata accuracy, attachment hygiene, and retention/destruction schedules while minimising unauthorised hard-copy duplication.\nTraining, Helpdesk & Change Management:\n Conduct onboarding briefings, prepare quick-reference guides, manage Tier-1/Tier-2 user tickets, and champion adoption across departments.\nVendor, IT & NITB Liaison:\n Act as the operational coordinator with internal IT, cybersecurity teams, and external/NITB support desks for upgrades, patches, downtime advisories, and incident escalation.\n Any other task assigned by line management.\nCore Competence:\nDigital Governance & Process Acumen:\n Strong grasp of government/SOE correspondence protocols, hierarchy of authority, and auditable workflows.\n Technical & Automation Proficiency:\nHands-on command of E-Office/EDMS platforms, MS Office (Excel reporting, Visio/SOP drafting), and basic troubleshooting.\nCommunication & Stakeholder Coordination:\n Clear written and verbal skills to guide executives, divisional focal points, and technical teams without friction.\nConfidentiality & Security Mindset:\n Strict adherence to data classification, least-privilege access, and incident-reporting discipline.\nProblem-Solving & Service Orientation:\n Structured, responsive approach to resolving exceptions under tight statutory or board deadlines.",
+   "grade": "OG-3",
+   "jobType": "Regular",
+   "vacancies": 1,
+   "ageLimit": "Max: 55 years",
+   "postedDate": "2026-12-31",
+   "lastDate": "2027-01-14",
+   "logo": "https://www.njp.gov.pk/images/profiles/insg-EXIM-Bank-of-Pakistan-1657610809230329.png",
+   "applyUrl": "https://www.njp.gov.pk/jobs/10871",
+   "firstSeen": "2026-12-31T16:00:14+05:00"
+  },
+  {
+   "id": "f3fa5a17f9521555",
+   "source": "njp",
+   "title": "Executive Secretary",
+   "organization": "EXIM Bank of Pakistan",
+   "category": "banking",
+   "cities": [
+    "Islamabad"
+   ],
+   "qualification": "Bachelor",
+   "url": "https://www.njp.gov.pk/jobs/10870",
+   "description": "Job Details:\nQualification: Minimum of a Bachelor’s degree in Finance, Commerce, Business Administration, or a related filed from a leading international or local university recognised by the Higher Education Commission (HEC) of Pakistan. Candidates possessing a Master’s degree or relevant professional qualification(s) may be given preference.\nExperience: Minimum of 5(five) years of relevant executive secretarial or administrative support experience, preferably within corporate banking, financial institutions, or other corporate entity(ies).\nGrade: OG-III to AVP-I\nJob Location: Islamabad\nKey Responsibilities:\nExecutive Calendar & Time Management:\n Proactively manage, populate, and update the President & CEO’s daily schedule, ensuring optimal time utilisation and seamless daily briefings.\nBoard and Management Committee (MANCOM) Coordination:\n Coordinate end-to-end logistics, scheduling, documentation, and arrangements for Board of Directors and MANCOM meetings, as well as other high-level internal and external engagements.\nOfficial Correspondence & Documentation:\n Draft, handle, and route confidential correspondence, memos, office notes, letters, and meeting minutes on behalf of the President & CEO’s Office. Manage document sign-offs and maintain systematic, confidential official and personal records.\nStakeholder & Communication Management:\n Screen and manage internal and external telephone calls, inquiries, and messages, serving as a professional liaison between the President & CEO, senior leadership, and external dignitaries.\nTravel & Protocol Logistics:\n Coordinate domestic and international travel, itineraries, and lodging arrangements for the President & CEO.\nGeneral Executive Support:\n Provide comprehensive one-on-one secretarial and administrative assistance, executing special assignments as directed by the President & CEO.\n Any other task assigned by line management.\nCore Competence:\nCommunication & Interpersonal Acumen:\n Exceptional written and verbal communication skills (mandatory), coupled with strong interpersonal, networking, and stakeholder management abilities.\nExecutive Presence & Discretion:\n Polished, presentable demeanor with the highest standards of integrity, confidentiality, and professionalism.\nOrganisational Agility:\n Proven ability to multitask, prioritise competing demands, work independently under pressure, and navigate ambiguous or high-stakes situations with composure.\nTechnological Proficiency:\n Strong computer literacy (MS Office Suite) with a proactive inclination toward office automation and digital workflow tools.\nMission Alignment:\n Self-motivated team player passionate about Pak EXIM’s mandate and institutional growth.",
+   "grade": "OG-3",
+   "jobType": "Regular",
+   "vacancies": 1,
+   "ageLimit": "Max: 55 years",
+   "postedDate": "2026-12-31",
+   "lastDate": "2027-01-14",
+   "logo": "https://www.njp.gov.pk/images/profiles/insg-EXIM-Bank-of-Pakistan-1657610809230329.png",
+   "applyUrl": "https://www.njp.gov.pk/jobs/10870",
+   "firstSeen": "2026-12-31T16:00:14+05:00"
+  },
   {
    "id": "3d5395910860b6b9",
    "source": "njp",
@@ -164,52 +208,6 @@
    "firstSeen": "2026-12-23T15:08:09+05:00"
   },
   {
-   "id": "9e405a45ecf97c7e",
-   "source": "njp",
-   "title": "Driver",
-   "organization": "District Health Office-DHO Islamabad",
-   "category": "health",
-   "cities": [
-    "Islamabad",
-    "ICT"
-   ],
-   "qualification": "Middle",
-   "url": "https://www.njp.gov.pk/jobs/10858",
-   "description": "Qualification: . Primary Pass\nValid LTV/HTV driving license holder and well versed in the traffic rules.\nExperience: Nil\nJob Location: Islamabad, Pakistan.\nJob Description: The selected candidate will be responsible for performing assigned duties, managing relevant tasks, and ensuring compliance with organizational policies and procedures.",
-   "grade": "BPS-04",
-   "jobType": "Regular",
-   "vacancies": 1,
-   "domicile": "Islamabad Capital Territory (ICT)",
-   "ageLimit": "Max: 35 years",
-   "postedDate": "2026-12-23",
-   "lastDate": "2027-01-06",
-   "applyUrl": "https://www.njp.gov.pk/jobs/10858",
-   "firstSeen": "2026-12-23T15:08:09+05:00"
-  },
-  {
-   "id": "5c50d79198f94da9",
-   "source": "njp",
-   "title": "Fog Machine Operator",
-   "organization": "District Health Office-DHO Islamabad",
-   "category": "health",
-   "cities": [
-    "Islamabad",
-    "ICT"
-   ],
-   "qualification": "Matric",
-   "url": "https://www.njp.gov.pk/jobs/10857",
-   "description": "Qualification: i. Matric\nExperience: 02 Years experience of handling Fog Machine\nJob Location: Islamabad, Pakistan.\nJob Description: The selected candidate will be responsible for performing assigned duties, managing relevant tasks, and ensuring compliance with organizational policies and procedures.",
-   "grade": "BPS-05",
-   "jobType": "Regular",
-   "vacancies": 3,
-   "domicile": "Islamabad Capital Territory (ICT)",
-   "ageLimit": "Max: 30 years",
-   "postedDate": "2026-12-23",
-   "lastDate": "2027-01-06",
-   "applyUrl": "https://www.njp.gov.pk/jobs/10857",
-   "firstSeen": "2026-12-23T15:08:09+05:00"
-  },
-  {
    "id": "e4fc5de27a767499",
    "source": "njp",
    "title": "Assistant",
@@ -322,6 +320,52 @@
    "postedDate": "2026-12-23",
    "lastDate": "2027-01-06",
    "applyUrl": "https://www.njp.gov.pk/jobs/10856",
+   "firstSeen": "2026-12-23T15:08:09+05:00"
+  },
+  {
+   "id": "5c50d79198f94da9",
+   "source": "njp",
+   "title": "Fog Machine Operator",
+   "organization": "District Health Office-DHO Islamabad",
+   "category": "health",
+   "cities": [
+    "Islamabad",
+    "ICT"
+   ],
+   "qualification": "Matric",
+   "url": "https://www.njp.gov.pk/jobs/10857",
+   "description": "Qualification: i. Matric\nExperience: 02 Years experience of handling Fog Machine\nJob Location: Islamabad, Pakistan.\nJob Description: The selected candidate will be responsible for performing assigned duties, managing relevant tasks, and ensuring compliance with organizational policies and procedures.",
+   "grade": "BPS-05",
+   "jobType": "Regular",
+   "vacancies": 3,
+   "domicile": "Islamabad Capital Territory (ICT)",
+   "ageLimit": "Max: 30 years",
+   "postedDate": "2026-12-23",
+   "lastDate": "2027-01-06",
+   "applyUrl": "https://www.njp.gov.pk/jobs/10857",
+   "firstSeen": "2026-12-23T15:08:09+05:00"
+  },
+  {
+   "id": "9e405a45ecf97c7e",
+   "source": "njp",
+   "title": "Driver",
+   "organization": "District Health Office-DHO Islamabad",
+   "category": "health",
+   "cities": [
+    "Islamabad",
+    "ICT"
+   ],
+   "qualification": "Middle",
+   "url": "https://www.njp.gov.pk/jobs/10858",
+   "description": "Qualification: . Primary Pass\nValid LTV/HTV driving license holder and well versed in the traffic rules.\nExperience: Nil\nJob Location: Islamabad, Pakistan.\nJob Description: The selected candidate will be responsible for performing assigned duties, managing relevant tasks, and ensuring compliance with organizational policies and procedures.",
+   "grade": "BPS-04",
+   "jobType": "Regular",
+   "vacancies": 1,
+   "domicile": "Islamabad Capital Territory (ICT)",
+   "ageLimit": "Max: 35 years",
+   "postedDate": "2026-12-23",
+   "lastDate": "2027-01-06",
+   "applyUrl": "https://www.njp.gov.pk/jobs/10858",
    "firstSeen": "2026-12-23T15:08:09+05:00"
   },
   {
@@ -988,24 +1032,6 @@
    "applyUrl": "https://spsc.gov.pk/",
    "description": "Sindh Public Service Commission advertisement. Open the official advertisement PDF for posts, eligibility, age limit and how to apply.",
    "firstSeen": "2026-12-13T00:42:26+05:00"
-  },
-  {
-   "id": "773334ed09060915",
-   "source": "spsc",
-   "title": "SPSC Advertisement 09/26 - Various Posts",
-   "organization": "Sindh Public Service Commission",
-   "category": "psc",
-   "cities": [
-    "Sindh"
-   ],
-   "qualification": null,
-   "url": "https://spsc.gov.pk/advertisement/2026/adv-09-2026.pdf",
-   "advertImage": "https://spsc.gov.pk/advertisement/2026/adv-09-2026.pdf",
-   "advertNo": "09/26",
-   "lastDate": "2026-12-28",
-   "applyUrl": "https://spsc.gov.pk/",
-   "description": "Sindh Public Service Commission advertisement. Open the official advertisement PDF for posts, eligibility, age limit and how to apply.",
-   "firstSeen": "2026-12-11T14:44:22+05:00"
   },
   {
    "id": "639969e47fd8dcb3",
