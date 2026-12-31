@@ -1,6 +1,42 @@
 {
- "updatedAt": "2026-12-31T16:00:14+05:00",
+ "updatedAt": "2026-12-31T23:48:59+05:00",
  "updates": [
+  {
+   "id": "857754ad05088965",
+   "source": "bpsc",
+   "kind": "result",
+   "title": "Press Release Dated 31-12-2026 Final result for the post of Senior Lecturer B-18 Microbiololgy.",
+   "url": "https://www.bpsc.gob.pk/uploads/Result/1798720296.jpeg",
+   "date": "2026-12-31",
+   "firstSeen": "2026-12-31T23:48:59+05:00"
+  },
+  {
+   "id": "49a91ca92655c6a3",
+   "source": "bpsc",
+   "kind": "result",
+   "title": "Press Release Dated 31-12-2026 Final result for the post of District Literacy Officer B-16.",
+   "url": "https://www.bpsc.gob.pk/uploads/Result/1798720236.jpeg",
+   "date": "2026-12-31",
+   "firstSeen": "2026-12-31T23:48:59+05:00"
+  },
+  {
+   "id": "821311a2201b21a9",
+   "source": "bpsc",
+   "kind": "result",
+   "title": "Press Release Dated 31-12-2026 final result for the post of Assistant Professor B-19. Woman Section.",
+   "url": "https://www.bpsc.gob.pk/uploads/Result/1798720165.jpeg",
+   "date": "2026-12-31",
+   "firstSeen": "2026-12-31T23:48:59+05:00"
+  },
+  {
+   "id": "9609e031d2927f08",
+   "source": "bpsc",
+   "kind": "result",
+   "title": "Press Release Dated 31-12-2026 Final result of IT Teacher Female B-17.",
+   "url": "https://www.bpsc.gob.pk/uploads/Result/1798720052.pdf",
+   "date": "2026-12-31",
+   "firstSeen": "2026-12-31T23:48:59+05:00"
+  },
   {
    "id": "1a66b5ec71995f2d",
    "source": "nts",
@@ -200,15 +236,6 @@
    "firstSeen": "2026-12-18T21:16:07+05:00"
   },
   {
-   "id": "6dcec70faa33ce3f",
-   "source": "bpsc",
-   "kind": "result",
-   "title": "Final Result for the post of Assistant Excise and Taxation Officer (B-16) in the Excise & Taxation Department",
-   "url": "https://www.bpsc.gob.pk/uploads/Result/1797497209.pdf",
-   "date": "2026-12-17",
-   "firstSeen": "2026-12-17T18:10:15+05:00"
-  },
-  {
    "id": "3e63b62cee5063c5",
    "source": "kppsc",
    "kind": "interview",
@@ -225,15 +252,6 @@
    "url": "https://spsc.gov.pk/written-and-interview-schedule/Sep2026/Rev_Centerwisedetail_CCE-2025.pdf",
    "date": null,
    "firstSeen": "2026-12-17T10:55:54+05:00"
-  },
-  {
-   "id": "9aa6209b9449f0e1",
-   "source": "bpsc",
-   "kind": "result",
-   "title": "Final Result for the Post of Patwari (B-09) Kalat Division",
-   "url": "https://www.bpsc.gob.pk/uploads/Result/1797328318.pdf",
-   "date": "2026-12-15",
-   "firstSeen": "2026-12-15T17:41:25+05:00"
   },
   {
    "id": "80b6633b7aaeeec5",
@@ -288,24 +306,6 @@
    "url": "https://spsc.gov.pk/written-and-interview-schedule/Nov2026/Screening_Timetable_CCE2026.pdf",
    "date": null,
    "firstSeen": "2026-11-28T00:59:00+05:00"
-  },
-  {
-   "id": "c8ea714f553a299a",
-   "source": "bpsc",
-   "kind": "result",
-   "title": "Press Release Dated 24-11-2026. Written Evaluation Test Result For the post of Patwari (B-09)",
-   "url": "https://www.bpsc.gob.pk/uploads/Result/1795516855.pdf",
-   "date": "2026-11-24",
-   "firstSeen": "2026-11-24T15:57:51+05:00"
-  },
-  {
-   "id": "10910594e35f0b98",
-   "source": "bpsc",
-   "kind": "result",
-   "title": "Press Release Dated 23-11-2026. Written Evaluation Test Result For the post of Headmistress/ SS (B-17) Female.",
-   "url": "https://www.bpsc.gob.pk/uploads/Result/1795415965.pdf",
-   "date": "2026-11-23",
-   "firstSeen": "2026-11-23T17:50:32+05:00"
   },
   {
    "id": "772d7aedb39e5f55",
