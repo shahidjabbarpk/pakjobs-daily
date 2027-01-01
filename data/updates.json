@@ -1,6 +1,15 @@
 {
- "updatedAt": "2027-01-01T05:40:53+05:00",
+ "updatedAt": "2027-01-01T13:24:39+05:00",
  "updates": [
+  {
+   "id": "487edfa9728c7f4b",
+   "source": "nts",
+   "kind": "schedule",
+   "title": "Memon College Of Nursing (Admissions Test for Generic BS Nursing 04 Years- Degree Program)",
+   "url": "https://nts.org.pk/Test&Products/Results/01_27/Memon_College_27_12_2026_result/Search.php",
+   "date": null,
+   "firstSeen": "2027-01-01T13:24:39+05:00"
+  },
   {
    "id": "857754ad05088965",
    "source": "bpsc",
@@ -198,15 +207,6 @@
    "url": "https://nts.org.pk/Test&Products/Results/12_26/BBSUL_Dec2026_Merit/BBSUL.php",
    "date": null,
    "firstSeen": "2026-12-21T13:58:12+05:00"
-  },
-  {
-   "id": "0197f5fbb71044cf",
-   "source": "nts",
-   "kind": "result",
-   "title": "Punjab Safe City Authority-PSCA(CBT & Typing Test For The Post of Police Communication Officer)(Provisional Result)",
-   "url": "https://nts.org.pk/Test&Products/Results/12_26/PSCA_20Dec2026_Result/Search.php",
-   "date": null,
-   "firstSeen": "2026-12-20T23:26:00+05:00"
   },
   {
    "id": "19a73f605f57e009",

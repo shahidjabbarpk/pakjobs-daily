@@ -1,4 +1,43 @@
 {
- "updatedAt": "2027-01-01T05:40:53+05:00",
- "jobs": []
+ "updatedAt": "2027-01-01T13:24:39+05:00",
+ "jobs": [
+  {
+   "id": "b819507aec525174",
+   "source": "njp",
+   "title": "Admin Officer (PPS7/BPS 17), Prime Minister’s Programme for the Elimination of Hepatitis C infection",
+   "organization": "Ministry of National Health Services Regulations and Coordination",
+   "category": "health",
+   "cities": [],
+   "qualification": "Bachelor",
+   "url": "https://www.njp.gov.pk/jobs/10880",
+   "description": "Bachelor’s or equivalent (fourteen (14) years of education), MBA duly recognized by the Higher Commission (HEC) of Pakistan.\nAge 25-35\n● At least 5 years of post-qualification experience in finances with reputable organizations.\n● Experience in health-related projects will be given preference",
+   "grade": "PPS-7",
+   "jobType": "Contract",
+   "vacancies": 1,
+   "ageLimit": "Max: 35 years",
+   "postedDate": "2027-01-01",
+   "lastDate": "2027-01-16",
+   "applyUrl": "https://www.njp.gov.pk/jobs/10880",
+   "firstSeen": "2027-01-01T13:24:39+05:00"
+  },
+  {
+   "id": "d11f206bb8e25ad9",
+   "source": "njp",
+   "title": "Project Manager (PPS10/BPS20), Prime Minister’s Programme for the Elimination of Hepatitis C infection",
+   "organization": "Ministry of National Health Services Regulations and Coordination",
+   "category": "health",
+   "cities": [],
+   "qualification": "Bachelor",
+   "url": "https://www.njp.gov.pk/jobs/10879",
+   "description": "MBBS with Master’s in Public Health or Social Sciences or Project Management\n● At least 10 years of post-qualification experience in Project Management.\n● Experience in health-related projects will be given preference\nExperience gained after the required qualification will be considered/ counted.\nAge will be calculated with effect from the last date of submission of applications.\nCandidates already working in Government Departments should apply through proper channel.\nEligibility of candidate will be determined on the basis of academic qualification, experience, age etc.\nInformation provided in the application forms will be verified. In case of any false or forged information, M/O NHSR&C reserves the right to cancel the candidates at any stage (even after employment, if so, revealed later) and to initiate the legal action against the applicant.\nIncomplete applications, advance copy as well as received after due date shall not be entertained.\nOnly shortlisted applicants will be called for test/interview.\nNo TA/DA will be admissible for the purpose of test/interview.\nThe Competent Authority reserves the right to cancel/postpone/change the recruitment process at any stage.",
+   "grade": "PPS-10",
+   "jobType": "Contract",
+   "vacancies": 1,
+   "ageLimit": "Max: 55 years",
+   "postedDate": "2027-01-01",
+   "lastDate": "2027-01-16",
+   "applyUrl": "https://www.njp.gov.pk/jobs/10879",
+   "firstSeen": "2027-01-01T13:24:39+05:00"
+  }
+ ]
 }
