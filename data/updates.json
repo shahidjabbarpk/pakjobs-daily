@@ -1,6 +1,15 @@
 {
- "updatedAt": "2027-01-01T13:24:39+05:00",
+ "updatedAt": "2027-01-01T22:28:21+05:00",
  "updates": [
+  {
+   "id": "be920ed6d8ce37e7",
+   "source": "bpsc",
+   "kind": "result",
+   "title": "Press Release Dated Dated 01-01-2027. Written Evaluation Tests result.",
+   "url": "https://www.bpsc.gob.pk/uploads/Result/1798809752.pdf",
+   "date": "2027-01-01",
+   "firstSeen": "2027-01-01T22:28:21+05:00"
+  },
   {
    "id": "487edfa9728c7f4b",
    "source": "nts",
@@ -216,15 +225,6 @@
    "url": "https://spsc.gov.pk/recent-announcements/Nov2026/PR_E-Attendance.pdf",
    "date": null,
    "firstSeen": "2026-12-19T01:37:05+05:00"
-  },
-  {
-   "id": "780b516f7f5c9d11",
-   "source": "bpsc",
-   "kind": "result",
-   "title": "Press release Written Results for Various Posts in Different Departments.",
-   "url": "https://www.bpsc.gob.pk/uploads/Result/1797595724.pdf",
-   "date": "2026-12-18",
-   "firstSeen": "2026-12-18T21:16:07+05:00"
   },
   {
    "id": "b697bd16bf4eded5",
