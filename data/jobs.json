@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-31T23:48:59+05:00",
+ "updatedAt": "2027-01-01T05:40:53+05:00",
  "jobs": [
   {
    "id": "5741aaacd5d23477",
@@ -775,28 +775,6 @@
    "lastDate": "2027-01-01",
    "applyUrl": "https://www.njp.gov.pk/jobs/10837",
    "firstSeen": "2026-12-18T21:16:07+05:00"
-  },
-  {
-   "id": "19dfe34781601b35",
-   "source": "njp",
-   "title": "ADVISOR / Information Technology (MP-I Scale)",
-   "organization": "Ministry of Railways",
-   "category": "it",
-   "cities": [
-    "Islamabad"
-   ],
-   "qualification": "PhD",
-   "url": "https://www.njp.gov.pk/jobs/10823",
-   "description": "Qualification and Experience:\nPh.D. in Computer Engineering, Information Technology, Computer Science with 07 years professional experience of working in the relevant field, in a large organization and demonstrative experience of working with the Public Sector Organization. At least three years’ experience of designing and implementing large IT related physical and institutional infrastructure\nOR\nMaster’s degree in Computer Engineering, Information Technology, Computer Science /MBA IT with 09 years professional experience of working in the relevant field in large organization and demonstrative experience of working with Public Sector Organization at least 05 years’ experience of designing and implementing large IT related physical and institutional infrastructure.\nJob Location: Place of posting shall be Islamabad with frequent travelling all over the Pakistan Railways.\nJob Description:\nDigital Transformation Strategy & Roadmap: Conduct an enterprise-wide assessment of Pakistan Railways’ digital maturity, systems, infrastructure and capabilities and develop a Digital Transformation Strategy and 2026–2028 Roadmap aligned with the Digital Nation Pakistan agenda.\nDigital Transformation Implementation Framework: Develop and maintain an integrated implementation framework covering priority initiatives, timelines, responsibilities, resources, KPIs, risks and benefits, with a mechanism for monitoring and reporting progress to senior management.\nDigital Railway & Systems Integration Plan: Develop a roadmap for digitising and integrating core railway functions, including passenger services, freight, operations, asset and infrastructure management, rolling stock, maintenance, finance, HR, procurement and supply chain, including ERP and e-Office.\nEnterprise Digital Architecture & Governance: Establish the framework for enterprise architecture, data governance, interoperability, cybersecurity, digital standards and technology governance, ensuring that new digital investments conform to approved enterprise standards.\nDigital Workforce & Institutional Capacity Plan: Develop short-, medium- and long-term plans for strengthening Pakistan Railways’ digital workforce, organisational structure, technical competencies and capacity, including effective utilisation and development of existing ministry’s personnel.\nDigital Investment & Performance Framework: Support preparation of the annual digital transformation budget and establish mechanisms for investment prioritisation, project monitoring, benefits realisation, value for money and performance reporting.\nProcurement, Partnerships & Vendor Governance: Develop and oversee frameworks for digital/IT procurement, technology partnerships, vendor performance and SLA management, including oversight of major existing and future digital platforms and partnerships.\nEmerging Technology & Innovation Programme: Identify, evaluate and pilot strategic applications of AI, IoT, GIS, predictive maintenance, digital twins, automation and other emerging technologies to improve railway safety, efficiency, revenue and passenger experience.\nDigital Policy, Regulatory & Compliance Framework: Provide technical input for the development and review of Pakistan Railways-specific policies, rules, regulations, standards, SOPs and digital governance frameworks, including cybersecurity, data protection and compliance requirements.\nStrategic Advisory & National Coordination: Provide high-level technical advice on digital transformation matters, represent Pakistan Railways in relevant national/whole-of-government digital forums, and support coordination with ministries, regulators, provinces, development partners and other strategic stakeholders.",
-   "grade": "MP-I",
-   "jobType": "Contract",
-   "vacancies": 1,
-   "ageLimit": "Max: 62 years",
-   "postedDate": "2026-12-18",
-   "lastDate": "2026-12-31",
-   "logo": "https://www.njp.gov.pk/images/profiles/insg-Ministry-of-Railways-1043712409211148.png",
-   "applyUrl": "https://www.njp.gov.pk/jobs/10823",
-   "firstSeen": "2026-12-18T14:40:02+05:00"
   },
   {
    "id": "77fe68d98e972a76",
